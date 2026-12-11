@@ -69,7 +69,7 @@
       background: #ff3b8d;
     }
 
-    /* Motivo sutil estilo mexicano (papel picado / grecas) */
+    /* Motivo sutil estilo mexicano */
     .mx-pattern {
       background-image:
         radial-gradient(circle at 12px 12px, rgba(255, 59, 141, 0.14) 2px, transparent 0),
@@ -90,6 +90,20 @@
   </style>
 </head>
 <body class="bg-bgMain text-gray-100 font-sans antialiased selection:bg-neonPink selection:text-white mx-pattern">
+  <!-- HEADER PRINCIPAL -->
+  <header class="sticky top-0 z-40 bg-bgMain/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Marca JNG3D -->
+      <a href="#top" onclick="switchApartado('tienda')" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-neonPink to-goldYellow flex items-center justify-center font-display font-bold text-bgMain text-sm shadow-neon">
+          JNG
+        </div>
+        <div class="leading-tight">
+          <div class="font-display font-bold text-base text-white">JNG<span class="text-neonPink">3D</span></div>
+          <div class="text-[10px] text-gray-400 hidden sm:block">Monterrey • 3D & NFC</div>
+        </div>
+      </a>
+
       <!-- Selector de los 2 Apartados (Desktop) -->
       <nav class="hidden md:flex items-center bg-bgCard border border-white/10 p-1 rounded-full">
         <button id="tab-tienda" type="button" onclick="switchApartado('tienda')" class="px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-neonPink text-white shadow-neon">
@@ -101,27 +115,22 @@
         </button>
       </nav>
 
-      <!-- Acciones Derecha: Servicio al Cliente, Color Activo, Carrito y Menú -->
+      <!-- Acciones Derecha: Instagram, Servicio al Cliente, Color Activo, Carrito y Menú -->
       <div class="flex items-center gap-2 sm:gap-3">
-        <!-- Botón Instagram @jng3d -->
         <a href="https://www.instagram.com/jng3d?jplx=cWhpOWtxdm91aWs2&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram JNG3D" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-bgCard border border-white/10 hover:border-neonPink/50 transition-colors text-xs text-gray-200 hover:text-neonPink">
-          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
           <span>@jng3d</span>
         </a>
 
-        <!-- Botón Servicio al Cliente -->
         <button type="button" onclick="toggleCustomerService(true)" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-bgCard border border-white/10 hover:border-emerald-400/50 transition-colors text-xs text-gray-200 hover:text-white">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           <span>Servicio al Cliente</span>
         </button>
 
-        <!-- Indicador rápido de color activo -->
         <a href="#colores" onclick="switchApartado('tienda')" title="Color seleccionado actualmente" class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full bg-bgCard border border-white/10 hover:border-white/25 transition-colors text-xs text-gray-300">
           <span id="headerColorDot" class="w-3 h-3 rounded-full border border-white/40" style="background-color: #F8FAFC;"></span>
           <span id="headerColorName">Blanco</span>
         </a>
 
-        <!-- Botón Carrito -->
         <button type="button" onclick="toggleCart(true)" class="relative flex items-center gap-2 px-3.5 py-2 rounded-full bg-bgCard hover:bg-bgElevated border border-white/15 hover:border-neonPink/50 transition-all text-xs sm:text-sm font-semibold text-white">
           <svg class="w-4 h-4 text-neonPink" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
@@ -130,7 +139,6 @@
           <span id="cartCountBadge" class="px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-neonPink text-white">0</span>
         </button>
 
-        <!-- Botón Hamburguesa Móvil -->
         <button type="button" onclick="toggleMobileMenu()" aria-label="Abrir menú" class="md:hidden p-2 rounded-xl bg-bgCard border border-white/10 text-gray-200 hover:text-white">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
@@ -155,7 +163,6 @@
       <a href="#colores" onclick="switchApartado('tienda'); toggleMobileMenu();" class="block px-3 py-2 rounded-xl hover:bg-white/5 text-gray-300 text-sm">Paleta de 12 Colores</a>
       <a href="#cotizador" onclick="switchApartado('tienda'); toggleMobileMenu();" class="block px-3 py-2 rounded-xl hover:bg-white/5 text-gray-300 text-sm">Cotizar Pieza a Medida</a>
       <button type="button" onclick="switchApartado('ajolote'); toggleMobileMenu();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/5 text-goldYellow font-semibold text-sm">Proyecto Ajolote con Causa</button>
-      <a href="https://www.instagram.com/jng3d?jplx=cWhpOWtxdm91aWs2&utm_source=qr" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-xl hover:bg-white/5 text-neonPink font-semibold text-sm">Instagram @jng3d ↗</a>
       <button type="button" onclick="toggleCustomerService(true); toggleMobileMenu();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/5 text-emerald-400 font-semibold text-sm">Servicio al Cliente y Ayuda</button>
     </div>
   </header>
@@ -164,7 +171,6 @@
   <div id="apartado-tienda" class="transition-opacity duration-300">
     <!-- HERO SECTION -->
     <section class="relative overflow-hidden py-14 sm:py-20 border-b border-white/10">
-      <!-- Borde decorativo estilo mexicano (cempasúchil, rosa mexicano y verde chinampa) -->
       <div class="h-1.5 w-full bg-gradient-to-r from-neonPink via-goldYellow to-emerald-400 absolute top-0 left-0 opacity-80"></div>
       <div class="absolute -top-24 -left-24 w-96 h-96 bg-neonPink/15 rounded-full blur-3xl pointer-events-none"></div>
       <div class="absolute bottom-0 right-0 w-96 h-96 bg-goldYellow/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -239,7 +245,7 @@
               <span class="text-xs font-bold uppercase tracking-wider text-neonPink">Cotizador Instantáneo B2B</span>
               <h2 class="font-display font-bold text-2xl sm:text-3xl text-white">Calculadora de Mayoreo: Llaveros NFC con tu Logo</h2>
               <p class="text-sm text-gray-400 leading-relaxed">
-                Cada llavero incluye impresión multicolor en relieve y chip NFC programado listo para abrir tu menú digital, Instagram, WhatsApp o tarjeta de presentación con solo acercar el celular.
+                Cada llavero incluye impresión multicolor en relieve y chip NFC programado listo para abrir tu menú digital, Instagram, WhatsApp o tarjeta de presentación.
               </p>
               <div class="pt-2">
                 <label for="nfcTargetLink" class="block text-xs font-semibold text-gray-300 mb-1.5">Enlace o red social a programar (opcional):</label>
@@ -294,9 +300,7 @@
           </div>
         </div>
 
-        <div id="filamentGrid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3">
-          <!-- Renderizado por renderFilaments() -->
-        </div>
+        <div id="filamentGrid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3"></div>
       </div>
     </section>
 
@@ -317,9 +321,7 @@
           </div>
         </div>
 
-        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Renderizado por renderProducts() -->
-        </div>
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
       </div>
     </section>
 
@@ -390,7 +392,6 @@
               <textarea id="quoteDesc" rows="3" required placeholder="Cuéntanos qué necesitas fabricar, medidas en cm o si tienes archivo 3D..." class="w-full px-4 py-3 rounded-xl bg-bgMain border border-white/15 focus:border-neonPink focus:outline-none text-sm text-white"></textarea>
             </div>
 
-            <!-- Tarjeta de Precio Estimado Automático -->
             <div class="bg-bgMain border border-goldYellow/40 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <div class="text-[11px] font-bold uppercase tracking-wider text-goldYellow">Precio Estimado Automático</div>
@@ -413,14 +414,13 @@
     </section>
   </div>
 
-  <!-- ==================== APARTADO 2: PROYECTO AJOLOTE CON CAUSA (EDICIÓN NUMERADA) ==================== -->
+  <!-- ==================== APARTADO 2: PROYECTO AJOLOTE CON CAUSA ==================== -->
   <div id="apartado-ajolote" class="hidden transition-opacity duration-300">
     <section class="relative overflow-hidden py-12 sm:py-16">
       <div class="absolute -top-24 right-0 w-96 h-96 bg-neonPink/15 rounded-full blur-3xl pointer-events-none"></div>
       <div class="absolute bottom-0 -left-24 w-96 h-96 bg-goldYellow/10 rounded-full blur-3xl pointer-events-none"></div>
 
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <!-- Encabezado de Serie Numerada -->
         <div class="bg-bgCard border border-white/10 rounded-3xl p-6 sm:p-8 mb-8 shadow-xl">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div class="space-y-2 max-w-2xl">
@@ -431,7 +431,7 @@
                 Proyecto <span class="text-neonPink">Ajolote con Causa</span>
               </h1>
               <p class="text-sm text-gray-300 leading-relaxed">
-                Cada figura lleva su número consecutivo único (<strong class="text-white">Ajolote #13, #14, #15...</strong>), con inventario transparente por modelo y <strong class="text-goldYellow">modelos limitados</strong> por temporada. El <strong class="text-emerald-400">10%</strong> de cada venta (y el <strong class="text-goldYellow">15%</strong> en <em>Tu propio diseño</em> o compras de $900+ MXN) se va directo a donación.
+                Cada figura lleva su número consecutivo único (<strong class="text-white">Ajolote #1, #2, #3...</strong>), con inventario transparente por modelo y <strong class="text-goldYellow">modelos limitados</strong> por temporada. El <strong class="text-emerald-400">10%</strong> de cada venta (y el <strong class="text-goldYellow">15%</strong> en <em>Tu propio diseño</em> o compras de $900+ MXN) se va directo a donación.
               </p>
             </div>
 
@@ -447,16 +447,12 @@
           </div>
         </div>
 
-        <!-- Grid Principal: Vista Previa/Foto por Número + Configurador -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <!-- Columna Izquierda: Certificado & Visor de Foto por # de Serie -->
+          <!-- Columna Izquierda: Certificado & Visor de Foto/Video por # de Serie -->
           <div class="lg:col-span-5 bg-bgCard border border-white/10 rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
-            <!-- Contenedor de Foto Real, Video/Vista 360° o Ilustración SVG -->
             <div class="relative aspect-square rounded-2xl bg-bgMain border border-white/10 flex flex-col items-center justify-center p-4 overflow-hidden">
-              <!-- Video 360° del modelo (cuando tiene video cargado) -->
               <video id="axolotlModelVideo" autoplay loop muted playsinline controls preload="metadata" onerror="handleAxolotlVideoError(false)" class="hidden w-full h-full object-cover rounded-xl"></video>
 
-              <!-- Vista 360° interactiva generada en tiempo real para Catrina Esquelético / Ángel Celestial -->
               <div id="axolotl360Stage" class="hidden w-full h-full flex flex-col items-center justify-center relative select-none">
                 <span id="axolotl360Tag" class="absolute top-2 left-2 px-2.5 py-1 rounded-full bg-black/60 border border-white/15 text-[10px] font-bold text-goldYellow tracking-wider uppercase">
                   Vista 360° • Modelo Oficial
@@ -464,41 +460,23 @@
                 <div id="axolotl360SvgHost" class="w-56 h-56 flex items-center justify-center transition-transform duration-300"></div>
               </div>
 
-              <!-- Foto real específica del número de serie o galería del modelo -->
               <img id="axolotlRealPhoto" alt="Foto real del Ajolote" onerror="handleAxolotlImgError()" class="hidden w-full h-full object-cover rounded-xl" />
 
-              <!-- Ilustración SVG fallback -->
               <div id="axolotlFallbackSvg" class="flex flex-col items-center justify-center">
                 <svg class="w-48 h-48 drop-shadow-2xl" viewBox="0 0 200 200" fill="none">
                   <path d="M55 75C35 65 25 50 30 42C36 45 48 56 60 66" stroke="#FF3B8D" stroke-width="7" stroke-linecap="round"/>
-                  <path d="M52 92C28 88 18 78 22 70C30 72 44 80 56 85" stroke="#FF3B8D" stroke-width="7" stroke-linecap="round"/>
-                  <path d="M56 108C34 112 24 106 26 98C34 98 46 101 58 102" stroke="#FF3B8D" stroke-width="7" stroke-linecap="round"/>
                   <path d="M145 75C165 65 175 50 170 42C164 45 152 56 140 66" stroke="#FF3B8D" stroke-width="7" stroke-linecap="round"/>
-                  <path d="M148 92C172 88 182 78 178 70C170 72 156 80 144 85" stroke="#FF3B8D" stroke-width="7" stroke-linecap="round"/>
-                  <path d="M144 108C166 112 176 106 174 98C166 98 154 101 142 102" stroke="#FF3B8D" stroke-width="7" stroke-linecap="round"/>
-                  <path d="M100 138C128 138 152 152 155 168C140 174 116 168 100 158Z" fill="#FFD166" opacity="0.9"/>
                   <ellipse cx="100" cy="132" rx="34" ry="26" fill="#F8FAFC"/>
-                  <path d="M70 136L54 146M54 146L48 142M54 146L50 152" stroke="#FF3B8D" stroke-width="5" stroke-linecap="round"/>
-                  <path d="M130 136L146 146M146 146L152 142M146 146L150 152" stroke="#FF3B8D" stroke-width="5" stroke-linecap="round"/>
                   <ellipse cx="100" cy="88" rx="46" ry="36" fill="#F8FAFC"/>
-                  <path d="M88 53C94 45 106 45 112 53" stroke="#FFD166" stroke-width="6" stroke-linecap="round"/>
                   <circle cx="82" cy="86" r="6" fill="#0F1115"/>
-                  <circle cx="80" cy="84" r="2" fill="#FFFFFF"/>
                   <circle cx="118" cy="86" r="6" fill="#0F1115"/>
-                  <circle cx="116" cy="84" r="2" fill="#FFFFFF"/>
-                  <ellipse cx="73" cy="96" rx="5" ry="3" fill="#FF3B8D" opacity="0.55"/>
-                  <ellipse cx="127" cy="96" rx="5" ry="3" fill="#FF3B8D" opacity="0.55"/>
                   <path d="M90 98C95 104 105 104 110 98" stroke="#0F1115" stroke-width="3.5" stroke-linecap="round"/>
                 </svg>
               </div>
             </div>
 
-            <!-- Tira de Miniaturas del Modelo Seleccionado (múltiples fotos por modelo) -->
-            <div id="axolotlModelGalleryStrip" class="flex items-center gap-2 overflow-x-auto pb-1">
-              <!-- Renderizado dinámicamente por renderAxolotlModelGalleryStrip() -->
-            </div>
+            <div id="axolotlModelGalleryStrip" class="hidden flex items-center gap-2 overflow-x-auto pb-1"></div>
 
-            <!-- Controles de Foto Real por Número de Serie y Galería de Modelo -->
             <div class="bg-bgMain border border-white/10 rounded-2xl p-3.5 space-y-2.5">
               <div class="flex items-center justify-between gap-2">
                 <button type="button" onclick="stepAxolotlPreviewSerial(-1)" class="px-2.5 py-1.5 rounded-lg bg-bgCard border border-white/10 hover:border-white/30 text-xs font-bold text-white" title="Número anterior">◀</button>
@@ -525,17 +503,21 @@
                 <button type="button" onclick="promptVideoUrlForSelectedModel()" class="w-full py-2 px-3 rounded-xl bg-bgCard hover:bg-bgElevated border border-goldYellow/40 text-goldYellow text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors">
                   <span>🎬 Asignar URL de Video MP4 al modelo actual</span>
                 </button>
+                <label class="w-full py-2 px-3 rounded-xl bg-goldYellow/15 hover:bg-goldYellow/25 border border-goldYellow/50 text-goldYellow text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors">
+                  <span>📁 Subir video desde tu equipo</span>
+                  <input type="file" accept="video/*" onchange="uploadLocalVideoForSelectedModel(event)" class="hidden" />
+                </label>
+                <button id="removeModelVideoBtn" type="button" onclick="removeVideoForSelectedModel()" class="hidden w-full py-2 px-3 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-400/40 text-red-300 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors">
+                  <span>🗑️ Eliminar video del modelo actual</span>
+                </button>
                 <button type="button" onclick="copyNfcLinkForCurrentSerial()" class="w-full py-2 px-3 rounded-xl bg-bgCard hover:bg-bgElevated border border-sky-400/40 text-sky-300 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors">
                   <span>📡 Copiar enlace NFC para este # (Ajolote / Base)</span>
-                </button>
-                <button type="button" onclick="writeWebNfcTagForCurrentSerial()" class="w-full py-2 px-3 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/50 text-sky-200 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors">
-                  <span>📲 Grabar Chip NFC directo (Android Chrome)</span>
                 </button>
               </div>
             </div>
           </div>
 
-          <!-- Columna Derecha: Configurador de Modelos, Cantidad y Cálculo de Donación -->
+          <!-- Columna Derecha: Configurador de Modelos, Cantidad y Donación -->
           <div class="lg:col-span-7 bg-bgCard border border-white/10 rounded-3xl p-6 sm:p-8 shadow-xl space-y-6">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -547,12 +529,8 @@
               </button>
             </div>
 
-            <!-- Grid dinámico de modelos de Ajolote -->
-            <div id="axolotlModelsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <!-- Renderizado por renderAxolotlModelsGrid() -->
-            </div>
+            <div id="axolotlModelsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
 
-            <!-- Campo especial cuando se elige "Tu propio diseño" -->
             <div id="axCustomDesignWrapper" class="hidden bg-bgMain border border-goldYellow/40 rounded-2xl p-4 space-y-2">
               <label for="axCustomDesignInput" class="block text-xs font-bold text-goldYellow">
                 Describe tu diseño personalizado (colores, accesorios o temática):
@@ -560,20 +538,10 @@
               <input id="axCustomDesignInput" type="text" placeholder="Ej. Ajolote negro con dorado estilo galaxia..." class="w-full px-3.5 py-2.5 rounded-xl bg-bgCard border border-white/15 focus:border-goldYellow focus:outline-none text-sm text-white" />
             </div>
 
-            <!-- Paso 2: Selección de Base Opcional con Chip NFC -->
-            <div class="pt-3 border-t border-white/10 space-y-2.5">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase tracking-wider text-sky-300">Paso 2 • Base NFC (Opcional)</span>
-                <span class="text-[11px] text-gray-400">No todos llevan base • Elige si la deseas</span>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <button
-                  id="axBaseOptionNone"
-                  type="button"
-            <!-- Paso 3: Cantidad y Asignación de Serie (con Ajolote Clicker interactivo) -->
+            <!-- Paso 2: Cantidad & Ajolote Clicker -->
             <div class="pt-3 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-goldYellow">Paso 3 • Cantidad & Ajolote Clicker</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-goldYellow">Paso 2 • Cantidad & Ajolote Clicker</span>
                 <div id="axolotlAssignedRangeText" class="font-display font-bold text-base text-neonPink mt-0.5">
                   Ajolote #1
                 </div>
@@ -584,8 +552,6 @@
 
               <div class="flex items-center gap-2.5 bg-bgMain border border-neonPink/30 rounded-2xl p-1.5 self-start">
                 <button type="button" onclick="changeAxolotlQty(-1)" class="w-9 h-9 rounded-xl bg-bgCard hover:bg-white/10 text-white font-bold text-lg">-</button>
-
-                <!-- Botón Clicker tipo Ajolote -->
                 <button
                   id="axolotlClickerBtn"
                   type="button"
@@ -593,27 +559,15 @@
                   title="¡Haz clic en el Ajolote para sumar cantidad!"
                   class="group relative px-3 py-1.5 rounded-xl bg-gradient-to-br from-neonPink/25 via-bgCard to-goldYellow/20 hover:from-neonPink/35 hover:to-goldYellow/30 border border-neonPink/50 flex items-center gap-2 transition-all active:scale-95"
                 >
-                  <svg class="w-7 h-7 shrink-0 drop-shadow" viewBox="0 0 64 64" fill="none">
-                    <path d="M16 24C9 20 6 15 8 12C11 13 15 17 19 21" stroke="#FF3B8D" stroke-width="3" stroke-linecap="round"/>
-                    <path d="M15 30C8 29 5 25 7 22C10 23 14 26 18 28" stroke="#FFD166" stroke-width="3" stroke-linecap="round"/>
-                    <path d="M48 24C55 20 58 15 56 12C53 13 49 17 45 21" stroke="#FF3B8D" stroke-width="3" stroke-linecap="round"/>
-                    <path d="M49 30C56 29 59 25 57 22C54 23 50 26 46 28" stroke="#FFD166" stroke-width="3" stroke-linecap="round"/>
-                    <ellipse cx="32" cy="30" rx="15" ry="12" fill="#F8FAFC"/>
-                    <circle cx="26" cy="30" r="3" fill="#0F1115"/>
-                    <circle cx="38" cy="30" r="3" fill="#0F1115"/>
-                    <circle cx="25.2" cy="29.2" r="1" fill="#FFFFFF"/>
-                    <circle cx="37.2" cy="29.2" r="1" fill="#FFFFFF"/>
-                    <path d="M29 35C30.5 37 33.5 37 35 35" stroke="#FF3B8D" stroke-width="2" stroke-linecap="round"/>
-                  </svg>
+                  <span class="text-lg">🦎</span>
                   <span id="axolotlQtyVal" class="font-display font-bold text-lg text-white min-w-[24px] text-center">1</span>
                 </button>
-
                 <button type="button" onclick="changeAxolotlQty(1)" class="w-9 h-9 rounded-xl bg-bgCard hover:bg-white/10 text-white font-bold text-lg">+</button>
                 <button type="button" onclick="resetAxolotlQty()" class="px-2.5 h-9 rounded-xl bg-bgCard hover:bg-white/10 text-[11px] font-semibold text-gray-300 hover:text-white" title="Volver a 1 pieza">1x</button>
               </div>
             </div>
 
-            <!-- Tarjeta de Transparencia de Donación (10% o 15%) -->
+            <!-- Donación -->
             <div class="bg-emerald-500/10 border border-emerald-400/30 rounded-2xl p-4 flex items-center justify-between gap-4">
               <div class="flex items-start gap-3">
                 <span id="axolotlDonationPctBadge" class="px-2.5 py-1 rounded-xl bg-emerald-500/20 text-emerald-300 font-display font-bold text-sm shrink-0">
@@ -623,17 +577,17 @@
                   <div id="axolotlDonationTitle" class="text-xs sm:text-sm font-bold text-white">
                     Donación directa de esta compra (10%)
                   </div>
-                  <div id="axolotlDonationSubtitle" class="text-[11px] text-emerald-200/80 mt-0.5">
+                  <div class="text-[11px] text-emerald-200/80 mt-0.5">
                     Sube al 15% en "Tu propio diseño" o en compras de $900+ MXN
                   </div>
                 </div>
               </div>
               <div id="axolotlDonationPreview" class="font-display font-bold text-lg sm:text-xl text-emerald-400 shrink-0">
-                $16 MXN
+                $24 MXN
               </div>
             </div>
 
-            <!-- Paso 3: Total y Botón de Apartado -->
+            <!-- Total y Botón Apartar -->
             <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <div class="text-xs text-gray-400">Total de esta selección</div>
@@ -648,7 +602,7 @@
           </div>
         </div>
 
-        <!-- Galería en Vivo: Últimos Ajolotes Vendidos (muestra automáticamente el modelo exacto vendido) -->
+        <!-- Últimos Ajolotes Vendidos & Buscador por # -->
         <div class="mt-8 bg-bgCard border border-white/10 rounded-3xl p-6 sm:p-8 shadow-xl">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
             <div>
@@ -657,11 +611,8 @@
             </div>
             <span class="text-xs text-gray-400">Haz clic en cualquier pieza vendida para ver su certificado</span>
           </div>
-          <div id="soldAxolotlsGallery" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
-            <!-- Renderizado dinámicamente por renderSoldAxolotlsGallery() -->
-          </div>
+          <div id="soldAxolotlsGallery" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3"></div>
 
-          <!-- Buscador Público por Número de Serie -->
           <div class="mt-6 pt-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <h4 class="font-display font-bold text-sm text-white">🔍 Consulta cualquier Ajolote por su número</h4>
@@ -676,7 +627,7 @@
           </div>
         </div>
 
-        <!-- Muro de Transparencia de Donaciones ("Impacto Real") -->
+        <!-- Muro de Donaciones -->
         <div class="mt-8 bg-gradient-to-br from-emerald-950/50 via-bgCard to-bgCard border border-emerald-400/30 rounded-3xl p-6 sm:p-8 shadow-xl space-y-6">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div class="space-y-2 max-w-2xl">
@@ -685,7 +636,7 @@
               </div>
               <h3 class="font-display font-bold text-2xl text-white">Evidencia real de cada entrega cada 15 días</h3>
               <p id="donationCauseText" class="text-xs sm:text-sm text-gray-300 leading-relaxed">
-                Causa apoyada: Conservación del hábitat del Ajolote Mexicano y apoyo comunitario local en Nuevo León. Cada 15 días publicamos aquí los comprobantes de transferencia y fotos de entrega.
+                Causa apoyada: Conservación del hábitat del Ajolote Mexicano y apoyo comunitario local en Nuevo León.
               </p>
             </div>
 
@@ -693,7 +644,6 @@
               <div class="bg-bgMain border border-emerald-400/30 rounded-2xl px-5 py-4 text-center min-w-[180px]">
                 <div class="text-[11px] uppercase tracking-wider text-gray-400 font-semibold">Total Donado a la Fecha</div>
                 <div id="totalDonatedDisplay" class="font-display font-bold text-2xl sm:text-3xl text-emerald-400 mt-0.5">$1,480 MXN</div>
-                <div class="text-[10px] text-emerald-300/80 mt-0.5">Actualización quincenal (cada 15 días)</div>
               </div>
               <div class="flex flex-col gap-2">
                 <button id="adminDonationEditBtn" type="button" onclick="editDonationImpactWall()" class="hidden px-4 py-2.5 rounded-xl bg-bgMain hover:bg-bgElevated border border-emerald-400/40 text-emerald-300 text-xs font-bold transition-all">
@@ -706,49 +656,21 @@
             </div>
           </div>
 
-          <!-- Galería de Evidencias y Comprobantes cada 15 días -->
-          <div class="pt-5 border-t border-emerald-400/20">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-              <div class="text-xs font-bold uppercase tracking-wider text-emerald-300">
-                📸 Evidencias y Comprobantes de Entrega (Se actualiza cada 15 días)
-              </div>
-              <span class="text-[11px] text-gray-400">Haz clic en cualquier comprobante para verlo completo</span>
-            </div>
-
-            <div id="donationProofsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              <!-- Renderizado dinámicamente por renderDonationProofsGrid() -->
-            </div>
-          </div>
+          <div id="donationProofsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </div>
+      </div>
+    </section>
+  </div>
 
-        <!-- Reseñas y Prueba Social de Clientes -->
-        <div class="mt-8 bg-bgCard border border-white/10 rounded-3xl p-6 sm:p-8 shadow-xl">
-          <div class="mb-5">
-            <span class="text-xs font-bold uppercase tracking-wider text-goldYellow">Comunidad JNG3D</span>
-            <h3 class="font-display font-bold text-xl text-white">Lo que dicen nuestros clientes</h3>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-            <div class="bg-bgMain border border-white/10 rounded-2xl p-4 space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="font-bold text-white">Sofía M. • Monterrey</span>
-                <span class="text-goldYellow">★★★★★</span>
-              </div>
-              <p class="text-gray-300 leading-relaxed">"Pedí el Ajolote Catrina numerado y cuando escaneé su chip NFC salió el certificado exacto de mi pieza. ¡El detalle del esqueleto está brutal!"</p>
-            </div>
-            <div class="bg-bgMain border border-white/10 rounded-2xl p-4 space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="font-bold text-white">Tacos & Café Barrio • San Pedro</span>
-                <span class="text-goldYellow">★★★★★</span>
-  <!-- ==================== FOOTER CON REDES Y ACCESO DISCRETO ADMIN ==================== -->
+  <!-- FOOTER CON ACCESO ADMIN -->
   <footer class="border-t border-white/10 bg-bgCard/50 py-8 mt-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
       <div>
         <span class="font-display font-bold text-white">JNG<span class="text-neonPink">3D</span></span> • Impresión 3D Personalizada en Monterrey, Nuevo León.
       </div>
       <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-        <a href="https://www.instagram.com/jng3d?jplx=cWhpOWtxdm91aWs2&utm_source=qr" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-neonPink/15 border border-neonPink/40 hover:bg-neonPink/25 text-neonPink font-semibold transition-colors flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-          <span>Instagram @jng3d</span>
+        <a href="https://www.instagram.com/jng3d?jplx=cWhpOWtxdm91aWs2&utm_source=qr" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-neonPink/15 border border-neonPink/40 hover:bg-neonPink/25 text-neonPink font-semibold transition-colors">
+          Instagram @jng3d
         </a>
         <button type="button" onclick="toggleCustomerService(true)" class="hover:text-white transition-colors">Servicio al Cliente</button>
         <button id="adminLockBtn" type="button" onclick="handleAdminButtonClick()" class="px-2.5 py-1 rounded-lg bg-bgMain border border-white/10 hover:border-white/30 text-gray-400 hover:text-white transition-colors flex items-center gap-1" title="Acceso Administrador">
@@ -759,7 +681,7 @@
     </div>
   </footer>
 
-  <!-- ==================== BOTÓN FLOTANTE WHATSAPP ==================== -->
+  <!-- BOTÓN FLOTANTE WHATSAPP -->
   <a
     href="https://wa.me/528129113632?text=%C2%A1Hola%20JNG3D!%20Vi%20su%20p%C3%A1gina%20web%20y%20me%20gustar%C3%ADa%20m%C3%A1s%20informaci%C3%B3n."
     target="_blank"
@@ -767,11 +689,10 @@
     aria-label="Contactar por WhatsApp JNG3D"
     class="fixed bottom-5 right-5 z-40 flex items-center gap-2 px-4 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-bgMain font-bold text-xs shadow-xl transition-transform hover:scale-105 active:scale-95"
   >
-    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.49l4.614-1.464A11.946 11.946 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
-    <span class="hidden sm:inline">WhatsApp JNG3D</span>
+    <span>WhatsApp JNG3D</span>
   </a>
 
-  <!-- ==================== MODAL: CERTIFICADO DIGITAL ESCANEADO POR NFC ==================== -->
+  <!-- MODAL: CERTIFICADO NFC -->
   <div id="nfcCertOverlay" onclick="closeNfcCertificateModal()" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md"></div>
   <div id="nfcCertModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
     <div class="bg-bgCard border-2 border-neonPink/60 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-neon pointer-events-auto space-y-5 relative overflow-hidden">
@@ -794,7 +715,7 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: PIN ADMINISTRADOR ==================== -->
+  <!-- MODAL: PIN ADMINISTRADOR -->
   <div id="adminPinOverlay" onclick="toggleAdminPinModal(false)" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm"></div>
   <div id="adminPinModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
     <div class="bg-bgCard border border-white/15 rounded-3xl max-w-sm w-full p-6 shadow-2xl pointer-events-auto space-y-4">
@@ -812,7 +733,7 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: SUBIR EVIDENCIA DE DONACIÓN (CADA 15 DÍAS) ==================== -->
+  <!-- MODAL: EVIDENCIA DONACIÓN -->
   <div id="donProofOverlay" onclick="toggleDonationProofModal(false)" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm"></div>
   <div id="donProofModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
     <div class="bg-bgCard border border-emerald-400/40 rounded-3xl max-w-md w-full p-6 shadow-2xl pointer-events-auto space-y-4">
@@ -823,7 +744,7 @@
       <form onsubmit="submitNewDonationProof(event)" class="space-y-3">
         <div>
           <label class="block text-xs font-semibold text-gray-300 mb-1">Título del corte (cada 15 días)</label>
-          <input id="proofTitleInput" type="text" required placeholder="Ej. Corte Quincenal #2 • Ajolotes #13 al #24" class="w-full px-3.5 py-2.5 rounded-xl bg-bgMain border border-white/15 text-sm text-white focus:border-emerald-400 focus:outline-none" />
+          <input id="proofTitleInput" type="text" required placeholder="Ej. Corte Quincenal #2" class="w-full px-3.5 py-2.5 rounded-xl bg-bgMain border border-white/15 text-sm text-white focus:border-emerald-400 focus:outline-none" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
@@ -836,12 +757,12 @@
           </div>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-gray-300 mb-1">Destino / Santuario / Descripción</label>
-          <input id="proofDescInput" type="text" required placeholder="Ej. Transferencia verificada a refugio de ajolotes / insumos" class="w-full px-3.5 py-2.5 rounded-xl bg-bgMain border border-white/15 text-sm text-white focus:border-emerald-400 focus:outline-none" />
+          <label class="block text-xs font-semibold text-gray-300 mb-1">Destino / Descripción</label>
+          <input id="proofDescInput" type="text" required placeholder="Ej. Transferencia verificada" class="w-full px-3.5 py-2.5 rounded-xl bg-bgMain border border-white/15 text-sm text-white focus:border-emerald-400 focus:outline-none" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-emerald-300 mb-1">Foto del comprobante o entrega real</label>
-          <input id="proofImageFileInput" type="file" accept="image/*" required class="w-full text-xs text-gray-300 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-500 file:text-bgMain hover:file:bg-emerald-400 cursor-pointer" />
+          <label class="block text-xs font-semibold text-emerald-300 mb-1">Foto del comprobante</label>
+          <input id="proofImageFileInput" type="file" accept="image/*" required class="w-full text-xs text-gray-300 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-500 file:text-bgMain cursor-pointer" />
         </div>
         <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-bgMain font-bold text-xs transition-all">
           Publicar Evidencia en la Web
@@ -850,12 +771,12 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: VISOR EN GRANDE DE EVIDENCIA DE DONACIÓN ==================== -->
+  <!-- MODAL: VISOR EVIDENCIA -->
   <div id="proofViewerOverlay" onclick="closeProofViewerModal()" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md"></div>
   <div id="proofViewerModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
     <div class="bg-bgCard border border-emerald-400/50 rounded-3xl max-w-lg w-full p-6 shadow-2xl pointer-events-auto space-y-4">
       <div class="flex items-center justify-between gap-2">
-        <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">✅ Evidencia Verificada • Corte 15 días</span>
+        <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">✅ Evidencia Verificada</span>
         <button type="button" onclick="closeProofViewerModal()" class="text-gray-400 hover:text-white text-lg">✕</button>
       </div>
       <div class="rounded-2xl bg-bgMain border border-white/10 overflow-hidden max-h-[60vh] flex items-center justify-center">
@@ -872,7 +793,7 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: ADMINISTRAR MODELOS DE AJOLOTE ==================== -->
+  <!-- MODAL: ADMIN MODELOS -->
   <div id="axMgrOverlay" onclick="toggleAxolotlManager(false)" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm"></div>
   <div id="axMgrModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
     <div class="bg-bgCard border border-white/15 rounded-3xl max-w-md w-full p-6 shadow-2xl pointer-events-auto space-y-5">
@@ -884,7 +805,7 @@
       <form onsubmit="addNewAxolotlModelFromUI(event)" class="space-y-3">
         <div>
           <label class="block text-xs font-semibold text-gray-300 mb-1">Nombre del modelo</label>
-          <input id="newAxName" type="text" required placeholder="Ej. 3. Ajolote Dragón Edición Limitada" class="w-full px-3.5 py-2.5 rounded-xl bg-bgMain border border-white/15 text-sm text-white focus:border-neonPink focus:outline-none" />
+          <input id="newAxName" type="text" required placeholder="Ej. 3. Ajolote Dragón" class="w-full px-3.5 py-2.5 rounded-xl bg-bgMain border border-white/15 text-sm text-white focus:border-neonPink focus:outline-none" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
@@ -892,7 +813,7 @@
             <input id="newAxPrice" type="number" min="50" required value="260" class="w-full px-3.5 py-2.5 rounded-xl bg-bgMain border border-white/15 text-sm text-white focus:border-neonPink focus:outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-gray-300 mb-1">Piezas disponibles (stock)</label>
+            <label class="block text-xs font-semibold text-gray-300 mb-1">Stock</label>
             <input id="newAxStock" type="number" min="1" required value="10" class="w-full px-3.5 py-2.5 rounded-xl bg-bgMain border border-white/15 text-sm text-white focus:border-neonPink focus:outline-none" />
           </div>
         </div>
@@ -903,7 +824,7 @@
           </div>
           <label class="flex items-center gap-2 pt-4 text-xs font-semibold text-goldYellow cursor-pointer">
             <input id="newAxIsLimited" type="checkbox" checked class="w-4 h-4 accent-goldYellow rounded" />
-            <span>Marcar como Modelo Limitado</span>
+            <span>Modelo Limitado</span>
           </label>
         </div>
         <button type="submit" class="w-full py-3 rounded-xl bg-neonPink hover:bg-neonPinkHover text-white font-semibold text-xs shadow-neon transition-all">
@@ -912,13 +833,13 @@
       </form>
 
       <div class="border-t border-white/10 pt-3 space-y-2">
-        <div class="text-xs font-semibold text-gray-400">Modelos activos (edita stock o si es limitado):</div>
+        <div class="text-xs font-semibold text-gray-400">Modelos activos:</div>
         <div id="axMgrCurrentList" class="space-y-2 max-h-56 overflow-y-auto text-xs"></div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MODAL: SERVICIO AL CLIENTE ==================== -->
+  <!-- MODAL: SERVICIO AL CLIENTE -->
   <div id="csOverlay" onclick="toggleCustomerService(false)" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm"></div>
   <div id="csModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
     <div class="bg-bgCard border border-white/15 rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl pointer-events-auto space-y-5">
@@ -930,20 +851,9 @@
         <button type="button" onclick="toggleCustomerService(false)" class="text-gray-400 hover:text-white text-lg">✕</button>
       </div>
 
-      <div class="space-y-2.5 text-xs text-gray-300">
-        <div class="bg-bgMain border border-white/10 rounded-2xl p-3.5">
-          <div class="font-bold text-white mb-1">¿Cuál es el tiempo de fabricación y entrega?</div>
-          <p class="text-gray-400">De 2 a 4 días hábiles en Monterrey (entrega personal o Uber Flash) y de 3 a 5 días hábiles por paquetería a todo México.</p>
-        </div>
-        <div class="bg-bgMain border border-white/10 rounded-2xl p-3.5">
-          <div class="font-bold text-white mb-1">¿Cómo funciona la serie numerada y modelos limitados?</div>
-          <p class="text-gray-400">La numeración es infinita y consecutiva (#13, #14, #15...), pero cada modelo muestra cuántas piezas hay disponibles y lanzamos modelos limitados por temporada que no se vuelven a repetir.</p>
-        </div>
-      </div>
-
-      <form onsubmit="sendCustomerServiceWhatsApp(event)" class="space-y-3 pt-2 border-t border-white/10">
+      <form onsubmit="sendCustomerServiceWhatsApp(event)" class="space-y-3">
         <label for="csMessageInput" class="block text-xs font-semibold text-gray-300">¿Tienes alguna duda sobre tu pedido o diseño?</label>
-        <textarea id="csMessageInput" rows="2" required placeholder="Escribe aquí tu consulta y te respondemos directo por WhatsApp..." class="w-full px-3.5 py-2.5 rounded-xl bg-bgMain border border-white/15 text-sm text-white focus:border-emerald-400 focus:outline-none"></textarea>
+        <textarea id="csMessageInput" rows="3" required placeholder="Escribe aquí tu consulta..." class="w-full px-3.5 py-2.5 rounded-xl bg-bgMain border border-white/15 text-sm text-white focus:border-emerald-400 focus:outline-none"></textarea>
         <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-bgMain font-bold text-xs transition-all">
           Enviar mensaje a Soporte por WhatsApp
         </button>
@@ -951,7 +861,7 @@
     </div>
   </div>
 
-  <!-- ==================== DRAWER LATERAL DEL CARRITO / PEDIDO ==================== -->
+  <!-- DRAWER CARRITO -->
   <div id="cartOverlay" onclick="toggleCart(false)" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm"></div>
   <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-bgCard border-l border-white/15 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
     <div class="p-5 border-b border-white/10 flex items-center justify-between">
@@ -969,7 +879,6 @@
     </div>
 
     <div class="p-5 border-t border-white/10 bg-bgMain space-y-3">
-      <!-- Opciones de Entrega y Método de Pago -->
       <div class="grid grid-cols-2 gap-2 text-xs">
         <div>
           <label for="cartDeliverySelect" class="block text-[11px] text-gray-400 mb-1">Entrega</label>
@@ -1013,239 +922,17 @@
     </div>
   </aside>
 
-  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <!-- TOAST -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-bgElevated border border-neonPink/50 text-white text-xs font-semibold shadow-2xl opacity-0 translate-y-4 pointer-events-none transition-all duration-300">
     <span id="toastText">Listo</span>
   </div>
 
-  <!-- ==================== CONEXIÓN NUBE EN TIEMPO REAL (FIRESTORE) ==================== -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, onSnapshot, setDoc, runTransaction } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-    async function initGlobalAxolotlCloudSync() {
-      try {
-        if (typeof __firebase_config === 'undefined') return;
-        const firebaseConfig = JSON.parse(__firebase_config);
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
-
-        // Regla 3: Autenticar antes de consultar Firestore
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
-        }
-
-        const user = auth.currentUser;
-        if (!user) return;
-
-        // Regla 1: Ruta pública estricta /artifacts/{appId}/public/data/counters/axolotl
-        const counterRef = doc(db, 'artifacts', appId, 'public', 'data', 'counters', 'axolotl');
-        const photosRef = doc(db, 'artifacts', appId, 'public', 'data', 'axolotl_media', 'photos_by_serial');
-        const registryRef = doc(db, 'artifacts', appId, 'public', 'data', 'axolotl_media', 'serial_registry');
-        // Escucha en tiempo real del registro automático: qué modelo se vendió en cada número (#13, #14...) + modelos + videos + galería por modelo + muro de donaciones
-        onSnapshot(registryRef, (snap) => {
-          if (snap.exists()) {
-            const data = snap.data();
-            window.syncGlobalAxolotlRegistry(
-              data.soldModelsBySerial || {},
-              data.modelVideos || {},
-              data.customModelsList || null,
-              data.donationImpact || null,
-              data.modelGalleries || {}
-            );
-          }
-        }, (err) => {
-          console.error("Error escuchando registro de modelos vendidos:", err);
-        });
-
-        // Guardar galería de múltiples fotos por modelo en la nube
-        window.saveGlobalModelGalleriesCloud = async function (galleriesMap) {
-          if (!auth.currentUser) return;
-          try {
-            await setDoc(registryRef, { modelGalleries: galleriesMap }, { merge: true });
-          } catch (e) {
-            console.error("Error guardando galería del modelo:", e);
-          }
-        };
-
-        // Guardar datos del muro de impacto de donaciones en la nube
-        window.saveGlobalDonationImpactCloud = async function (impactObj) {
-          if (!auth.currentUser) return;
-          try {
-            await setDoc(registryRef, { donationImpact: impactObj }, { merge: true });
-          } catch (e) {
-            console.error("Error guardando muro de donaciones:", e);
-          }
-        };
-
-        // Guardar lista actualizada de modelos (por ej. cuando agregas "Ajolote Dragón")
-        window.saveGlobalAxolotlModelsCloud = async function (modelsList) {
-          if (!auth.currentUser) return;
-          try {
-            await setDoc(registryRef, { customModelsList: modelsList }, { merge: true });
-          } catch (e) {
-            console.error("Error guardando lista de modelos:", e);
-          }
-        };
-
-        // Guardar URL de video oficial para un modelo (ej. Catrina Esquelético, Ángel Celestial o Ajolote Dragón)
-        window.saveGlobalModelVideoCloud = async function (modelId, videoUrl) {
-          if (!auth.currentUser) return;
-          try {
-            const currentVideos = { ...window.getAxolotlModelVideosMap() };
-            if (videoUrl) {
-              currentVideos[modelId] = videoUrl;
-            } else {
-              delete currentVideos[modelId];
-            }
-            await setDoc(registryRef, { modelVideos: currentVideos }, { merge: true });
-          } catch (e) {
-            console.error("Error guardando video de modelo:", e);
-          }
-        };
-
-        // Guardar o quitar foto de un número de serie en la nube
-        window.saveGlobalAxolotlPhotoCloud = async function (serialNum, dataUrlOrNull) {
-          if (!auth.currentUser) return;
-          try {
-            const updatedMap = { ...window.getAxolotlPhotosMap() };
-            if (dataUrlOrNull) {
-              updatedMap[String(serialNum)] = dataUrlOrNull;
-            } else {
-              delete updatedMap[String(serialNum)];
-            }
-            await setDoc(photosRef, { photos: updatedMap }, { merge: false });
-          } catch (e) {
-            console.error("Error guardando foto en la nube:", e);
-          }
-        };
-
-        // Exponer función segura para incrementar globalmente al confirmar pedido y registrar qué modelo exacto se vendió
-        window.incrementGlobalAxolotlSerialCloud = async function (qtySold, soldItemsDetails = []) {
-          if (!auth.currentUser || qtySold <= 0) return;
-          try {
-            let assignedStartSerial = 1;
-            await runTransaction(db, async (transaction) => {
-              const sfDoc = await transaction.get(counterRef);
-              const currentNext = (sfDoc.exists() && typeof sfDoc.data().nextSerial === 'number')
-                ? sfDoc.data().nextSerial
-                : 1;
-              assignedStartSerial = currentNext;
-              transaction.set(counterRef, { nextSerial: currentNext + qtySold }, { merge: true });
-            });
-
-            // Registrar automáticamente cada número vendido con su modelo exacto (id + nombre + video)
-            if (soldItemsDetails.length > 0) {
-              const updatedRegistry = { ...window.getSoldModelsBySerialMap() };
-              soldItemsDetails.forEach((detail, idx) => {
-                updatedRegistry[String(assignedStartSerial + idx)] = detail;
-              });
-              await setDoc(registryRef, { soldModelsBySerial: updatedRegistry }, { merge: true });
-            }
-          } catch (e) {
-            console.error("Error actualizando contador global:", e);
-          }
-        };
-      } catch (err) {
-        console.error("No se pudo iniciar sincronización en la nube:", err);
-      }
-    }
-
-    initGlobalAxolotlCloudSync();
-  </script>
-
-  <!-- ==================== JAVASCRIPT PRINCIPAL ==================== -->
+  <!-- JAVASCRIPT PRINCIPAL -->
   <script>
-    // Número de WhatsApp de JNG3D (Monterrey / Guadalupe, NL)
     const WHATSAPP_NUMBER = "528129113632";
-
-    // PIN privado para editar fotos y modelos (cámbialo aquí cuando gustes)
     const ADMIN_SECRET_PIN = "13312505";
     let isAdminUnlocked = false;
 
-    function handleAdminButtonClick() {
-      if (isAdminUnlocked) {
-        isAdminUnlocked = false;
-        applyAdminVisibility();
-        showToast("Modo Administrador bloqueado");
-      } else {
-        toggleAdminPinModal(true);
-      }
-    }
-
-    function toggleAdminPinModal(open) {
-      const overlay = document.getElementById("adminPinOverlay");
-      const modal = document.getElementById("adminPinModal");
-      const input = document.getElementById("adminPinInput");
-      const err = document.getElementById("adminPinError");
-      if (!overlay || !modal) return;
-      if (open) {
-        if (err) err.classList.add("hidden");
-        if (input) input.value = "";
-        overlay.classList.remove("hidden");
-        modal.classList.remove("hidden");
-        setTimeout(() => input && input.focus(), 50);
-      } else {
-        overlay.classList.add("hidden");
-        modal.classList.add("hidden");
-      }
-    }
-
-    function verifyAdminPin(event) {
-      event.preventDefault();
-      const input = document.getElementById("adminPinInput");
-      const err = document.getElementById("adminPinError");
-      if (!input) return;
-      if (input.value.trim() === ADMIN_SECRET_PIN) {
-        isAdminUnlocked = true;
-        toggleAdminPinModal(false);
-        applyAdminVisibility();
-        showToast("Modo Administrador activado");
-      } else if (err) {
-        err.classList.remove("hidden");
-      }
-    }
-
-    function applyAdminVisibility() {
-      const photoControls = document.getElementById("adminPhotoControls");
-      const modelsBtn = document.getElementById("adminModelsBtn");
-      const donationEditBtn = document.getElementById("adminDonationEditBtn");
-      const addProofBtn = document.getElementById("adminAddDonationProofBtn");
-      const lockIcon = document.getElementById("adminLockIcon");
-      const lockLabel = document.getElementById("adminLockLabel");
-      const lockBtn = document.getElementById("adminLockBtn");
-
-      if (photoControls) {
-        photoControls.classList.toggle("hidden", !isAdminUnlocked);
-      }
-      if (modelsBtn) {
-        modelsBtn.classList.toggle("hidden", !isAdminUnlocked);
-      }
-      if (donationEditBtn) {
-        donationEditBtn.classList.toggle("hidden", !isAdminUnlocked);
-      }
-      if (addProofBtn) {
-        addProofBtn.classList.toggle("hidden", !isAdminUnlocked);
-      }
-      if (typeof renderDonationProofsGrid === "function") {
-        renderDonationProofsGrid();
-      }
-      if (lockIcon) lockIcon.textContent = isAdminUnlocked ? "🔓" : "🔒";
-      if (lockLabel) lockLabel.textContent = isAdminUnlocked ? "Salir Admin" : "Admin";
-      if (lockBtn) {
-        lockBtn.className = isAdminUnlocked
-          ? "px-2.5 py-1 rounded-lg bg-neonPink/20 border border-neonPink/50 text-neonPink font-semibold transition-colors flex items-center gap-1"
-          : "px-2.5 py-1 rounded-lg bg-bgMain border border-white/10 hover:border-white/30 text-gray-400 hover:text-white transition-colors flex items-center gap-1";
-      }
-    }
-
-    // Paleta de 12 Colores Estándar de Filamento
     const FILAMENTS = [
       { id: "blanco", name: "Blanco", hex: "#F8FAFC", finish: "PLA+ Mate" },
       { id: "negro", name: "Negro Carbón", hex: "#1E293B", finish: "PLA+ Mate" },
@@ -1261,7 +948,6 @@
       { id: "plata", name: "Gris Plata", hex: "#94A3B8", finish: "PETG Técnico" }
     ];
 
-    // Catálogo de Productos JNG3D
     const PRODUCTS = [
       {
         id: "nfc-lote-25",
@@ -1270,95 +956,171 @@
         title: "Paquete 25 Llaveros NFC con tu Logo",
         description: "Impresión multicolor con chip NTAG213 programado hacia tu Instagram, menú digital o WhatsApp.",
         price: 1125,
-        unitLabel: "$45 MXN c/u (25 pzas)",
-        isWholesale: true,
-        svg: `<svg class="w-24 h-24" viewBox="0 0 100 100" fill="none">
-                <rect x="24" y="20" width="52" height="60" rx="14" stroke="#FF3B8D" stroke-width="4" fill="#181B22"/>
-                <circle cx="50" cy="34" r="4" fill="#FFD166"/>
-                <path d="M40 56C45 50 55 50 60 56M35 49C43 40 57 40 65 49" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round"/>
-              </svg>`
+        unitLabel: "$45 MXN c/u (25 pzas)"
       },
       {
         id: "nfc-stand-mostrador",
         category: "nfc",
         badge: "Negocios & Cafés",
         title: "Stand de Mostrador NFC + QR",
-        description: "Base de escritorio personalizada con tu logotipo para recibir reseñas de Google o pagos al instante.",
+        description: "Base de escritorio personalizada con tu logotipo para recibir reseñas o pagos al instante.",
         price: 290,
-        unitLabel: "Por pieza",
-        isWholesale: false,
-        svg: `<svg class="w-24 h-24" viewBox="0 0 100 100" fill="none">
-                <path d="M25 76H75L66 24H34L25 76Z" stroke="#FFD166" stroke-width="4" fill="#181B22"/>
-                <circle cx="50" cy="48" r="10" stroke="#FF3B8D" stroke-width="3.5"/>
-              </svg>`
+        unitLabel: "Por pieza"
       },
       {
         id: "figura-dragon-articulado",
         category: "figuras",
         badge: "Coleccionable",
         title: "Dragón Cristal Articulado (35 cm)",
-        description: "Figura flexible impresa en una sola pieza con escamas detalladas y acabado bicolor o sólido.",
+        description: "Figura flexible impresa en una sola pieza con escamas detalladas.",
         price: 340,
-        unitLabel: "Por pieza",
-        isWholesale: false,
-        svg: `<svg class="w-24 h-24" viewBox="0 0 100 100" fill="none">
-                <path d="M24 65C32 35 68 35 76 65" stroke="#FF3B8D" stroke-width="6" stroke-linecap="round"/>
-                <circle cx="50" cy="45" r="9" fill="#FFD166"/>
-              </svg>`
-      },
-      {
-        id: "figura-tejida-regalo",
-        category: "figuras",
-        badge: "Regalo Ideal",
-        title: "Figura Estilo Tejido / Amigurumi 3D",
-        description: "Textura artesanal de estambre impresa en alta resolución, perfecta para escritorio o regalo.",
-        price: 220,
-        unitLabel: "Por pieza",
-        isWholesale: false,
-        svg: `<svg class="w-24 h-24" viewBox="0 0 100 100" fill="none">
-                <circle cx="50" cy="40" r="18" stroke="#38BDF8" stroke-width="4" fill="#181B22"/>
-                <rect x="34" y="60" width="32" height="24" rx="12" stroke="#FF3B8D" stroke-width="4" fill="#181B22"/>
-              </svg>`
+        unitLabel: "Por pieza"
       },
       {
         id: "piezas-refaccion-medida",
         category: "piezas",
         badge: "Uso Rudo • PETG",
         title: "Engranes, Soportes y Refacciones 3D",
-        description: "Reemplazo de piezas rotas para electrodomésticos, autos, soportes de pared o prototipos funcionales.",
+        description: "Reemplazo de piezas rotas, soportes o prototipos funcionales.",
         price: 180,
-        unitLabel: "Desde $180 MXN",
-        isWholesale: false,
-        svg: `<svg class="w-24 h-24" viewBox="0 0 100 100" fill="none">
-                <circle cx="50" cy="50" r="22" stroke="#94A3B8" stroke-width="5" stroke-dasharray="8 6"/>
-                <circle cx="50" cy="50" r="9" stroke="#FFD166" stroke-width="3.5"/>
-              </svg>`
+        unitLabel: "Desde $180 MXN"
       }
     ];
 
-    // Estado de la Tienda y Carrito
     let selectedFilament = FILAMENTS[0];
     let currentCategory = "all";
     let currentNfcQty = 25;
     let currentNfcUnitPrice = 45;
     let cart = [];
 
-    // ==================== NAVEGACIÓN ENTRE LOS 2 APARTADOS ====================
+    let axolotlGlobalNextSerial = 1;
+    let MIS_AJOLOTES = [
+      { id: 'ax-catrina', label: '1. Ajolote Catrina / Esquelético', desc: 'Negro con esqueleto blanco y detalles rosa/oro', price: 240, stock: 20, isLimited: false, baseRate: 0.10, isCustom: false, videoUrl: '' },
+      { id: 'ax-angel', label: '2. Ajolote Ángel / Celestial', desc: 'Blanco perlado con cuernos dorados y detalles rosa', price: 240, stock: 15, isLimited: false, baseRate: 0.10, isCustom: false, videoUrl: '' },
+      { id: 'custom', label: 'Tu propio diseño', desc: 'Pieza única a medida • Colores a tu gusto', price: 550, stock: null, isLimited: true, baseRate: 0.15, isCustom: true, videoUrl: '' }
+    ];
+
+    let SOLD_MODELS_BY_SERIAL = {};
+    let MODEL_VIDEOS_MAP = {};
+    let MODEL_GALLERIES_MAP = {};
+    let activeModelGalleryPhotoIndex = -1;
+    let AXOLOTL_PHOTOS_BY_SERIAL = {};
+    let previewAxolotlSerial = 1;
+    let activeScannedNfcSerial = null;
+    let selectedAxolotlSize = 'ax-catrina';
+    let selectedAxolotlQty = 1;
+    let axolotlClickerTaps = 0;
+
+    let DONATION_IMPACT_STATE = {
+      totalAmount: 1480,
+      causeText: 'Causa apoyada: Conservación del hábitat del Ajolote Mexicano y apoyo comunitario local en Nuevo León.',
+      proofs: []
+    };
+
+    const JNG3D_LOCAL_STORAGE_KEY = 'jng3d_state_v1';
+
+    function saveJng3dLocalState() {
+      try {
+        localStorage.setItem(JNG3D_LOCAL_STORAGE_KEY, JSON.stringify({
+          axolotlGlobalNextSerial,
+          MIS_AJOLOTES,
+          SOLD_MODELS_BY_SERIAL,
+          MODEL_VIDEOS_MAP,
+          MODEL_GALLERIES_MAP,
+          AXOLOTL_PHOTOS_BY_SERIAL,
+          DONATION_IMPACT_STATE
+        }));
+      } catch (e) {
+        console.warn("No se pudo guardar localmente:", e);
+      }
+    }
+
+    function loadJng3dLocalState() {
+      try {
+        const raw = localStorage.getItem(JNG3D_LOCAL_STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (typeof parsed.axolotlGlobalNextSerial === 'number' && parsed.axolotlGlobalNextSerial >= 1) {
+          axolotlGlobalNextSerial = parsed.axolotlGlobalNextSerial;
+          previewAxolotlSerial = axolotlGlobalNextSerial;
+        }
+        if (Array.isArray(parsed.MIS_AJOLOTES) && parsed.MIS_AJOLOTES.length > 0) {
+          MIS_AJOLOTES = parsed.MIS_AJOLOTES;
+          if (!MIS_AJOLOTES.some(m => m.id === selectedAxolotlSize)) {
+            selectedAxolotlSize = MIS_AJOLOTES[0].id;
+          }
+        }
+        if (parsed.SOLD_MODELS_BY_SERIAL) SOLD_MODELS_BY_SERIAL = parsed.SOLD_MODELS_BY_SERIAL;
+        if (parsed.MODEL_VIDEOS_MAP) MODEL_VIDEOS_MAP = parsed.MODEL_VIDEOS_MAP;
+        if (parsed.MODEL_GALLERIES_MAP) MODEL_GALLERIES_MAP = parsed.MODEL_GALLERIES_MAP;
+        if (parsed.AXOLOTL_PHOTOS_BY_SERIAL) AXOLOTL_PHOTOS_BY_SERIAL = parsed.AXOLOTL_PHOTOS_BY_SERIAL;
+        if (parsed.DONATION_IMPACT_STATE) DONATION_IMPACT_STATE = { ...DONATION_IMPACT_STATE, ...parsed.DONATION_IMPACT_STATE };
+      } catch (e) {
+        console.warn("Error cargando estado local:", e);
+      }
+    }
+
+    function handleAdminButtonClick() {
+      if (isAdminUnlocked) {
+        isAdminUnlocked = false;
+        applyAdminVisibility();
+        showToast("Modo Administrador bloqueado");
+      } else {
+        toggleAdminPinModal(true);
+      }
+    }
+
+    function toggleAdminPinModal(open) {
+      document.getElementById("adminPinOverlay")?.classList.toggle("hidden", !open);
+      document.getElementById("adminPinModal")?.classList.toggle("hidden", !open);
+      if (open) {
+        document.getElementById("adminPinError")?.classList.add("hidden");
+        const input = document.getElementById("adminPinInput");
+        if (input) { input.value = ""; setTimeout(() => input.focus(), 50); }
+      }
+    }
+
+    function verifyAdminPin(event) {
+      event.preventDefault();
+      const input = document.getElementById("adminPinInput");
+      if (!input) return;
+      if (input.value.trim() === ADMIN_SECRET_PIN) {
+        isAdminUnlocked = true;
+        toggleAdminPinModal(false);
+        applyAdminVisibility();
+        showToast("Modo Administrador activado");
+      } else {
+        document.getElementById("adminPinError")?.classList.remove("hidden");
+      }
+    }
+
+    function applyAdminVisibility() {
+      document.getElementById("adminPhotoControls")?.classList.toggle("hidden", !isAdminUnlocked);
+      document.getElementById("adminModelsBtn")?.classList.toggle("hidden", !isAdminUnlocked);
+      document.getElementById("adminDonationEditBtn")?.classList.toggle("hidden", !isAdminUnlocked);
+      document.getElementById("adminAddDonationProofBtn")?.classList.toggle("hidden", !isAdminUnlocked);
+      const lockIcon = document.getElementById("adminLockIcon");
+      const lockLabel = document.getElementById("adminLockLabel");
+      if (lockIcon) lockIcon.textContent = isAdminUnlocked ? "🔓" : "🔒";
+      if (lockLabel) lockLabel.textContent = isAdminUnlocked ? "Salir Admin" : "Admin";
+      updateRemoveVideoButtonVisibility();
+      renderDonationProofsGrid();
+    }
+
+    function switchApartado(apartado) {
+      const isAjolote = apartado === 'ajolote';
+      document.getElementById('apartado-tienda')?.classList.toggle('hidden', isAjolote);
+      document.getElementById('apartado-ajolote')?.classList.toggle('hidden', !isAjolote);
+      if (isAjolote) updateAxolotlUI();
+    }
+
     function renderFilaments() {
       const grid = document.getElementById("filamentGrid");
       if (!grid) return;
       grid.innerHTML = FILAMENTS.map(f => {
-        const isSelected = selectedFilament && selectedFilament.id === f.id;
+        const active = selectedFilament.id === f.id;
         return `
-          <button
-            type="button"
-            onclick="selectFilament('${f.id}')"
-            class="p-3 rounded-2xl border text-left transition-all flex items-center gap-2.5 ${
-              isSelected
-                ? 'bg-bgElevated border-neonPink shadow-neon'
-                : 'bg-bgCard border-white/10 hover:border-white/25'
-            }"
-          >
+          <button type="button" onclick="selectFilament('${f.id}')" class="p-3 rounded-2xl border text-left transition-all flex items-center gap-2.5 ${active ? 'bg-bgElevated border-neonPink shadow-neon' : 'bg-bgCard border-white/10 hover:border-white/25'}">
             <span class="w-6 h-6 rounded-full border border-white/30 shrink-0" style="background-color: ${f.hex};"></span>
             <div class="min-w-0">
               <div class="text-xs font-bold text-white truncate">${f.name}</div>
@@ -1369,23 +1131,20 @@
       }).join("");
     }
 
-    function selectFilament(filamentId) {
-      const found = FILAMENTS.find(f => f.id === filamentId);
+    function selectFilament(id) {
+      const found = FILAMENTS.find(f => f.id === id);
       if (!found) return;
       selectedFilament = found;
-
-      const headerDot = document.getElementById("headerColorDot");
-      const headerName = document.getElementById("headerColorName");
-      const heroDot = document.getElementById("heroColorPreviewDot");
-      const heroName = document.getElementById("heroColorPreviewName");
-      const activeBadge = document.getElementById("activeColorBadge");
-
-      if (headerDot) headerDot.style.backgroundColor = found.hex;
-      if (headerName) headerName.textContent = found.name;
-      if (heroDot) heroDot.style.backgroundColor = found.hex;
-      if (heroName) heroName.textContent = found.name;
-      if (activeBadge) activeBadge.textContent = found.name;
-
+      const hDot = document.getElementById("headerColorDot");
+      const hName = document.getElementById("headerColorName");
+      const pDot = document.getElementById("heroColorPreviewDot");
+      const pName = document.getElementById("heroColorPreviewName");
+      const badge = document.getElementById("activeColorBadge");
+      if (hDot) hDot.style.backgroundColor = found.hex;
+      if (hName) hName.textContent = found.name;
+      if (pDot) pDot.style.backgroundColor = found.hex;
+      if (pName) pName.textContent = found.name;
+      if (badge) badge.textContent = found.name;
       renderFilaments();
       showToast(`Color seleccionado: ${found.name}`);
     }
@@ -1393,650 +1152,133 @@
     function renderProducts() {
       const grid = document.getElementById("productGrid");
       if (!grid) return;
-      const list = currentCategory === "all"
-        ? PRODUCTS
-        : PRODUCTS.filter(p => p.category === currentCategory);
-
+      const list = currentCategory === "all" ? PRODUCTS : PRODUCTS.filter(p => p.category === currentCategory);
       grid.innerHTML = list.map(p => `
         <article class="bg-bgCard border border-white/10 hover:border-neonPink/40 rounded-3xl p-6 flex flex-col justify-between gap-5 transition-all">
-          <div class="space-y-4">
+          <div class="space-y-3">
             <div class="flex items-center justify-between gap-2">
               <span class="px-2.5 py-1 rounded-full bg-neonPink/15 text-neonPink text-[11px] font-bold">${p.badge}</span>
               <span class="text-[11px] text-gray-400">${p.unitLabel}</span>
             </div>
-            <div class="h-32 rounded-2xl bg-bgMain border border-white/10 flex items-center justify-center">
-              ${p.svg}
-            </div>
-            <div>
-              <h3 class="font-display font-bold text-lg text-white">${p.title}</h3>
-              <p class="text-xs text-gray-400 mt-1.5 leading-relaxed">${p.description}</p>
-            </div>
+            <h3 class="font-display font-bold text-lg text-white">${p.title}</h3>
+            <p class="text-xs text-gray-400 leading-relaxed">${p.description}</p>
           </div>
-
           <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
-            <div>
-              <div class="text-[10px] uppercase tracking-wider text-gray-400">Precio</div>
-              <div class="font-display font-bold text-xl text-goldYellow">$${p.price.toLocaleString('es-MX')} <span class="text-xs font-normal text-gray-400">MXN</span></div>
-            </div>
-            <button type="button" onclick="addProductToCart('${p.id}')" class="px-4 py-2.5 rounded-xl bg-neonPink hover:bg-neonPinkHover text-white font-bold text-xs shadow-neon transition-all active:scale-95">
-              + Agregar
-            </button>
+            <div class="font-display font-bold text-xl text-goldYellow">$${p.price.toLocaleString('es-MX')} <span class="text-xs font-normal text-gray-400">MXN</span></div>
+            <button type="button" onclick="addProductToCart('${p.id}')" class="px-4 py-2.5 rounded-xl bg-neonPink hover:bg-neonPinkHover text-white font-bold text-xs shadow-neon transition-all">+ Agregar</button>
           </div>
         </article>
       `).join("");
     }
 
-    function filterProducts(category) {
-      currentCategory = category;
+    function filterProducts(cat) {
+      currentCategory = cat;
       document.querySelectorAll(".filter-btn").forEach(btn => {
-        const isActive = btn.getAttribute("data-filter") === category;
-        btn.className = isActive
+        const active = btn.getAttribute("data-filter") === cat;
+        btn.className = active
           ? "filter-btn active px-4 py-2 rounded-full text-xs font-semibold bg-neonPink text-white shadow-neon transition-all"
           : "filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-bgCard border border-white/10 text-gray-300 hover:border-white/30 transition-all";
       });
       renderProducts();
     }
 
-    function addProductToCart(productId) {
-      const prod = PRODUCTS.find(p => p.id === productId);
-      if (!prod) return;
-      const itemId = `${prod.id}__${selectedFilament.id}`;
-      const existing = cart.find(i => i.id === itemId);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({
-          id: itemId,
-          name: prod.title,
-          unitPrice: prod.price,
-          qty: 1,
-          colorName: selectedFilament.name,
-          colorHex: selectedFilament.hex,
-          note: "",
-          isAxolotl: false
-        });
-      }
-      updateCartUI();
-      showToast(`"${prod.title}" agregado al pedido`);
-    }
-
     function updateNfcCalculator(val) {
       const qty = Math.max(25, parseInt(val, 10) || 25);
       currentNfcQty = qty;
-      let unitPrice = 45;
-      let tierText = "Nivel Emprendedor (25-49 pzas)";
-      if (qty >= 100) {
-        unitPrice = 32;
-        tierText = "Nivel Corporativo (100+ pzas)";
-      } else if (qty >= 50) {
-        unitPrice = 38;
-        tierText = "Nivel Negocio (50-99 pzas)";
-      }
-      currentNfcUnitPrice = unitPrice;
-      const total = qty * unitPrice;
-
-      const qtyEl = document.getElementById("nfcQtyDisplay");
-      const tierEl = document.getElementById("nfcTierLabel");
-      const unitEl = document.getElementById("nfcUnitPriceDisplay");
-      const totalEl = document.getElementById("nfcTotalDisplay");
-
-      if (qtyEl) qtyEl.textContent = `${qty} piezas`;
-      if (tierEl) tierEl.textContent = tierText;
-      if (unitEl) unitEl.textContent = `$${unitPrice} MXN`;
-      if (totalEl) totalEl.textContent = `$${total.toLocaleString('es-MX')} MXN`;
+      let unit = 45, tier = "Nivel Emprendedor (25-49 pzas)";
+      if (qty >= 100) { unit = 32; tier = "Nivel Corporativo (100+ pzas)"; }
+      else if (qty >= 50) { unit = 38; tier = "Nivel Negocio (50-99 pzas)"; }
+      currentNfcUnitPrice = unit;
+      const elQty = document.getElementById("nfcQtyDisplay");
+      const elTier = document.getElementById("nfcTierLabel");
+      const elUnit = document.getElementById("nfcUnitPriceDisplay");
+      const elTot = document.getElementById("nfcTotalDisplay");
+      if (elQty) elQty.textContent = `${qty} piezas`;
+      if (elTier) elTier.textContent = tier;
+      if (elUnit) elUnit.textContent = `$${unit} MXN`;
+      if (elTot) elTot.textContent = `$${(qty * unit).toLocaleString('es-MX')} MXN`;
     }
 
     function addCustomNfcBatchToCart() {
-      const targetLink = document.getElementById("nfcTargetLink")?.value.trim() || "";
-      const total = currentNfcQty * currentNfcUnitPrice;
+      const link = document.getElementById("nfcTargetLink")?.value.trim() || "";
       cart.push({
-        id: `nfc-lote-${Date.now()}`,
+        id: `nfc-${Date.now()}`,
         name: `Lote ${currentNfcQty} Llaveros NFC Personalizados`,
-        unitPrice: total,
+        unitPrice: currentNfcQty * currentNfcUnitPrice,
         qty: 1,
         colorName: selectedFilament.name,
         colorHex: selectedFilament.hex,
-        note: targetLink ? `Enlace NFC: ${targetLink}` : "Chip NFC NTAG213 incluido",
+        note: link ? `Enlace NFC: ${link}` : "Chip NFC NTAG213 incluido",
         isAxolotl: false
       });
       updateCartUI();
       toggleCart(true);
-      showToast(`Lote de ${currentNfcQty} llaveros NFC agregado`);
     }
 
-    function switchApartado(apartado) {
-      const secTienda = document.getElementById('apartado-tienda');
-      const secAjolote = document.getElementById('apartado-ajolote');
-      const tabTienda = document.getElementById('tab-tienda');
-      const tabAjolote = document.getElementById('tab-ajolote');
-      const mTabTienda = document.getElementById('mobile-tab-tienda');
-      const mTabAjolote = document.getElementById('mobile-tab-ajolote');
-
-      if (!secTienda || !secAjolote) return;
-
-      if (apartado === 'ajolote') {
-        secTienda.classList.add('hidden');
-        secAjolote.classList.remove('hidden');
-
-        if (tabAjolote) {
-          tabAjolote.className = "px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-neonPink text-white shadow-neon flex items-center gap-1.5";
-        }
-        if (tabTienda) {
-          tabTienda.className = "px-4 py-1.5 rounded-full text-xs font-semibold transition-all text-gray-300 hover:text-white";
-        }
-        if (mTabAjolote) {
-          mTabAjolote.className = "flex-1 py-1.5 px-3 rounded-xl bg-neonPink/20 border border-neonPink/40 text-white font-semibold text-xs text-center";
-        }
-        if (mTabTienda) {
-          mTabTienda.className = "flex-1 py-1.5 px-3 rounded-xl bg-bgCard border border-white/10 text-gray-300 font-semibold text-xs text-center";
-        }
-        updateAxolotlUI();
-      } else {
-        secAjolote.classList.add('hidden');
-        secTienda.classList.remove('hidden');
-
-        if (tabTienda) {
-          tabTienda.className = "px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-neonPink text-white shadow-neon";
-        }
-        if (tabAjolote) {
-          tabAjolote.className = "px-4 py-1.5 rounded-full text-xs font-semibold transition-all text-gray-300 hover:text-white flex items-center gap-1.5";
-        }
-        if (mTabTienda) {
-          mTabTienda.className = "flex-1 py-1.5 px-3 rounded-xl bg-neonPink/20 border border-neonPink/40 text-white font-semibold text-xs text-center";
-        }
-        if (mTabAjolote) {
-          mTabAjolote.className = "flex-1 py-1.5 px-3 rounded-xl bg-bgCard border border-white/10 text-gray-300 font-semibold text-xs text-center";
-        }
-      }
+    function addProductToCart(id) {
+      const prod = PRODUCTS.find(p => p.id === id);
+      if (!prod) return;
+      const itemId = `${prod.id}__${selectedFilament.id}`;
+      const existing = cart.find(i => i.id === itemId);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: itemId, name: prod.title, unitPrice: prod.price, qty: 1, colorName: selectedFilament.name, colorHex: selectedFilament.hex, note: "", isAxolotl: false });
+      updateCartUI();
+      showToast(`"${prod.title}" agregado al pedido`);
     }
 
-    // ==================== CONFIGURACIÓN DEL PROYECTO AJOLOTE NUMERADO (SERIE INFINITA) ====================
-    let axolotlGlobalNextSerial = 1;
-
-    // Función invocada en tiempo real por Firestore cuando cambia el contador global
-    window.setGlobalAxolotlNextSerial = function (newNextSerial) {
-      if (typeof newNextSerial === 'number' && newNextSerial >= 1) {
-        axolotlGlobalNextSerial = newNextSerial;
-        if (typeof resequenceAxolotlsInCart === 'function') resequenceAxolotlsInCart();
-        if (typeof updateCartUI === 'function') updateCartUI();
-        if (typeof updateAxolotlUI === 'function') updateAxolotlUI();
-        if (typeof renderSoldAxolotlsGallery === 'function') renderSoldAxolotlsGallery();
-      }
-    };
-
-    // Tus modelos actuales con cantidad disponible + aviso de modelos limitados
-    let MIS_AJOLOTES = [
-      {
-        id: 'ax-catrina',
-        label: '1. Ajolote Catrina / Esquelético',
-        desc: 'Negro con esqueleto blanco, calaverita y branquias rosa/oro',
-        price: 240,
-        stock: 20,
-        isLimited: false,
-        baseRate: 0.10,
-        isCustom: false,
-        videoUrl: ''
-      },
-      {
-        id: 'ax-angel',
-        label: '2. Ajolote Ángel / Celestial',
-        desc: 'Blanco perlado con cuernos dorados y detalles rosa pastel',
-        price: 240,
-        stock: 15,
-        isLimited: false,
-        baseRate: 0.10,
-        isCustom: false,
-        videoUrl: ''
-      },
-      {
-        id: 'custom',
-        label: 'Tu propio diseño',
-        desc: 'Pieza única a medida • Colores y estilo a tu gusto',
-        price: 550,
-        stock: null,
-        isLimited: true,
-        baseRate: 0.15,
-        isCustom: true,
-        videoUrl: ''
-      }
-    ];
-
-    // Registro automático en la nube: qué modelo exacto se vendió en cada número (#13, #14...)
-    let SOLD_MODELS_BY_SERIAL = {};
-    let MODEL_VIDEOS_MAP = {};
-    let MODEL_GALLERIES_MAP = {}; // { 'ax-catrina': [dataUrl1, dataUrl2, ...], ... }
-    let activeModelGalleryPhotoIndex = -1; // -1 = vista oficial/video/foto de serie, >=0 = foto extra del modelo
-    let AXOLOTL_PHOTOS_BY_SERIAL = {};
-    let previewAxolotlSerial = axolotlGlobalNextSerial;
-    let activeScannedNfcSerial = null;
-    let selectedAxolotlSize = 'ax-catrina';
-    let selectedAxolotlNfcBase = 'none';
-    let selectedAxolotlQty = 1;
-    let axolotlClickerTaps = 0;
-
-    let DONATION_IMPACT_STATE = {
-      totalAmount: 1480,
-      causeText: 'Causa apoyada: Conservación del hábitat del Ajolote Mexicano y apoyo comunitario local en Nuevo León. Cada 15 días publicamos aquí los comprobantes de transferencia y fotos de entrega.',
-      proofs: [
-        {
-          id: 'proof-1',
-          title: 'Corte Quincenal #1 • Ajolotes #1 al #12',
-          amount: 1480,
-          date: '01 Dic 2026',
-          desc: 'Primera entrega quincenal registrada para el fondo de conservación y refugio del Ajolote Mexicano.',
-          imageUrl: ''
-        }
-      ]
-    };
-
-    function getAxolotlDonationRate(modelId, totalAmount) {
-      const model = MIS_AJOLOTES.find(m => m.id === modelId);
-      if (model && model.isCustom) return 0.15;
-      if (totalAmount >= 900) return 0.15;
-      return (model && typeof model.baseRate === 'number') ? model.baseRate : 0.10;
+    function calculateCustomQuoteEstimateData() {
+      const base = parseFloat(document.getElementById('quoteSize')?.value || '190') || 190;
+      const mat = parseFloat(document.getElementById('quoteMaterial')?.value || '1.0') || 1.0;
+      const qty = Math.max(1, parseInt(document.getElementById('quoteQty')?.value || '1', 10) || 1);
+      const fee = parseFloat(document.getElementById('quoteModeling')?.value || '0') || 0;
+      const unitPrice = Math.round(base * mat);
+      return { qty, unitPrice, modelingFee: fee, total: unitPrice * qty + fee };
     }
 
-    function selectAxolotlNfcBase(baseType) {
-      selectedAxolotlNfcBase = baseType === 'pedestal' ? 'pedestal' : 'none';
-      const noneBtn = document.getElementById('axBaseOptionNone');
-      const pedBtn = document.getElementById('axBaseOptionPedestal');
-      if (noneBtn) {
-        noneBtn.className = selectedAxolotlNfcBase === 'none'
-          ? 'text-left p-3 rounded-2xl border border-neonPink bg-neonPink/10 transition-all'
-          : 'text-left p-3 rounded-2xl border border-white/10 bg-bgMain hover:border-white/30 transition-all';
-      }
-      if (pedBtn) {
-        pedBtn.className = selectedAxolotlNfcBase === 'pedestal'
-          ? 'text-left p-3 rounded-2xl border border-sky-400 bg-sky-500/15 transition-all'
-          : 'text-left p-3 rounded-2xl border border-white/10 bg-bgMain hover:border-white/30 transition-all';
-      }
-      updateAxolotlUI();
+    function updateCustomQuoteEstimate() {
+      const d = calculateCustomQuoteEstimateData();
+      const b = document.getElementById('quoteEstimateBreakdown');
+      const t = document.getElementById('quoteEstimatedTotal');
+      if (b) b.textContent = `${d.qty} pieza(s) • $${d.unitPrice.toLocaleString('es-MX')} MXN c/u${d.modelingFee > 0 ? ` + $${d.modelingFee} diseño` : ' • Sin costo extra de diseño'}`;
+      if (t) t.textContent = `$${d.total.toLocaleString('es-MX')} MXN`;
     }
 
-    function getModelIllustrationSvg(modelId, modelLabel = '') {
-      const idLower = String(modelId || '').toLowerCase();
-      const labelLower = String(modelLabel || '').toLowerCase();
-
-      if (idLower.includes('dragon') || idLower.includes('dragón') || labelLower.includes('dragon') || labelLower.includes('dragón')) {
-        return `
-          <svg class="w-48 h-48 drop-shadow-2xl" viewBox="0 0 200 200" fill="none">
-            <path d="M52 74L26 42L48 60L42 32L62 58" stroke="#FFD166" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M148 74L174 42L152 60L158 32L138 58" stroke="#FFD166" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M100 136C134 136 164 152 168 172C146 178 118 170 100 158Z" fill="#EF4444" opacity="0.9"/>
-            <ellipse cx="100" cy="132" rx="35" ry="26" fill="#1E293B" stroke="#FFD166" stroke-width="2.5"/>
-            <ellipse cx="100" cy="88" rx="46" ry="35" fill="#1E293B" stroke="#FFD166" stroke-width="2.5"/>
-            <circle cx="82" cy="85" r="7" fill="#FFD166"/>
-            <circle cx="118" cy="85" r="7" fill="#FFD166"/>
-            <circle cx="82" cy="85" r="3" fill="#0F1115"/>
-            <circle cx="118" cy="85" r="3" fill="#0F1115"/>
-            <path d="M88 102L100 109L112 102" stroke="#FF3B8D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        `;
-      }
-
-      if (idLower.includes('angel') || labelLower.includes('ángel') || labelLower.includes('angel')) {
-        return `
-          <svg class="w-48 h-48 drop-shadow-2xl" viewBox="0 0 200 200" fill="none">
-            <ellipse cx="100" cy="40" rx="28" ry="7" stroke="#FFD166" stroke-width="4.5"/>
-            <path d="M56 76C34 64 24 48 30 40C38 44 48 56 60 66" stroke="#F9A8D4" stroke-width="7" stroke-linecap="round"/>
-            <path d="M144 76C166 64 176 48 170 40C162 44 152 56 140 66" stroke="#F9A8D4" stroke-width="7" stroke-linecap="round"/>
-            <ellipse cx="100" cy="132" rx="34" ry="26" fill="#F8FAFC"/>
-            <ellipse cx="100" cy="88" rx="45" ry="35" fill="#F8FAFC"/>
-            <path d="M80 54L74 38M120 54L126 38" stroke="#FFD166" stroke-width="5" stroke-linecap="round"/>
-            <circle cx="82" cy="86" r="6" fill="#1E293B"/>
-            <circle cx="118" cy="86" r="6" fill="#1E293B"/>
-            <path d="M91 99C96 104 104 104 109 99" stroke="#F472B6" stroke-width="3.5" stroke-linecap="round"/>
-          </svg>
-        `;
-      }
-
-      return `
-        <svg class="w-48 h-48 drop-shadow-2xl" viewBox="0 0 200 200" fill="none">
-          <path d="M56 76C34 64 24 48 30 40C38 44 48 56 60 66" stroke="#FF3B8D" stroke-width="7" stroke-linecap="round"/>
-          <path d="M144 76C166 64 176 48 170 40C162 44 152 56 140 66" stroke="#FF3B8D" stroke-width="7" stroke-linecap="round"/>
-          <ellipse cx="100" cy="132" rx="34" ry="26" fill="#1E293B" stroke="#F8FAFC" stroke-width="2.5"/>
-          <path d="M84 124H116M100 118V142M88 136H112" stroke="#F8FAFC" stroke-width="3" stroke-linecap="round"/>
-          <ellipse cx="100" cy="88" rx="45" ry="35" fill="#1E293B" stroke="#F8FAFC" stroke-width="2.5"/>
-          <circle cx="82" cy="85" r="7" fill="#F8FAFC"/>
-          <circle cx="118" cy="85" r="7" fill="#F8FAFC"/>
-          <circle cx="82" cy="85" r="3" fill="#FF3B8D"/>
-          <circle cx="118" cy="85" r="3" fill="#FF3B8D"/>
-          <path d="M90 102L95 97L100 102L105 97L110 102" stroke="#FFD166" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      `;
+    function sendCustomQuoteWhatsApp(e) {
+      e.preventDefault();
+      const name = document.getElementById('quoteName')?.value.trim() || 'Cliente';
+      const type = document.getElementById('quoteType')?.value || 'Proyecto 3D';
+      const desc = document.getElementById('quoteDesc')?.value.trim() || '';
+      const d = calculateCustomQuoteEstimateData();
+      const text = `¡Hola JNG3D! Cotización a medida:\n• Cliente: ${name}\n• Tipo: ${type}\n• Cantidad: ${d.qty}\n• Estimado: $${d.total.toLocaleString('es-MX')} MXN\n• Color: ${selectedFilament.name}\n• Detalles: ${desc}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
     }
 
-    function renderDonationImpactWall() {
-      const totalEl = document.getElementById('totalDonatedDisplay');
-      const causeEl = document.getElementById('donationCauseText');
-      if (totalEl) {
-        totalEl.textContent = `$${Number(DONATION_IMPACT_STATE.totalAmount || 0).toLocaleString('es-MX')} MXN`;
+    function getModelIllustrationSvg(modelId, label = '') {
+      const str = `${modelId} ${label}`.toLowerCase();
+      if (str.includes('angel') || str.includes('ángel')) {
+        return `<svg class="w-44 h-44" viewBox="0 0 200 200" fill="none"><ellipse cx="100" cy="40" rx="28" ry="7" stroke="#FFD166" stroke-width="4.5"/><ellipse cx="100" cy="128" rx="34" ry="26" fill="#F8FAFC"/><ellipse cx="100" cy="88" rx="45" ry="35" fill="#F8FAFC"/><circle cx="82" cy="86" r="6" fill="#1E293B"/><circle cx="118" cy="86" r="6" fill="#1E293B"/><path d="M91 99C96 104 104 104 109 99" stroke="#F472B6" stroke-width="3.5" stroke-linecap="round"/></svg>`;
       }
-      if (causeEl && DONATION_IMPACT_STATE.causeText) {
-        causeEl.textContent = DONATION_IMPACT_STATE.causeText;
-      }
-      renderDonationProofsGrid();
-    }
-
-    function renderDonationProofsGrid() {
-      const grid = document.getElementById('donationProofsGrid');
-      if (!grid) return;
-      const proofs = Array.isArray(DONATION_IMPACT_STATE.proofs) ? DONATION_IMPACT_STATE.proofs : [];
-
-      if (proofs.length === 0) {
-        grid.innerHTML = `<div class="col-span-full text-xs text-gray-400">Aún no se han publicado comprobantes quincenales.</div>`;
-        return;
-      }
-
-      grid.innerHTML = proofs.map((p, idx) => `
-        <article class="bg-bgMain border border-emerald-400/25 hover:border-emerald-400/60 rounded-2xl p-4 flex flex-col justify-between gap-3 transition-all">
-          <div class="space-y-2.5">
-            <div class="aspect-video rounded-xl bg-bgCard border border-white/10 overflow-hidden flex items-center justify-center">
-              ${p.imageUrl
-                ? `<img src="${p.imageUrl}" alt="${p.title}" onclick="openProofViewerModal(${idx})" class="w-full h-full object-cover cursor-pointer hover:scale-105 transition-transform" />`
-                : `<div class="text-center p-4 space-y-1">
-                     <div class="text-xs font-bold text-emerald-300">📄 Corte Quincenal Registrado</div>
-                     <div class="text-[11px] text-gray-400">Sube la foto del comprobante desde Admin</div>
-                   </div>`
-              }
-            </div>
-            <div class="flex items-center justify-between gap-2 text-[11px]">
-              <span class="text-goldYellow font-semibold">${p.date || 'Cada 15 días'}</span>
-              <span class="font-display font-bold text-emerald-400">$${Number(p.amount || 0).toLocaleString('es-MX')} MXN</span>
-            </div>
-            <h4 class="font-display font-bold text-sm text-white leading-snug">${p.title || 'Entrega Quincenal'}</h4>
-            <p class="text-xs text-gray-400 leading-relaxed">${p.desc || ''}</p>
-          </div>
-          <div class="pt-2 border-t border-white/5 flex items-center justify-between gap-2">
-            <button type="button" onclick="openProofViewerModal(${idx})" class="text-xs font-semibold text-emerald-300 hover:text-emerald-200 transition-colors">
-              Ver evidencia completa →
-            </button>
-            ${isAdminUnlocked ? `
-              <button type="button" onclick="deleteDonationProof(${idx})" class="text-[11px] text-red-400 hover:text-red-300 font-semibold">
-                Eliminar
-              </button>
-            ` : ''}
-          </div>
-        </article>
-      `).join('');
-    }
-
-    function toggleDonationProofModal(open) {
-      const overlay = document.getElementById('donProofOverlay');
-      const modal = document.getElementById('donProofModal');
-      if (!overlay || !modal) return;
-      if (open) {
-        overlay.classList.remove('hidden');
-        modal.classList.remove('hidden');
-      } else {
-        overlay.classList.add('hidden');
-        modal.classList.add('hidden');
-      }
-    }
-
-    async function submitNewDonationProof(event) {
-      event.preventDefault();
-      const title = document.getElementById('proofTitleInput')?.value.trim() || 'Corte Quincenal';
-      const amount = parseInt(document.getElementById('proofAmountInput')?.value || '0', 10) || 0;
-      const date = document.getElementById('proofDateInput')?.value.trim() || 'Cada 15 días';
-      const desc = document.getElementById('proofDescInput')?.value.trim() || '';
-      const fileInput = document.getElementById('proofImageFileInput');
-      const file = fileInput && fileInput.files && fileInput.files[0];
-
-      let imageUrl = '';
-      if (file) {
-        imageUrl = await compressImageToDataURL(file, 800, 0.80);
-      }
-
-      if (!Array.isArray(DONATION_IMPACT_STATE.proofs)) {
-        DONATION_IMPACT_STATE.proofs = [];
-      }
-
-      DONATION_IMPACT_STATE.proofs.unshift({
-        id: `proof-${Date.now()}`,
-        title,
-        amount,
-        date,
-        desc,
-        imageUrl
-      });
-
-      if (amount > 0) {
-        DONATION_IMPACT_STATE.totalAmount = (Number(DONATION_IMPACT_STATE.totalAmount) || 0) + amount;
-      }
-
-      renderDonationImpactWall();
-      toggleDonationProofModal(false);
-      event.target.reset();
-
-      if (typeof window.saveGlobalDonationImpactCloud === 'function') {
-        await window.saveGlobalDonationImpactCloud(DONATION_IMPACT_STATE);
-      }
-      showToast('Evidencia quincenal publicada');
-    }
-
-    async function deleteDonationProof(idx) {
-      if (!Array.isArray(DONATION_IMPACT_STATE.proofs)) return;
-      const removed = DONATION_IMPACT_STATE.proofs.splice(idx, 1)[0];
-      if (removed && Number(removed.amount) > 0) {
-        DONATION_IMPACT_STATE.totalAmount = Math.max(0, (Number(DONATION_IMPACT_STATE.totalAmount) || 0) - Number(removed.amount));
-      }
-      renderDonationImpactWall();
-      if (typeof window.saveGlobalDonationImpactCloud === 'function') {
-        await window.saveGlobalDonationImpactCloud(DONATION_IMPACT_STATE);
-      }
-      showToast('Evidencia eliminada');
-    }
-
-    function openProofViewerModal(idx) {
-      const proofs = Array.isArray(DONATION_IMPACT_STATE.proofs) ? DONATION_IMPACT_STATE.proofs : [];
-      const p = proofs[idx];
-      if (!p) return;
-
-      const imgEl = document.getElementById('proofViewerImg');
-      const titleEl = document.getElementById('proofViewerTitle');
-      const amountEl = document.getElementById('proofViewerAmount');
-      const dateEl = document.getElementById('proofViewerDate');
-      const descEl = document.getElementById('proofViewerDesc');
-
-      if (imgEl) {
-        imgEl.src = p.imageUrl || 'https://placehold.co/800x500/181b22/34d399?text=Comprobante+Quincenal+JNG3D';
-      }
-      if (titleEl) titleEl.textContent = p.title || 'Evidencia de Donación';
-      if (amountEl) amountEl.textContent = `$${Number(p.amount || 0).toLocaleString('es-MX')} MXN`;
-      if (dateEl) dateEl.textContent = `Fecha: ${p.date || 'Cada 15 días'}`;
-      if (descEl) descEl.textContent = p.desc || '';
-
-      document.getElementById('proofViewerOverlay')?.classList.remove('hidden');
-      document.getElementById('proofViewerModal')?.classList.remove('hidden');
-    }
-
-    function closeProofViewerModal() {
-      document.getElementById('proofViewerOverlay')?.classList.add('hidden');
-      document.getElementById('proofViewerModal')?.classList.add('hidden');
-    }
-
-    async function editDonationImpactWall() {
-      const newAmountStr = window.prompt('Monto total acumulado donado (MXN):', String(DONATION_IMPACT_STATE.totalAmount || 0));
-      if (newAmountStr === null) return;
-      const parsedAmount = parseInt(newAmountStr.replace(/[^0-9]/g, ''), 10);
-      if (!isNaN(parsedAmount)) {
-        DONATION_IMPACT_STATE.totalAmount = parsedAmount;
-      }
-
-      const newCauseStr = window.prompt('Texto de la causa / actualización quincenal (cada 15 días):', DONATION_IMPACT_STATE.causeText || '');
-      if (newCauseStr !== null && newCauseStr.trim() !== '') {
-        DONATION_IMPACT_STATE.causeText = newCauseStr.trim();
-      }
-
-      renderDonationImpactWall();
-      if (typeof window.saveGlobalDonationImpactCloud === 'function') {
-        await window.saveGlobalDonationImpactCloud(DONATION_IMPACT_STATE);
-      }
-      showToast('Muro de donaciones actualizado');
-    }
-
-    function searchAxolotlBySerialForm(event) {
-      event.preventDefault();
-      const input = document.getElementById('serialSearchInput');
-      if (!input) return;
-      const num = parseInt(input.value, 10);
-      if (!isNaN(num) && num >= 1) {
-        openNfcCertificateModal(num);
-      }
-    }
-
-    function handleAxolotlClickerTap() {
-      axolotlClickerTaps += 1;
-      const tapEl = document.getElementById('axolotlClickerCount');
-      if (tapEl) tapEl.textContent = String(axolotlClickerTaps);
-
-      const clickerBtn = document.getElementById('axolotlClickerBtn');
-      if (clickerBtn) {
-        clickerBtn.classList.remove('axolotl-hop');
-        void clickerBtn.offsetWidth;
-        clickerBtn.classList.add('axolotl-hop');
-      }
-
-      const sizeInfo = MIS_AJOLOTES.find(m => m.id === selectedAxolotlSize) || MIS_AJOLOTES[0];
-      const maxStock = (typeof sizeInfo.stock === 'number' && sizeInfo.stock > 0) ? sizeInfo.stock : 50;
-      if (selectedAxolotlQty < maxStock) {
-        selectedAxolotlQty += 1;
-      } else {
-        selectedAxolotlQty = 1;
-      }
-      updateAxolotlUI();
-    }
-
-    function selectAxolotlSize(modelId) {
-      selectedAxolotlSize = modelId;
-      activeModelGalleryPhotoIndex = -1;
-      const customWrap = document.getElementById('axCustomDesignWrapper');
-      if (customWrap) {
-        customWrap.classList.toggle('hidden', modelId !== 'custom');
-      }
-      renderAxolotlModelsGrid();
-      renderAxolotlModelGalleryStrip();
-      updateAxolotlUI();
-    }
-
-    function renderAxolotlModelGalleryStrip() {
-      const strip = document.getElementById('axolotlModelGalleryStrip');
-      if (!strip) return;
-      const photos = Array.isArray(MODEL_GALLERIES_MAP[selectedAxolotlSize]) ? MODEL_GALLERIES_MAP[selectedAxolotlSize] : [];
-      if (photos.length === 0) {
-        strip.innerHTML = '';
-        strip.classList.add('hidden');
-        return;
-      }
-      strip.classList.remove('hidden');
-
-      const officialThumb = `
-        <button
-          type="button"
-          onclick="selectModelGalleryPhoto(-1)"
-          class="shrink-0 w-14 h-14 rounded-xl border ${activeModelGalleryPhotoIndex === -1 ? 'border-neonPink ring-2 ring-neonPink/40' : 'border-white/15 opacity-75 hover:opacity-100'} bg-bgMain flex flex-col items-center justify-center text-[10px] font-bold text-goldYellow transition-all"
-          title="Vista principal / Video"
-        >
-          <span>360°</span>
-          <span class="text-[9px] text-gray-400">Oficial</span>
-        </button>
-      `;
-
-      const photoThumbs = photos.map((src, idx) => {
-        const isActive = activeModelGalleryPhotoIndex === idx;
-        return `
-          <div class="relative shrink-0 group">
-            <button
-              type="button"
-              onclick="selectModelGalleryPhoto(${idx})"
-              class="w-14 h-14 rounded-xl overflow-hidden border ${isActive ? 'border-neonPink ring-2 ring-neonPink/40' : 'border-white/15 opacity-80 hover:opacity-100'} bg-bgMain transition-all"
-            >
-              <img src="${src}" alt="Foto ${idx + 1}" class="w-full h-full object-cover" />
-            </button>
-          </div>
-        `;
-      }).join('');
-
-      strip.innerHTML = officialThumb + photoThumbs;
-    }
-
-    function selectModelGalleryPhoto(index) {
-      activeModelGalleryPhotoIndex = index;
-      renderAxolotlModelGalleryStrip();
-      renderAxolotlPhotoForSerial(previewAxolotlSerial);
-    }
-
-    async function uploadModelGalleryPhotos(event) {
-      const files = Array.from(event.target.files || []);
-      if (files.length === 0) return;
-      try {
-        showToast("Subiendo fotos a la galería del modelo...");
-        const existing = Array.isArray(MODEL_GALLERIES_MAP[selectedAxolotlSize])
-          ? [...MODEL_GALLERIES_MAP[selectedAxolotlSize]]
-          : [];
-        for (const file of files) {
-          const compressed = await compressImageToDataURL(file, 720, 0.80);
-          existing.push(compressed);
-        }
-        MODEL_GALLERIES_MAP[selectedAxolotlSize] = existing;
-        activeModelGalleryPhotoIndex = existing.length - 1;
-        renderAxolotlModelGalleryStrip();
-        renderAxolotlPhotoForSerial(previewAxolotlSerial);
-        if (typeof window.saveGlobalModelGalleriesCloud === 'function') {
-          await window.saveGlobalModelGalleriesCloud(MODEL_GALLERIES_MAP);
-        }
-        showToast("Galería del modelo actualizada");
-      } catch (err) {
-        showToast("No se pudieron subir las fotos");
-      } finally {
-        event.target.value = "";
-      }
+      return `<svg class="w-44 h-44" viewBox="0 0 200 200" fill="none"><ellipse cx="100" cy="128" rx="34" ry="26" fill="#1E293B" stroke="#F8FAFC" stroke-width="2.5"/><ellipse cx="100" cy="88" rx="45" ry="35" fill="#1E293B" stroke="#F8FAFC" stroke-width="2.5"/><circle cx="82" cy="85" r="7" fill="#F8FAFC"/><circle cx="118" cy="85" r="7" fill="#F8FAFC"/><circle cx="82" cy="85" r="3" fill="#FF3B8D"/><circle cx="118" cy="85" r="3" fill="#FF3B8D"/></svg>`;
     }
 
     function handleAxolotlVideoError(isCertModal = false) {
       if (isCertModal) {
-        const certVideo = document.getElementById('nfcCertVideo');
-        const cert360 = document.getElementById('nfcCert360Host');
-        const certFallback = document.getElementById('nfcCertFallback');
-        if (certVideo) {
-          certVideo.pause();
-          certVideo.removeAttribute('src');
-          certVideo.load();
-          certVideo.classList.add('hidden');
-        }
-        if (cert360 && cert360.innerHTML.trim() !== '') {
-          cert360.classList.remove('hidden');
-        } else if (certFallback) {
-          certFallback.classList.remove('hidden');
-        }
+        const v = document.getElementById('nfcCertVideo');
+        if (v) { v.pause(); v.removeAttribute('src'); v.load(); v.classList.add('hidden'); }
+        document.getElementById('nfcCertFallback')?.classList.remove('hidden');
         return;
       }
-
-      const videoEl = document.getElementById('axolotlModelVideo');
-      const stage360 = document.getElementById('axolotl360Stage');
-      const stage360Host = document.getElementById('axolotl360SvgHost');
+      const v = document.getElementById('axolotlModelVideo');
+      if (v) { v.pause(); v.removeAttribute('src'); v.load(); v.classList.add('hidden'); }
+      const stage = document.getElementById('axolotl360Stage');
+      const host = document.getElementById('axolotl360SvgHost');
+      const modelObj = MIS_AJOLOTES.find(m => m.id === selectedAxolotlSize) || MIS_AJOLOTES[0];
+      if (stage && host) {
+        host.innerHTML = getModelIllustrationSvg(modelObj.id, modelObj.label);
+        stage.classList.remove('hidden');
+      }
       const statusEl = document.getElementById('axolotlPhotoStatus');
-
-      if (videoEl) {
-        videoEl.pause();
-        videoEl.removeAttribute('src');
-        videoEl.load();
-        videoEl.classList.add('hidden');
-      }
-
-      const soldRecord = SOLD_MODELS_BY_SERIAL[String(previewAxolotlSerial)];
-      const activeModelId = soldRecord ? soldRecord.modelId : selectedAxolotlSize;
-      const activeModelObj = MIS_AJOLOTES.find(m => m.id === activeModelId) || MIS_AJOLOTES[0];
-      const activeModelLabel = soldRecord ? soldRecord.modelLabel : activeModelObj.label;
-
-      if (stage360 && stage360Host) {
-        stage360Host.innerHTML = getModelIllustrationSvg(activeModelId, activeModelLabel);
-        stage360.classList.remove('hidden');
-      }
-      if (statusEl) {
-        statusEl.textContent = `Video no disponible o enlace bloqueado • Mostrando vista de ${activeModelLabel}`;
-      }
+      if (statusEl) statusEl.textContent = `Video no disponible • Mostrando vista de ${modelObj.label}`;
     }
 
     function playVideoElementSafely(videoEl, url, isCertModal = false) {
@@ -2050,16 +1292,86 @@
         videoEl.muted = true;
         videoEl.playsInline = true;
         videoEl.classList.remove('hidden');
-        const playPromise = videoEl.play();
-        if (playPromise && typeof playPromise.catch === 'function') {
-          playPromise.catch(() => {
-            // Si el navegador bloquea autoplay con algún formato, se deja visible con controles para reproducir manualmente
-          });
-        }
+        const p = videoEl.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
         return true;
-      } catch (err) {
+      } catch (e) {
         handleAxolotlVideoError(isCertModal);
         return false;
+      }
+    }
+
+    function updateRemoveVideoButtonVisibility() {
+      const btn = document.getElementById('removeModelVideoBtn');
+      if (!btn) return;
+      const modelObj = MIS_AJOLOTES.find(m => m.id === selectedAxolotlSize);
+      const hasVideo = Boolean(MODEL_VIDEOS_MAP[selectedAxolotlSize] || (modelObj && modelObj.videoUrl));
+      btn.classList.toggle('hidden', !hasVideo);
+    }
+
+    async function removeVideoForSelectedModel() {
+      try {
+        delete MODEL_VIDEOS_MAP[selectedAxolotlSize];
+        const modelObj = MIS_AJOLOTES.find(m => m.id === selectedAxolotlSize);
+        if (modelObj) modelObj.videoUrl = "";
+        const videoEl = document.getElementById('axolotlModelVideo');
+        if (videoEl) {
+          videoEl.pause();
+          videoEl.removeAttribute('src');
+          videoEl.removeAttribute('data-current-src');
+          videoEl.load();
+          videoEl.classList.add('hidden');
+        }
+        saveJng3dLocalState();
+        updateRemoveVideoButtonVisibility();
+        renderAxolotlPhotoForSerial(previewAxolotlSerial);
+        showToast("Video eliminado del modelo actual");
+      } catch (err) {
+        console.error("Error al eliminar video:", err);
+      }
+    }
+
+    async function promptVideoUrlForSelectedModel() {
+      const current = MODEL_VIDEOS_MAP[selectedAxolotlSize] || "";
+      const entered = window.prompt("Pega una URL directa de video (.mp4 o .webm) para este modelo:", current);
+      if (entered === null) return;
+      const trimmed = entered.trim();
+      if (trimmed) {
+        MODEL_VIDEOS_MAP[selectedAxolotlSize] = trimmed;
+      } else {
+        delete MODEL_VIDEOS_MAP[selectedAxolotlSize];
+      }
+      saveJng3dLocalState();
+      updateRemoveVideoButtonVisibility();
+      renderAxolotlPhotoForSerial(previewAxolotlSerial);
+      showToast(trimmed ? "Video asignado al modelo" : "Video quitado del modelo");
+    }
+
+    async function uploadLocalVideoForSelectedModel(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      try {
+        if (file.size > 15 * 1024 * 1024) {
+          showToast("El video pesa más de 15 MB. Usa un clip más corto o enlace https://.");
+          return;
+        }
+        const reader = new FileReader();
+        const dataUrl = await new Promise((resolve, reject) => {
+          reader.onerror = () => reject(new Error("Error al leer video"));
+          reader.onload = () => resolve(String(reader.result || ""));
+          reader.readAsDataURL(file);
+        });
+        MODEL_VIDEOS_MAP[selectedAxolotlSize] = dataUrl;
+        const modelObj = MIS_AJOLOTES.find(m => m.id === selectedAxolotlSize);
+        if (modelObj) modelObj.videoUrl = dataUrl;
+        saveJng3dLocalState();
+        updateRemoveVideoButtonVisibility();
+        renderAxolotlPhotoForSerial(previewAxolotlSerial);
+        showToast("Video subido y listo en el modelo");
+      } catch (e) {
+        showToast("No se pudo cargar el video");
+      } finally {
+        event.target.value = "";
       }
     }
 
@@ -2067,188 +1379,88 @@
       const imgEl = document.getElementById('axolotlRealPhoto');
       const videoEl = document.getElementById('axolotlModelVideo');
       const stage360 = document.getElementById('axolotl360Stage');
-      const stage360Host = document.getElementById('axolotl360SvgHost');
-      const stage360Tag = document.getElementById('axolotl360Tag');
+      const host360 = document.getElementById('axolotl360SvgHost');
       const svgEl = document.getElementById('axolotlFallbackSvg');
       const statusEl = document.getElementById('axolotlPhotoStatus');
-      const removeBtn = document.getElementById('removeAxolotlPhotoBtn');
+      const removePhotoBtn = document.getElementById('removeAxolotlPhotoBtn');
 
-      const galleryPhotos = Array.isArray(MODEL_GALLERIES_MAP[selectedAxolotlSize]) ? MODEL_GALLERIES_MAP[selectedAxolotlSize] : [];
-      const selectedExtraPhoto = (activeModelGalleryPhotoIndex >= 0 && galleryPhotos[activeModelGalleryPhotoIndex])
-        ? galleryPhotos[activeModelGalleryPhotoIndex]
-        : '';
+      const gallery = Array.isArray(MODEL_GALLERIES_MAP[selectedAxolotlSize]) ? MODEL_GALLERIES_MAP[selectedAxolotlSize] : [];
+      const extraPhoto = (activeModelGalleryPhotoIndex >= 0 && gallery[activeModelGalleryPhotoIndex]) ? gallery[activeModelGalleryPhotoIndex] : '';
+      const serialPhoto = AXOLOTL_PHOTOS_BY_SERIAL[serialNum];
+      const modelObj = MIS_AJOLOTES.find(m => m.id === selectedAxolotlSize) || MIS_AJOLOTES[0];
+      const videoUrl = MODEL_VIDEOS_MAP[selectedAxolotlSize] || modelObj.videoUrl || '';
 
-      const photoData = AXOLOTL_PHOTOS_BY_SERIAL[serialNum];
-      const hasSerialPhoto = Boolean(photoData && photoData.trim() !== '');
+      if (removePhotoBtn) removePhotoBtn.classList.toggle('hidden', !serialPhoto);
+      updateRemoveVideoButtonVisibility();
 
-      const soldRecord = SOLD_MODELS_BY_SERIAL[String(serialNum)];
-      const activeModelId = soldRecord ? soldRecord.modelId : selectedAxolotlSize;
-      const activeModelObj = MIS_AJOLOTES.find(m => m.id === activeModelId) || MIS_AJOLOTES[0];
-      const activeModelLabel = soldRecord ? soldRecord.modelLabel : activeModelObj.label;
-      const activeVideoUrl = (soldRecord && soldRecord.videoUrl) || MODEL_VIDEOS_MAP[activeModelId] || activeModelObj.videoUrl || '';
-
-      if (removeBtn) {
-        removeBtn.classList.toggle('hidden', !hasSerialPhoto);
-      }
-
-      if (videoEl) {
-        videoEl.pause();
-        videoEl.classList.add('hidden');
-      }
+      if (videoEl) { videoEl.pause(); videoEl.classList.add('hidden'); }
       if (imgEl) imgEl.classList.add('hidden');
       if (stage360) stage360.classList.add('hidden');
       if (svgEl) svgEl.classList.add('hidden');
 
-      if (selectedExtraPhoto) {
-        if (imgEl) {
-          imgEl.src = selectedExtraPhoto;
-          imgEl.classList.remove('hidden');
-        }
-        if (statusEl) {
-          statusEl.textContent = `${activeModelLabel} • Foto ${activeModelGalleryPhotoIndex + 1} de ${galleryPhotos.length}`;
-        }
-      } else if (hasSerialPhoto) {
-        if (imgEl) {
-          imgEl.src = photoData;
-          imgEl.classList.remove('hidden');
-        }
-        if (statusEl) {
-          statusEl.textContent = soldRecord
-            ? `Ajolote #${serialNum} (${activeModelLabel}) • Vendido`
-            : `Ajolote #${serialNum}: Foto real cargada`;
-        }
-      } else if (activeVideoUrl && videoEl) {
-        playVideoElementSafely(videoEl, activeVideoUrl, false);
-        if (statusEl) {
-          statusEl.textContent = soldRecord
-            ? `Ajolote #${serialNum} • ${activeModelLabel} (Vendido)`
-            : `Ajolote #${serialNum}: Video oficial (${activeModelLabel})`;
-        }
-      } else if (stage360 && stage360Host) {
-        stage360Host.innerHTML = getModelIllustrationSvg(activeModelId, activeModelLabel);
-        if (stage360Tag) {
-          stage360Tag.textContent = soldRecord
-            ? `VENDIDO • ${activeModelLabel}`
-            : `Vista Oficial • ${activeModelLabel}`;
-        }
+      if (extraPhoto && imgEl) {
+        imgEl.src = extraPhoto;
+        imgEl.classList.remove('hidden');
+        if (statusEl) statusEl.textContent = `${modelObj.label} • Foto ${activeModelGalleryPhotoIndex + 1}`;
+      } else if (serialPhoto && imgEl) {
+        imgEl.src = serialPhoto;
+        imgEl.classList.remove('hidden');
+        if (statusEl) statusEl.textContent = `Ajolote #${serialNum}: Foto real cargada`;
+      } else if (videoUrl && videoEl) {
+        playVideoElementSafely(videoEl, videoUrl, false);
+        if (statusEl) statusEl.textContent = `Ajolote #${serialNum}: Video oficial (${modelObj.label})`;
+      } else if (stage360 && host360) {
+        host360.innerHTML = getModelIllustrationSvg(modelObj.id, modelObj.label);
         stage360.classList.remove('hidden');
-        if (statusEl) {
-          statusEl.textContent = soldRecord
-            ? `Ajolote #${serialNum} • ${activeModelLabel} (Vendido)`
-            : `Ajolote #${serialNum}: ${activeModelLabel}`;
-        }
+        if (statusEl) statusEl.textContent = `Ajolote #${serialNum}: ${modelObj.label}`;
       } else if (svgEl) {
         svgEl.classList.remove('hidden');
       }
     }
 
-    async function adjustAxolotlModelStock(modelId, delta) {
-      const m = MIS_AJOLOTES.find(item => item.id === modelId);
-      if (!m || m.isCustom) return;
-      const current = typeof m.stock === 'number' ? m.stock : 0;
-      m.stock = Math.max(0, current + delta);
+    function stepAxolotlPreviewSerial(delta) {
+      activeModelGalleryPhotoIndex = -1;
+      previewAxolotlSerial = Math.max(1, previewAxolotlSerial + delta);
+      renderAxolotlPhotoForSerial(previewAxolotlSerial);
+    }
+
+    function selectAxolotlSize(id) {
+      selectedAxolotlSize = id;
+      activeModelGalleryPhotoIndex = -1;
+      document.getElementById('axCustomDesignWrapper')?.classList.toggle('hidden', id !== 'custom');
       renderAxolotlModelsGrid();
       updateAxolotlUI();
-      if (typeof window.saveGlobalAxolotlModelsCloud === 'function') {
-        await window.saveGlobalAxolotlModelsCloud(MIS_AJOLOTES);
-      }
-      showToast(`Stock de ${m.label}: ${m.stock} piezas`);
     }
 
-    async function setAxolotlModelStockDirect(modelId, rawValue) {
-      const m = MIS_AJOLOTES.find(item => item.id === modelId);
-      if (!m || m.isCustom) return;
-      const parsed = parseInt(rawValue, 10);
-      m.stock = isNaN(parsed) ? 0 : Math.max(0, parsed);
-      renderAxolotlModelsGrid();
+    function renderAxolotlModelsGrid() {
+      const grid = document.getElementById('axolotlModelsGrid');
+      if (!grid) return;
+      grid.innerHTML = MIS_AJOLOTES.map(m => {
+        const active = selectedAxolotlSize === m.id;
+        return `
+          <button type="button" onclick="selectAxolotlSize('${m.id}')" class="text-left p-4 rounded-2xl border transition-all flex flex-col justify-between gap-2 ${active ? 'bg-bgMain border-neonPink shadow-neon' : 'bg-bgMain/60 border-white/10 hover:border-white/30'}">
+            <div class="space-y-1">
+              <div class="font-display font-bold text-sm text-white">${m.label}</div>
+              <p class="text-[11px] text-gray-400">${m.desc}</p>
+            </div>
+            <div class="font-display font-bold text-lg text-goldYellow">$${m.price.toLocaleString('es-MX')} <span class="text-xs font-normal text-gray-400">MXN</span></div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function handleAxolotlClickerTap() {
+      axolotlClickerTaps += 1;
+      const tapEl = document.getElementById('axolotlClickerCount');
+      if (tapEl) tapEl.textContent = String(axolotlClickerTaps);
+      const btn = document.getElementById('axolotlClickerBtn');
+      if (btn) { btn.classList.remove('axolotl-hop'); void btn.offsetWidth; btn.classList.add('axolotl-hop'); }
+      selectedAxolotlQty = selectedAxolotlQty < 20 ? selectedAxolotlQty + 1 : 1;
       updateAxolotlUI();
-      if (typeof window.saveGlobalAxolotlModelsCloud === 'function') {
-        await window.saveGlobalAxolotlModelsCloud(MIS_AJOLOTES);
-      }
-      showToast(`Stock actualizado: ${m.stock} piezas`);
     }
 
-    async function toggleAxolotlModelLimited(modelId) {
-      const m = MIS_AJOLOTES.find(item => item.id === modelId);
-      if (!m || m.isCustom) return;
-      m.isLimited = !m.isLimited;
-      renderAxolotlModelsGrid();
-      if (typeof window.saveGlobalAxolotlModelsCloud === 'function') {
-        await window.saveGlobalAxolotlModelsCloud(MIS_AJOLOTES);
-      }
-      showToast(`${m.label}: ${m.isLimited ? 'marcado como Modelo Limitado' : 'quitado de Modelo Limitado'}`);
-    }
-
-    function toggleAxolotlManager(open) {
-      const overlay = document.getElementById('axMgrOverlay');
-      const modal = document.getElementById('axMgrModal');
-      if (!overlay || !modal) return;
-      if (open) {
-        renderAxolotlModelsGrid();
-        overlay.classList.remove('hidden');
-        modal.classList.remove('hidden');
-      } else {
-        overlay.classList.add('hidden');
-        modal.classList.add('hidden');
-      }
-    }
-
-    async function addNewAxolotlModelFromUI(event) {
-      event.preventDefault();
-      const name = document.getElementById('newAxName').value.trim();
-      const price = parseInt(document.getElementById('newAxPrice').value, 10) || 240;
-      const stock = parseInt(document.getElementById('newAxStock')?.value || '10', 10) || 10;
-      const isLimited = Boolean(document.getElementById('newAxIsLimited')?.checked);
-      const desc = document.getElementById('newAxDesc').value.trim();
-      const lower = name.toLowerCase();
-      const newId = (lower.includes('dragon') || lower.includes('dragón'))
-        ? 'ax-dragon'
-        : ('ax-' + Date.now());
-
-      const customIdx = MIS_AJOLOTES.findIndex(m => m.isCustom);
-      const newModel = {
-        id: newId,
-        label: name,
-        desc: desc,
-        price: price,
-        stock: stock,
-        isLimited: isLimited,
-        baseRate: 0.10,
-        isCustom: false,
-        videoUrl: ''
-      };
-      if (customIdx !== -1) {
-        MIS_AJOLOTES.splice(customIdx, 0, newModel);
-      } else {
-        MIS_AJOLOTES.push(newModel);
-      }
-
-      document.getElementById('newAxName').value = '';
-      document.getElementById('newAxDesc').value = '';
-      renderAxolotlModelsGrid();
-      if (typeof window.saveGlobalAxolotlModelsCloud === 'function') {
-        await window.saveGlobalAxolotlModelsCloud(MIS_AJOLOTES);
-      }
-      showToast(`Modelo "${name}" agregado`);
-    }
-
-    function getNextAvailableAxolotlSerial() {
-      const reservedInCart = cart
-        .filter(item => item.isAxolotl)
-        .reduce((sum, item) => sum + item.qty, 0);
-      return axolotlGlobalNextSerial + reservedInCart;
-    }
-
-    function formatAxolotlSerialRange(startSerial, qty) {
-      if (qty <= 1) return `Ajolote #${startSerial}`;
-      const endSerial = startSerial + qty - 1;
-      return `Ajolotes #${startSerial} al #${endSerial}`;
-    }
-
-    function changeAxolotlQty(delta) {
-      const sizeInfo = MIS_AJOLOTES.find(m => m.id === selectedAxolotlSize) || MIS_AJOLOTES[0];
-      const maxStock = (typeof sizeInfo.stock === 'number' && sizeInfo.stock > 0) ? sizeInfo.stock : 50;
-      selectedAxolotlQty = Math.min(maxStock, Math.max(1, selectedAxolotlQty + delta));
+    function changeAxolotlQty(d) {
+      selectedAxolotlQty = Math.min(20, Math.max(1, selectedAxolotlQty + d));
       updateAxolotlUI();
     }
 
@@ -2257,292 +1469,64 @@
       updateAxolotlUI();
     }
 
-    function renderAxolotlModelsGrid() {
-      const grid = document.getElementById('axolotlModelsGrid');
-      const mgrList = document.getElementById('axMgrCurrentList');
-      if (!grid) return;
-
-      grid.innerHTML = MIS_AJOLOTES.map(m => {
-        const isSelected = selectedAxolotlSize === m.id;
-        const unitPrice = Number(m.price) || 240;
-        const rate = m.isCustom ? 0.15 : (typeof m.baseRate === 'number' ? m.baseRate : 0.10);
-        const donationPerPiece = Math.round(unitPrice * rate);
-        const stockBadge = m.isCustom
-          ? `<span class="px-2 py-0.5 rounded-full bg-goldYellow/15 text-goldYellow text-[10px] font-bold">Bajo pedido</span>`
-          : `<span class="px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 text-[10px] font-bold">📦 ${typeof m.stock === 'number' ? m.stock : 0} disponibles</span>`;
-        const limitedBadge = m.isLimited
-          ? `<span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold">★ Limitado</span>`
-          : '';
-
-        return `
-          <button
-            type="button"
-            onclick="selectAxolotlSize('${m.id}')"
-            class="text-left p-4 rounded-2xl border transition-all flex flex-col justify-between gap-3 ${
-              isSelected
-                ? 'bg-bgMain border-neonPink shadow-neon'
-                : 'bg-bgMain/60 border-white/10 hover:border-white/30'
-            }"
-          >
-            <div class="space-y-1.5">
-              <div class="flex flex-wrap items-center gap-1.5">
-                ${stockBadge}
-                ${limitedBadge}
-                <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px] font-bold">
-                  💚 ${Math.round(rate * 100)}% • Donarás $${donationPerPiece} MXN
-                </span>
-              </div>
-              <div class="font-display font-bold text-sm text-white leading-snug">${m.label}</div>
-              <p class="text-[11px] text-gray-400 leading-relaxed">${m.desc}</p>
-            </div>
-            <div class="font-display font-bold text-lg text-goldYellow">
-              $${unitPrice.toLocaleString('es-MX')} <span class="text-xs font-normal text-gray-400">MXN</span>
-            </div>
-          </button>
-        `;
-      }).join('');
-
-      if (mgrList) {
-        mgrList.innerHTML = MIS_AJOLOTES.map(m => {
-          if (m.isCustom) {
-            return `
-              <div class="p-3 rounded-xl bg-bgMain border border-white/10 flex items-center justify-between gap-2">
-                <div>
-                  <div class="font-bold text-white">${m.label}</div>
-                  <div class="text-[11px] text-gray-400">$${m.price} MXN • 15% donación</div>
-                </div>
-                <span class="text-[11px] text-goldYellow font-semibold">Personalizado</span>
-              </div>
-            `;
-          }
-          const stockVal = typeof m.stock === 'number' ? m.stock : 0;
-          return `
-            <div class="p-3 rounded-xl bg-bgMain border border-white/10 space-y-2">
-              <div class="flex items-center justify-between gap-2">
-                <div class="font-bold text-white truncate">${m.label}</div>
-                <button
-                  type="button"
-                  onclick="toggleAxolotlModelLimited('${m.id}')"
-                  class="px-2.5 py-1 rounded-lg text-[10px] font-bold border transition-colors ${
-                    m.isLimited
-                      ? 'bg-amber-500/20 border-amber-400/50 text-amber-300'
-                      : 'bg-bgCard border-white/15 text-gray-400 hover:text-white'
-                  }"
-                >
-                  ${m.isLimited ? '★ Limitado: SÍ' : 'Limitado: NO'}
-                </button>
-              </div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] text-gray-400">Disponibles:</span>
-                <div class="flex items-center gap-1.5">
-                  <button type="button" onclick="adjustAxolotlModelStock('${m.id}', -1)" class="w-7 h-7 rounded-lg bg-bgCard border border-white/10 text-white font-bold">-</button>
-                  <input
-                    type="number"
-                    min="0"
-                    value="${stockVal}"
-                    onchange="setAxolotlModelStockDirect('${m.id}', this.value)"
-                    class="w-16 px-2 py-1 rounded-lg bg-bgCard border border-white/15 text-center font-bold text-white text-xs"
-                  />
-                  <button type="button" onclick="adjustAxolotlModelStock('${m.id}', 1)" class="w-7 h-7 rounded-lg bg-bgCard border border-white/10 text-white font-bold">+</button>
-                </div>
-              </div>
-            </div>
-          `;
-        }).join('');
-      }
-    }
-
     function updateAxolotlUI() {
-      const sizeInfo = MIS_AJOLOTES.find(m => m.id === selectedAxolotlSize) || MIS_AJOLOTES[0];
-      const baseFee = selectedAxolotlNfcBase === 'pedestal' ? 45 : 0;
-      const unitTotal = (Number(sizeInfo.price) || 240) + baseFee;
-      const total = unitTotal * selectedAxolotlQty;
-      const rate = getAxolotlDonationRate(sizeInfo.id, total);
-      const donationAmount = Math.round(total * rate);
+      const m = MIS_AJOLOTES.find(item => item.id === selectedAxolotlSize) || MIS_AJOLOTES[0];
+      const total = m.price * selectedAxolotlQty;
+      const rate = (m.isCustom || total >= 900) ? 0.15 : 0.10;
+      const don = Math.round(total * rate);
+      const start = axolotlGlobalNextSerial + cart.filter(i => i.isAxolotl).reduce((s, i) => s + i.qty, 0);
+      const label = selectedAxolotlQty > 1 ? `Ajolotes #${start} al #${start + selectedAxolotlQty - 1}` : `Ajolote #${start}`;
 
-      const nextSerial = getNextAvailableAxolotlSerial();
-      const rangeLabel = formatAxolotlSerialRange(nextSerial, selectedAxolotlQty);
+      const gEl = document.getElementById('axolotlGlobalCounterText');
+      const rEl = document.getElementById('axolotlAssignedRangeText');
+      const qEl = document.getElementById('axolotlQtyVal');
+      const tEl = document.getElementById('axolotlTotalDisplay');
+      const bEl = document.getElementById('axolotlAddBtnLabel');
+      const pEl = document.getElementById('axolotlDonationPctBadge');
+      const dEl = document.getElementById('axolotlDonationPreview');
 
-      const globalCounterEl = document.getElementById('axolotlGlobalCounterText');
-      const assignedRangeEl = document.getElementById('axolotlAssignedRangeText');
-      const qtyEl = document.getElementById('axolotlQtyVal');
-      const totalEl = document.getElementById('axolotlTotalDisplay');
-      const addBtnLabel = document.getElementById('axolotlAddBtnLabel');
-      const pctBadge = document.getElementById('axolotlDonationPctBadge');
-      const donTitle = document.getElementById('axolotlDonationTitle');
-      const donPreview = document.getElementById('axolotlDonationPreview');
-
-      if (globalCounterEl) globalCounterEl.textContent = `Ajolote #${axolotlGlobalNextSerial}`;
-      if (assignedRangeEl) assignedRangeEl.textContent = rangeLabel;
-      if (qtyEl) qtyEl.textContent = String(selectedAxolotlQty);
-      if (totalEl) {
-        totalEl.innerHTML = `$${total.toLocaleString('es-MX')} <span class="text-sm font-normal text-gray-400">MXN</span>`;
-      }
-      if (addBtnLabel) addBtnLabel.textContent = `Apartar ${rangeLabel}`;
-      if (pctBadge) pctBadge.textContent = `${Math.round(rate * 100)}%`;
-      if (donTitle) donTitle.textContent = `Donación directa de esta compra (${Math.round(rate * 100)}%)`;
-      if (donPreview) donPreview.textContent = `$${donationAmount.toLocaleString('es-MX')} MXN`;
+      if (gEl) gEl.textContent = `Ajolote #${axolotlGlobalNextSerial}`;
+      if (rEl) rEl.textContent = label;
+      if (qEl) qEl.textContent = String(selectedAxolotlQty);
+      if (tEl) tEl.innerHTML = `$${total.toLocaleString('es-MX')} <span class="text-sm font-normal text-gray-400">MXN</span>`;
+      if (bEl) bEl.textContent = `Apartar ${label}`;
+      if (pEl) pEl.textContent = `${Math.round(rate * 100)}%`;
+      if (dEl) dEl.textContent = `$${don.toLocaleString('es-MX')} MXN`;
 
       renderAxolotlPhotoForSerial(previewAxolotlSerial);
     }
 
     function addAxolotlToCart() {
-      const sizeInfo = MIS_AJOLOTES.find(m => m.id === selectedAxolotlSize) || MIS_AJOLOTES[0];
+      const m = MIS_AJOLOTES.find(item => item.id === selectedAxolotlSize) || MIS_AJOLOTES[0];
       const customDesc = document.getElementById('axCustomDesignInput')?.value.trim() || '';
-      if (sizeInfo.isCustom && !customDesc) {
+      if (m.isCustom && !customDesc) {
         showToast("Describe tu diseño personalizado antes de apartar.");
-        document.getElementById('axCustomDesignInput')?.focus();
         return;
       }
-
-      const baseFee = selectedAxolotlNfcBase === 'pedestal' ? 45 : 0;
-      const unitPrice = (Number(sizeInfo.price) || 240) + baseFee;
-      const baseNote = selectedAxolotlNfcBase === 'pedestal'
-        ? "Incluye Base Exhibidora NFC (+$45)"
-        : "Solo Ajolote (NFC interno)";
-      const noteParts = [baseNote];
-      if (sizeInfo.isCustom && customDesc) noteParts.push(`Diseño: ${customDesc}`);
-
       cart.push({
-        id: `axolotl-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-        name: `${sizeInfo.label} (Serie Numerada)`,
-        unitPrice: unitPrice,
+        id: `ax-${Date.now()}`,
+        name: `${m.label} (Serie Numerada)`,
+        unitPrice: m.price,
         qty: selectedAxolotlQty,
         colorName: selectedFilament.name,
         colorHex: selectedFilament.hex,
-        note: noteParts.join(" • "),
+        note: customDesc ? `Diseño: ${customDesc}` : "",
         isAxolotl: true,
-        axolotlSizeKey: sizeInfo.id,
-        axolotlModelLabel: sizeInfo.label,
-        baseRate: sizeInfo.isCustom ? 0.15 : (sizeInfo.baseRate || 0.10)
+        axolotlSizeKey: m.id,
+        axolotlModelLabel: m.label
       });
-
-      resequenceAxolotlsInCart();
       updateCartUI();
       updateAxolotlUI();
       toggleCart(true);
-      showToast(`${sizeInfo.label} agregado a tu pedido`);
-    }
-
-    function resequenceAxolotlsInCart() {
-      let runningSerial = axolotlGlobalNextSerial;
-      cart.forEach(item => {
-        if (item.isAxolotl) {
-          const rangeText = formatAxolotlSerialRange(runningSerial, item.qty);
-          item.name = `${item.axolotlModelLabel || 'Ajolote Numerado'} (${rangeText})`;
-          runningSerial += item.qty;
-        }
-      });
-    }
-
-    function calculateCartAxolotlDonation() {
-      const axolotlItems = cart.filter(i => i.isAxolotl);
-      const axolotlSubtotal = axolotlItems.reduce((sum, i) => sum + i.unitPrice * i.qty, 0);
-      if (axolotlSubtotal <= 0) return { donation: 0, rate: 0.10 };
-      const hasCustom = axolotlItems.some(i => i.axolotlSizeKey === 'custom');
-      const rate = (hasCustom || axolotlSubtotal >= 900) ? 0.15 : 0.10;
-      return { donation: Math.round(axolotlSubtotal * rate), rate };
-    }
-
-    function changeCartItemQty(itemId, delta) {
-      const item = cart.find(i => i.id === itemId);
-      if (!item) return;
-      const nextQty = item.qty + delta;
-      if (nextQty <= 0) {
-        removeCartItem(itemId);
-        return;
-      }
-      item.qty = nextQty;
-      resequenceAxolotlsInCart();
-      updateCartUI();
-      updateAxolotlUI();
-    }
-
-    function calculateCustomQuoteEstimateData() {
-      const baseSizePrice = parseFloat(document.getElementById('quoteSize')?.value || '190') || 190;
-      const matMultiplier = parseFloat(document.getElementById('quoteMaterial')?.value || '1.0') || 1.0;
-      const qty = Math.max(1, parseInt(document.getElementById('quoteQty')?.value || '1', 10) || 1);
-      const modelingFee = parseFloat(document.getElementById('quoteModeling')?.value || '0') || 0;
-
-      let volumeMultiplier = 1.0;
-      let volumeDiscountLabel = '';
-      if (qty >= 20) {
-        volumeMultiplier = 0.80;
-        volumeDiscountLabel = ' (-20% mayoreo 20+)';
-      } else if (qty >= 10) {
-        volumeMultiplier = 0.88;
-        volumeDiscountLabel = ' (-12% mayoreo 10+)';
-      } else if (qty >= 5) {
-        volumeMultiplier = 0.94;
-        volumeDiscountLabel = ' (-6% lote 5+)';
-      }
-
-      const unitPrice = Math.round(baseSizePrice * matMultiplier * volumeMultiplier);
-      const subtotalPieces = unitPrice * qty;
-      const total = subtotalPieces + modelingFee;
-
-      return {
-        qty,
-        unitPrice,
-        modelingFee,
-        total,
-        volumeDiscountLabel
-      };
-    }
-
-    function updateCustomQuoteEstimate() {
-      const data = calculateCustomQuoteEstimateData();
-      const breakdownEl = document.getElementById('quoteEstimateBreakdown');
-      const totalEl = document.getElementById('quoteEstimatedTotal');
-
-      if (breakdownEl) {
-        const modelingPart = data.modelingFee > 0
-          ? ` + $${data.modelingFee.toLocaleString('es-MX')} diseño 3D`
-          : ' • Sin costo extra de diseño';
-        breakdownEl.textContent = `${data.qty} ${data.qty === 1 ? 'pieza' : 'piezas'} • $${data.unitPrice.toLocaleString('es-MX')} MXN c/u${data.volumeDiscountLabel}${modelingPart}`;
-      }
-      if (totalEl) {
-        totalEl.textContent = `$${data.total.toLocaleString('es-MX')} MXN`;
-      }
-    }
-
-    function sendCustomQuoteWhatsApp(event) {
-      event.preventDefault();
-      const name = document.getElementById('quoteName')?.value.trim() || 'Cliente';
-      const type = document.getElementById('quoteType')?.value || 'Proyecto 3D';
-      const desc = document.getElementById('quoteDesc')?.value.trim() || '';
-      const est = calculateCustomQuoteEstimateData();
-
-      const lines = [
-        `¡Hola JNG3D! Quiero cotizar un proyecto a medida:`,
-        `• Nombre/Negocio: ${name}`,
-        `• Tipo: ${type}`,
-        `• Cantidad: ${est.qty} pieza(s)`,
-        `• Estimado automático: $${est.total.toLocaleString('es-MX')} MXN ($${est.unitPrice.toLocaleString('es-MX')} c/u${est.modelingFee > 0 ? ` + $${est.modelingFee} diseño` : ''})`,
-        `• Color preferido: ${selectedFilament.name}`,
-        `• Detalles: ${desc}`
-      ];
-
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
     }
 
     function toggleCart(open) {
-      const overlay = document.getElementById('cartOverlay');
-      const drawer = document.getElementById('cartDrawer');
-      if (!overlay || !drawer) return;
-      if (open) {
-        overlay.classList.remove('hidden');
-        drawer.classList.remove('translate-x-full');
-      } else {
-        drawer.classList.add('translate-x-full');
-        overlay.classList.add('hidden');
-      }
+      document.getElementById('cartOverlay')?.classList.toggle('hidden', !open);
+      document.getElementById('cartDrawer')?.classList.toggle('translate-x-full', !open);
     }
 
-    function removeCartItem(itemId) {
-      cart = cart.filter(i => i.id !== itemId);
-      resequenceAxolotlsInCart();
+    function removeCartItem(id) {
+      cart = cart.filter(i => i.id !== id);
       updateCartUI();
       updateAxolotlUI();
     }
@@ -2558,106 +1542,47 @@
       const container = document.getElementById('cartItemsContainer');
       const badge = document.getElementById('cartCountBadge');
       const subtotalEl = document.getElementById('cartSubtotal');
-      const donationRow = document.getElementById('cartDonationRow');
-      const donationLabel = document.getElementById('cartDonationLabel');
-      const donationAmountEl = document.getElementById('cartDonationAmount');
-      const deliveryFee = parseFloat(document.getElementById('cartDeliverySelect')?.value || '0') || 0;
-
-      const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+      const delivery = parseFloat(document.getElementById('cartDeliverySelect')?.value || '0') || 0;
+      const totalQty = cart.reduce((s, i) => s + i.qty, 0);
       if (badge) badge.textContent = String(totalQty);
-
       if (!container) return;
 
       if (cart.length === 0) {
-        container.innerHTML = `
-          <div id="cartEmptyState" class="text-center py-12 text-gray-400 text-sm">
-            Tu pedido está vacío. Agrega productos del catálogo o aparta tu Ajolote numerado.
-          </div>
-        `;
-        if (subtotalEl) subtotalEl.textContent = `$${deliveryFee.toLocaleString('es-MX')} MXN`;
-        if (donationRow) donationRow.classList.add('hidden');
+        container.innerHTML = `<div id="cartEmptyState" class="text-center py-12 text-gray-400 text-sm">Tu pedido está vacío. Agrega productos del catálogo o aparta tu Ajolote numerado.</div>`;
+        if (subtotalEl) subtotalEl.textContent = `$${delivery.toLocaleString('es-MX')} MXN`;
         return;
       }
 
       container.innerHTML = cart.map(item => `
-        <div class="bg-bgMain border border-white/10 rounded-2xl p-3.5 space-y-2">
-          <div class="flex items-start justify-between gap-2">
-            <div class="min-w-0">
-              <div class="text-xs font-bold text-white leading-snug">${item.name}</div>
-              <div class="flex items-center gap-1.5 text-[11px] text-gray-400 mt-0.5">
-                <span class="w-2.5 h-2.5 rounded-full border border-white/30 shrink-0" style="background-color: ${item.colorHex};"></span>
-                <span>Color: ${item.colorName}</span>
-              </div>
-              ${item.note ? `<div class="text-[10px] text-goldYellow/90 mt-0.5">${item.note}</div>` : ''}
-            </div>
-            <button type="button" onclick="removeCartItem('${item.id}')" class="text-gray-500 hover:text-red-400 text-xs px-1.5">✕</button>
+        <div class="bg-bgMain border border-white/10 rounded-2xl p-3.5 flex items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-bold text-white">${item.qty}x ${item.name}</div>
+            <div class="text-[11px] text-gray-400">Color: ${item.colorName}</div>
           </div>
-          <div class="flex items-center justify-between pt-2 border-t border-white/5">
-            <div class="flex items-center gap-1.5">
-              <button type="button" onclick="changeCartItemQty('${item.id}', -1)" class="w-6 h-6 rounded-lg bg-bgCard border border-white/10 text-white text-xs font-bold">-</button>
-              <span class="text-xs font-bold text-white px-1.5">${item.qty}</span>
-              <button type="button" onclick="changeCartItemQty('${item.id}', 1)" class="w-6 h-6 rounded-lg bg-bgCard border border-white/10 text-white text-xs font-bold">+</button>
-            </div>
-            <div class="font-display font-bold text-sm text-goldYellow">
-              $${(item.unitPrice * item.qty).toLocaleString('es-MX')} MXN
-            </div>
+          <div class="flex items-center gap-2">
+            <span class="font-display font-bold text-sm text-goldYellow">$${(item.unitPrice * item.qty).toLocaleString('es-MX')}</span>
+            <button type="button" onclick="removeCartItem('${item.id}')" class="text-gray-500 hover:text-red-400 text-xs">✕</button>
           </div>
         </div>
       `).join('');
 
-      const itemsSubtotal = cart.reduce((sum, i) => sum + i.unitPrice * i.qty, 0);
-      const grandTotal = itemsSubtotal + deliveryFee;
-      const { donation, rate } = calculateCartAxolotlDonation();
-
-      if (donationRow) {
-        if (donation > 0) {
-          donationRow.classList.remove('hidden');
-          if (donationLabel) donationLabel.textContent = `Donación Proyecto Ajolote (${Math.round(rate * 100)}%)`;
-          if (donationAmountEl) donationAmountEl.textContent = `$${donation.toLocaleString('es-MX')} MXN`;
-        } else {
-          donationRow.classList.add('hidden');
-        }
-      }
-
-      if (subtotalEl) {
-        subtotalEl.textContent = `$${grandTotal.toLocaleString('es-MX')} MXN`;
-      }
+      const sum = cart.reduce((s, i) => s + i.unitPrice * i.qty, 0) + delivery;
+      if (subtotalEl) subtotalEl.textContent = `$${sum.toLocaleString('es-MX')} MXN`;
     }
 
     function buildOrderSummaryText() {
-      const deliverySelect = document.getElementById('cartDeliverySelect');
-      const deliveryLabel = deliverySelect ? deliverySelect.options[deliverySelect.selectedIndex].text : 'Monterrey Personal ($0)';
-      const deliveryFee = parseFloat(deliverySelect?.value || '0') || 0;
-      const paymentMethod = document.getElementById('cartPaymentSelect')?.value || 'Transferencia SPEI';
-
-      const lines = ['¡Hola JNG3D! Quiero realizar el siguiente pedido:', ''];
-      cart.forEach(item => {
-        lines.push(`• ${item.qty}x ${item.name} — Color: ${item.colorName} ($${(item.unitPrice * item.qty).toLocaleString('es-MX')} MXN)`);
-        if (item.note) lines.push(`  (${item.note})`);
-      });
-
-      const itemsSubtotal = cart.reduce((sum, i) => sum + i.unitPrice * i.qty, 0);
-      const grandTotal = itemsSubtotal + deliveryFee;
-      const { donation, rate } = calculateCartAxolotlDonation();
-
-      lines.push('');
-      lines.push(`Entrega: ${deliveryLabel}`);
-      lines.push(`Forma de pago: ${paymentMethod}`);
-      if (donation > 0) {
-        lines.push(`Donación Proyecto Ajolote (${Math.round(rate * 100)}%): $${donation.toLocaleString('es-MX')} MXN`);
-      }
-      lines.push(`Total estimado: $${grandTotal.toLocaleString('es-MX')} MXN`);
+      const delivery = parseFloat(document.getElementById('cartDeliverySelect')?.value || '0') || 0;
+      const lines = ['¡Hola JNG3D! Quiero realizar este pedido:', ''];
+      cart.forEach(i => lines.push(`• ${i.qty}x ${i.name} — Color: ${i.colorName} ($${(i.unitPrice * i.qty).toLocaleString('es-MX')} MXN)`));
+      const total = cart.reduce((s, i) => s + i.unitPrice * i.qty, 0) + delivery;
+      lines.push('', `Total estimado: $${total.toLocaleString('es-MX')} MXN`);
       return lines.join('\n');
     }
 
     function copyOrderSummary() {
-      if (cart.length === 0) {
-        showToast("Tu pedido está vacío");
-        return;
-      }
-      const text = buildOrderSummaryText();
+      if (cart.length === 0) { showToast("Tu pedido está vacío"); return; }
       const temp = document.createElement('textarea');
-      temp.value = text;
+      temp.value = buildOrderSummaryText();
       document.body.appendChild(temp);
       temp.select();
       document.execCommand('copy');
@@ -2665,325 +1590,196 @@
       showToast("Resumen copiado al portapapeles");
     }
 
-    async function sendOrderWhatsApp() {
-      if (cart.length === 0) {
-        showToast("Agrega al menos un producto o ajolote a tu pedido");
+    function sendOrderWhatsApp() {
+      if (cart.length === 0) { showToast("Agrega al menos un producto a tu pedido"); return; }
+      const soldCount = cart.filter(i => i.isAxolotl).reduce((s, i) => s + i.qty, 0);
+      if (soldCount > 0) {
+        axolotlGlobalNextSerial += soldCount;
+        saveJng3dLocalState();
+        renderSoldAxolotlsGallery();
+        updateAxolotlUI();
+      }
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildOrderSummaryText())}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function renderSoldAxolotlsGallery() {
+      const g = document.getElementById('soldAxolotlsGallery');
+      if (!g) return;
+      const end = axolotlGlobalNextSerial - 1;
+      const start = Math.max(1, end - 5);
+      if (end < 1) {
+        g.innerHTML = `<div class="col-span-full text-xs text-gray-400">Aún no hay piezas vendidas en este corte.</div>`;
         return;
       }
-
-      const axolotlSoldCount = cart
-        .filter(item => item.isAxolotl)
-        .reduce((sum, item) => sum + item.qty, 0);
-
-      const soldDetails = [];
-      cart.filter(item => item.isAxolotl).forEach(item => {
-        const modelObj = MIS_AJOLOTES.find(m => m.id === item.axolotlSizeKey) || MIS_AJOLOTES[0];
-        for (let k = 0; k < item.qty; k++) {
-          soldDetails.push({
-            modelId: item.axolotlSizeKey || modelObj.id,
-            modelLabel: item.axolotlModelLabel || modelObj.label,
-            videoUrl: MODEL_VIDEOS_MAP[item.axolotlSizeKey] || modelObj.videoUrl || ''
-          });
-        }
-      });
-
-      const summary = buildOrderSummaryText();
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(summary)}`;
-
-      if (axolotlSoldCount > 0 && typeof window.incrementGlobalAxolotlSerialCloud === 'function') {
-        await window.incrementGlobalAxolotlSerialCloud(axolotlSoldCount, soldDetails);
+      const out = [];
+      for (let s = end; s >= start; s--) {
+        out.push(`<button type="button" onclick="openNfcCertificateModal(${s})" class="p-3 rounded-2xl bg-bgMain border border-emerald-400/25 hover:border-neonPink text-left transition-all"><div class="text-xs font-bold text-neonPink">#${s}</div><div class="text-[11px] text-white truncate">Certificado NFC</div></button>`);
       }
+      g.innerHTML = out.join('');
+    }
 
-      window.open(url, '_blank', 'noopener,noreferrer');
+    function searchAxolotlBySerialForm(e) {
+      e.preventDefault();
+      const num = parseInt(document.getElementById('serialSearchInput')?.value || '0', 10);
+      if (num >= 1) openNfcCertificateModal(num);
+    }
+
+    function openNfcCertificateModal(serialNum) {
+      activeScannedNfcSerial = serialNum;
+      const title = document.getElementById('nfcCertTitle');
+      const photo = document.getElementById('nfcCertPhoto');
+      const fallback = document.getElementById('nfcCertFallback');
+      if (title) title.textContent = `Ajolote #${serialNum}`;
+      if (photo) {
+        if (AXOLOTL_PHOTOS_BY_SERIAL[serialNum]) {
+          photo.src = AXOLOTL_PHOTOS_BY_SERIAL[serialNum];
+          photo.classList.remove('hidden');
+          fallback?.classList.add('hidden');
+        } else {
+          photo.classList.add('hidden');
+          fallback?.classList.remove('hidden');
+        }
+      }
+      document.getElementById('nfcCertOverlay')?.classList.remove('hidden');
+      document.getElementById('nfcCertModal')?.classList.remove('hidden');
+    }
+
+    function closeNfcCertificateModal() {
+      activeScannedNfcSerial = null;
+      document.getElementById('nfcCertOverlay')?.classList.add('hidden');
+      document.getElementById('nfcCertModal')?.classList.add('hidden');
+    }
+
+    function renderDonationImpactWall() {
+      const t = document.getElementById('totalDonatedDisplay');
+      const c = document.getElementById('donationCauseText');
+      if (t) t.textContent = `$${Number(DONATION_IMPACT_STATE.totalAmount || 0).toLocaleString('es-MX')} MXN`;
+      if (c && DONATION_IMPACT_STATE.causeText) c.textContent = DONATION_IMPACT_STATE.causeText;
+      renderDonationProofsGrid();
+    }
+
+    function renderDonationProofsGrid() {
+      const grid = document.getElementById('donationProofsGrid');
+      if (!grid) return;
+      const list = Array.isArray(DONATION_IMPACT_STATE.proofs) ? DONATION_IMPACT_STATE.proofs : [];
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-xs text-gray-400">Aún no se han publicado comprobantes quincenales.</div>`;
+        return;
+      }
+      grid.innerHTML = list.map((p, i) => `
+        <article class="bg-bgMain border border-emerald-400/25 rounded-2xl p-4 space-y-2">
+          ${p.imageUrl ? `<img src="${p.imageUrl}" alt="${p.title}" onclick="openProofViewerModal(${i})" class="w-full aspect-video object-cover rounded-xl cursor-pointer" />` : ''}
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-white">${p.title}</span>
+            <span class="font-bold text-emerald-400">$${Number(p.amount || 0).toLocaleString('es-MX')}</span>
+          </div>
+          <p class="text-xs text-gray-400">${p.desc || ''}</p>
+        </article>
+      `).join('');
+    }
+
+    function toggleDonationProofModal(open) {
+      document.getElementById('donProofOverlay')?.classList.toggle('hidden', !open);
+      document.getElementById('donProofModal')?.classList.toggle('hidden', !open);
+    }
+
+    function submitNewDonationProof(e) {
+      e.preventDefault();
+      const title = document.getElementById('proofTitleInput')?.value.trim() || 'Corte Quincenal';
+      const amount = parseInt(document.getElementById('proofAmountInput')?.value || '0', 10) || 0;
+      const date = document.getElementById('proofDateInput')?.value.trim() || '';
+      const desc = document.getElementById('proofDescInput')?.value.trim() || '';
+      const file = document.getElementById('proofImageFileInput')?.files?.[0];
+      const reader = new FileReader();
+      reader.onload = () => {
+        DONATION_IMPACT_STATE.proofs.unshift({ title, amount, date, desc, imageUrl: file ? String(reader.result || '') : '' });
+        DONATION_IMPACT_STATE.totalAmount = (Number(DONATION_IMPACT_STATE.totalAmount) || 0) + amount;
+        saveJng3dLocalState();
+        renderDonationImpactWall();
+        toggleDonationProofModal(false);
+        e.target.reset();
+        showToast("Evidencia publicada");
+      };
+      if (file) reader.readAsDataURL(file);
+      else reader.onload();
+    }
+
+    function openProofViewerModal(i) {
+      const p = DONATION_IMPACT_STATE.proofs?.[i];
+      if (!p) return;
+      const img = document.getElementById('proofViewerImg');
+      if (img && p.imageUrl) img.src = p.imageUrl;
+      const t = document.getElementById('proofViewerTitle');
+      const a = document.getElementById('proofViewerAmount');
+      const d = document.getElementById('proofViewerDate');
+      const desc = document.getElementById('proofViewerDesc');
+      if (t) t.textContent = p.title || '';
+      if (a) a.textContent = `$${Number(p.amount || 0).toLocaleString('es-MX')} MXN`;
+      if (d) d.textContent = p.date || '';
+      if (desc) desc.textContent = p.desc || '';
+      document.getElementById('proofViewerOverlay')?.classList.remove('hidden');
+      document.getElementById('proofViewerModal')?.classList.remove('hidden');
+    }
+
+    function closeProofViewerModal() {
+      document.getElementById('proofViewerOverlay')?.classList.add('hidden');
+      document.getElementById('proofViewerModal')?.classList.add('hidden');
+    }
+
+    function editDonationImpactWall() {
+      const amt = window.prompt("Monto total donado (MXN):", String(DONATION_IMPACT_STATE.totalAmount || 0));
+      if (amt !== null) {
+        const parsed = parseInt(amt.replace(/[^0-9]/g, ''), 10);
+        if (!isNaN(parsed)) DONATION_IMPACT_STATE.totalAmount = parsed;
+      }
+      const cause = window.prompt("Texto de la causa:", DONATION_IMPACT_STATE.causeText || "");
+      if (cause !== null && cause.trim() !== "") DONATION_IMPACT_STATE.causeText = cause.trim();
+      saveJng3dLocalState();
+      renderDonationImpactWall();
+      showToast("Muro actualizado");
+    }
+
+    function toggleAxolotlManager(open) {
+      document.getElementById('axMgrOverlay')?.classList.toggle('hidden', !open);
+      document.getElementById('axMgrModal')?.classList.toggle('hidden', !open);
+    }
+
+    function addNewAxolotlModelFromUI(e) {
+      e.preventDefault();
+      const name = document.getElementById('newAxName')?.value.trim() || 'Nuevo Modelo';
+      const price = parseInt(document.getElementById('newAxPrice')?.value || '240', 10) || 240;
+      const stock = parseInt(document.getElementById('newAxStock')?.value || '10', 10) || 10;
+      const desc = document.getElementById('newAxDesc')?.value.trim() || '';
+      const isLimited = Boolean(document.getElementById('newAxIsLimited')?.checked);
+      MIS_AJOLOTES.splice(Math.max(0, MIS_AJOLOTES.length - 1), 0, {
+        id: `ax-${Date.now()}`, label: name, desc, price, stock, isLimited, baseRate: 0.10, isCustom: false, videoUrl: ''
+      });
+      saveJng3dLocalState();
+      renderAxolotlModelsGrid();
+      toggleAxolotlManager(false);
+      e.target.reset();
+      showToast(`Modelo "${name}" agregado`);
     }
 
     function toggleCustomerService(open) {
-      const overlay = document.getElementById('csOverlay');
-      const modal = document.getElementById('csModal');
-      if (!overlay || !modal) return;
-      if (open) {
-        overlay.classList.remove('hidden');
-        modal.classList.remove('hidden');
-      } else {
-        overlay.classList.add('hidden');
-        modal.classList.add('hidden');
-      }
+      document.getElementById('csOverlay')?.classList.toggle('hidden', !open);
+      document.getElementById('csModal')?.classList.toggle('hidden', !open);
     }
 
-    function sendCustomerServiceWhatsApp(event) {
-      event.preventDefault();
+    function sendCustomerServiceWhatsApp(e) {
+      e.preventDefault();
       const input = document.getElementById('csMessageInput');
-      const msg = input ? input.value.trim() : '';
+      const msg = input?.value.trim() || '';
       if (!msg) return;
-      const text = `¡Hola JNG3D! Tengo una consulta de Servicio al Cliente:\n\n${msg}`;
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("¡Hola JNG3D! Consulta:\n" + msg)}`, '_blank', 'noopener,noreferrer');
       if (input) input.value = '';
       toggleCustomerService(false);
     }
 
     function toggleMobileMenu() {
-      const menu = document.getElementById('mobileMenu');
-      if (menu) menu.classList.toggle('hidden');
+      document.getElementById('mobileMenu')?.classList.toggle('hidden');
     }
 
-    function renderSoldAxolotlsGallery() {
-      const gallery = document.getElementById('soldAxolotlsGallery');
-      if (!gallery) return;
-      const startShow = Math.max(1, axolotlGlobalNextSerial - 6);
-      const endShow = axolotlGlobalNextSerial - 1;
-
-      if (endShow < 1) {
-        gallery.innerHTML = `<div class="col-span-full text-xs text-gray-400">Aún no hay piezas vendidas en este corte.</div>`;
-        return;
-      }
-
-      const cards = [];
-      for (let s = endShow; s >= startShow; s--) {
-        const rec = SOLD_MODELS_BY_SERIAL[String(s)];
-        const label = rec ? rec.modelLabel : 'Ajolote Numerado';
-        cards.push(`
-          <button
-            type="button"
-            onclick="openNfcCertificateModal(${s})"
-            class="p-3 rounded-2xl bg-bgMain border border-emerald-400/25 hover:border-neonPink text-left transition-all space-y-1"
-          >
-            <div class="flex items-center justify-between text-[10px]">
-              <span class="font-bold text-neonPink">#${s}</span>
-              <span class="text-emerald-400 font-semibold">Vendido</span>
-            </div>
-            <div class="text-xs font-bold text-white truncate">${label}</div>
-            <div class="text-[10px] text-gray-400">Ver certificado →</div>
-          </button>
-        `);
-      }
-      gallery.innerHTML = cards.join('');
-    }
-
-    function stepAxolotlPreviewSerial(delta) {
-      activeModelGalleryPhotoIndex = -1;
-      previewAxolotlSerial = Math.max(1, previewAxolotlSerial + delta);
-      renderAxolotlModelGalleryStrip();
-      renderAxolotlPhotoForSerial(previewAxolotlSerial);
-    }
-
-    async function uploadAxolotlPhotoPreview(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      try {
-        showToast("Subiendo foto del número...");
-        const compressed = await compressImageToDataURL(file, 720, 0.80);
-        AXOLOTL_PHOTOS_BY_SERIAL[previewAxolotlSerial] = compressed;
-        renderAxolotlPhotoForSerial(previewAxolotlSerial);
-        if (typeof window.saveGlobalAxolotlPhotoCloud === 'function') {
-          await window.saveGlobalAxolotlPhotoCloud(previewAxolotlSerial, compressed);
-        }
-        showToast(`Foto guardada para Ajolote #${previewAxolotlSerial}`);
-      } catch (e) {
-        showToast("No se pudo subir la foto");
-      } finally {
-        event.target.value = "";
-      }
-    }
-
-    async function removeAxolotlPhotoForCurrentSerial() {
-      delete AXOLOTL_PHOTOS_BY_SERIAL[previewAxolotlSerial];
-      renderAxolotlPhotoForSerial(previewAxolotlSerial);
-      if (typeof window.saveGlobalAxolotlPhotoCloud === 'function') {
-        await window.saveGlobalAxolotlPhotoCloud(previewAxolotlSerial, null);
-      }
-      showToast(`Foto eliminada de Ajolote #${previewAxolotlSerial}`);
-    }
-
-    async function promptVideoUrlForSelectedModel() {
-      const currentUrl = MODEL_VIDEOS_MAP[selectedAxolotlSize] || "";
-      const entered = window.prompt(
-        "Pega una URL directa de video (.mp4 o .webm) para este modelo (o déjala vacía para quitar):",
-        currentUrl
-      );
-      if (entered === null) return;
-      const trimmed = entered.trim();
-
-      if (trimmed) {
-        const isValidScheme = /^https?:\/\//i.test(trimmed) || trimmed.startsWith('data:video/') || trimmed.startsWith('blob:');
-        if (!isValidScheme) {
-          showToast("Usa un enlace directo que empiece con https:// (.mp4 / .webm)");
-          return;
-        }
-        MODEL_VIDEOS_MAP[selectedAxolotlSize] = trimmed;
-      } else {
-        delete MODEL_VIDEOS_MAP[selectedAxolotlSize];
-      }
-
-      renderAxolotlPhotoForSerial(previewAxolotlSerial);
-      if (typeof window.saveGlobalModelVideoCloud === 'function') {
-        await window.saveGlobalModelVideoCloud(selectedAxolotlSize, trimmed);
-      }
-      showToast(trimmed ? "Video asignado al modelo" : "Video quitado del modelo");
-    }
-
-    function getNfcUrlForSerial(serialNum) {
-      const base = `${window.location.origin}${window.location.pathname}`;
-      return `${base}?ajolote=${serialNum}`;
-    }
-
-    function copyNfcLinkForCurrentSerial() {
-      const url = getNfcUrlForSerial(previewAxolotlSerial);
-      const temp = document.createElement("textarea");
-      temp.value = url;
-      document.body.appendChild(temp);
-      temp.select();
-      document.execCommand("copy");
-      document.body.removeChild(temp);
-      showToast(`Enlace NFC copiado: ?ajolote=${previewAxolotlSerial}`);
-    }
-
-    async function writeWebNfcTagForCurrentSerial() {
-      const url = getNfcUrlForSerial(previewAxolotlSerial);
-      if (!('NDEFReader' in window)) {
-        copyNfcLinkForCurrentSerial();
-        showToast("Web NFC no disponible aquí. Enlace copiado para NFC Tools.");
-        return;
-      }
-      try {
-        showToast(`Acerca el chip NFC para grabar Ajolote #${previewAxolotlSerial}...`);
-        const ndef = new window.NDEFReader();
-        await ndef.write({
-          records: [{ recordType: "url", data: url }]
-        });
-        showToast(`¡Chip NFC grabado con éxito para Ajolote #${previewAxolotlSerial}!`);
-      } catch (err) {
-        showToast("No se pudo grabar el chip NFC en este intento.");
-      }
-    }
-
-    function openNfcCertificateModal(serialNum) {
-      activeScannedNfcSerial = serialNum;
-      updateNfcCertificateModalContent(serialNum);
-      document.getElementById('nfcCertOverlay')?.classList.remove('hidden');
-      document.getElementById('nfcCertModal')?.classList.remove('hidden');
-    }
-
-    function updateNfcCertificateModalContent(serialNum) {
-      const titleEl = document.getElementById('nfcCertTitle');
-      const subEl = document.getElementById('nfcCertModelSubtitle');
-      const photoEl = document.getElementById('nfcCertPhoto');
-      const videoEl = document.getElementById('nfcCertVideo');
-      const stage360El = document.getElementById('nfcCert360Host');
-      const fallbackEl = document.getElementById('nfcCertFallback');
-
-      const rec = SOLD_MODELS_BY_SERIAL[String(serialNum)];
-      const modelId = rec ? rec.modelId : selectedAxolotlSize;
-      const modelObj = MIS_AJOLOTES.find(m => m.id === modelId) || MIS_AJOLOTES[0];
-      const modelLabel = rec ? rec.modelLabel : modelObj.label;
-      const photoSrc = AXOLOTL_PHOTOS_BY_SERIAL[serialNum];
-      const videoSrc = (rec && rec.videoUrl) || MODEL_VIDEOS_MAP[modelId] || modelObj.videoUrl || '';
-
-      if (titleEl) titleEl.textContent = `Ajolote #${serialNum}`;
-      if (subEl) subEl.textContent = `${modelLabel} • Certificado Oficial JNG3D`;
-
-      if (photoEl) photoEl.classList.add('hidden');
-      if (videoEl) {
-        videoEl.pause();
-        videoEl.classList.add('hidden');
-      }
-      if (stage360El) stage360El.classList.add('hidden');
-      if (fallbackEl) fallbackEl.classList.add('hidden');
-
-      if (photoSrc && photoEl) {
-        photoEl.src = photoSrc;
-        photoEl.classList.remove('hidden');
-      } else if (videoSrc && videoEl) {
-        playVideoElementSafely(videoEl, videoSrc, true);
-      } else if (stage360El) {
-        stage360El.innerHTML = getModelIllustrationSvg(modelId, modelLabel);
-        stage360El.classList.remove('hidden');
-      } else if (fallbackEl) {
-        fallbackEl.classList.remove('hidden');
-      }
-    }
-
-    function closeNfcCertificateModal() {
-      activeScannedNfcSerial = null;
-      const videoEl = document.getElementById('nfcCertVideo');
-      if (videoEl) {
-        videoEl.pause();
-        videoEl.classList.add('hidden');
-      }
-      document.getElementById('nfcCertOverlay')?.classList.add('hidden');
-      document.getElementById('nfcCertModal')?.classList.add('hidden');
-    }
-
-    function compressImageToDataURL(file, maxSize = 720, quality = 0.80) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onerror = () => reject(new Error("Error al leer archivo"));
-        reader.onload = () => {
-          const img = new Image();
-          img.onerror = () => reject(new Error("Error al decodificar imagen"));
-          img.onload = () => {
-            let { width, height } = img;
-            if (width > height && width > maxSize) {
-              height = Math.round((height * maxSize) / width);
-              width = maxSize;
-            } else if (height >= width && height > maxSize) {
-              width = Math.round((width * maxSize) / height);
-              height = maxSize;
-            }
-            const canvas = document.createElement("canvas");
-            canvas.width = width;
-            canvas.height = height;
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, width, height);
-            resolve(canvas.toDataURL("image/jpeg", quality));
-          };
-          img.src = reader.result;
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
-    // Puentes globales usados por el módulo de Firestore
-    window.getAxolotlPhotosMap = () => AXOLOTL_PHOTOS_BY_SERIAL;
-    window.getSoldModelsBySerialMap = () => SOLD_MODELS_BY_SERIAL;
-    window.getAxolotlModelVideosMap = () => MODEL_VIDEOS_MAP;
-    window.setGlobalAxolotlPhotosMap = (newMap) => {
-      AXOLOTL_PHOTOS_BY_SERIAL = (newMap && typeof newMap === 'object') ? newMap : {};
-      renderAxolotlPhotoForSerial(previewAxolotlSerial);
-      if (activeScannedNfcSerial !== null) {
-        updateNfcCertificateModalContent(activeScannedNfcSerial);
-      }
-    };
-    window.syncGlobalAxolotlRegistry = (soldMap, videosMap, customModels, donationImpact, modelGalleries) => {
-      SOLD_MODELS_BY_SERIAL = (soldMap && typeof soldMap === 'object') ? soldMap : {};
-      MODEL_VIDEOS_MAP = (videosMap && typeof videosMap === 'object') ? videosMap : {};
-      if (modelGalleries && typeof modelGalleries === 'object') {
-        MODEL_GALLERIES_MAP = modelGalleries;
-        renderAxolotlModelGalleryStrip();
-      }
-      if (Array.isArray(customModels) && customModels.length > 0) {
-        MIS_AJOLOTES = customModels;
-        if (!MIS_AJOLOTES.some(m => m.id === selectedAxolotlSize)) {
-          selectedAxolotlSize = MIS_AJOLOTES[0].id;
-        }
-        renderAxolotlModelsGrid();
-      }
-      if (donationImpact && typeof donationImpact === 'object') {
-        DONATION_IMPACT_STATE = {
-          totalAmount: typeof donationImpact.totalAmount === 'number' ? donationImpact.totalAmount : DONATION_IMPACT_STATE.totalAmount,
-          causeText: donationImpact.causeText || DONATION_IMPACT_STATE.causeText,
-          proofs: Array.isArray(donationImpact.proofs) ? donationImpact.proofs : DONATION_IMPACT_STATE.proofs
-        };
-        renderDonationImpactWall();
-      }
-      renderSoldAxolotlsGallery();
-      renderAxolotlPhotoForSerial(previewAxolotlSerial);
-      if (activeScannedNfcSerial !== null) {
-        updateNfcCertificateModalContent(activeScannedNfcSerial);
-      }
-    };
-
-    // ==================== NOTIFICACIÓN TOAST ====================
     let toastTimeout;
     function showToast(text) {
       const toast = document.getElementById("toast");
@@ -2997,8 +1793,8 @@
       }, 2800);
     }
 
-    // Inicialización al cargar la página
     document.addEventListener('DOMContentLoaded', () => {
+      loadJng3dLocalState();
       renderFilaments();
       renderProducts();
       renderAxolotlModelsGrid();
@@ -3008,16 +1804,6 @@
       updateAxolotlUI();
       renderSoldAxolotlsGallery();
       updateCartUI();
-
-      // Detectar si el cliente escaneó un chip NFC con ?ajolote=13 (o cualquier número)
-      const params = new URLSearchParams(window.location.search);
-      const scannedParam = params.get('ajolote');
-      if (scannedParam) {
-        const serialNum = parseInt(scannedParam, 10);
-        if (!isNaN(serialNum) && serialNum >= 1) {
-          openNfcCertificateModal(serialNum);
-        }
-      }
     });
   </script>
 </body>
