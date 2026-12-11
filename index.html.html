@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JNG3D | Impresión 3D en Monterrey, Llaveros NFC y Proyecto Ajolote</title>
+
+  <!-- Tipografías Google Fonts: Space Grotesk + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            bgMain: '#0f1115',
+            bgCard: '#181b22',
+            bgElevated: '#20242e',
+            neonPink: '#ff3b8d',
+            neonPinkHover: '#ff1f7d',
+            goldYellow: '#ffd166',
+          },
+          boxShadow: {
+            neon: '0 0 24px rgba(255, 59, 141, 0.32)',
+            gold: '0 0 24px rgba(255, 209, 102, 0.22)',
+          }
+        }
+      }
+    };
+
+    // Fallback seguro si una imagen aún no carga
+    window.handleAxolotlImgError = function () {
+      const imgEl = document.getElementById('axolotlRealPhoto');
+      const svgEl = document.getElementById('axolotlFallbackSvg');
+      const statusEl = document.getElementById('axolotlPhotoStatus');
+      if (imgEl) imgEl.classList.add('hidden');
+      if (svgEl) svgEl.classList.remove('hidden');
+      if (statusEl) statusEl.textContent = 'Vista ilustración oficial (sin foto real cargada aún)';
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0f1115;
+      color: #f3f4f6;
+      overflow-x: hidden;
+    }
+    /* Scrollbar estilizada */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f1115;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #272c38;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #ff3b8d;
+    }
+
+    /* Motivo sutil estilo mexicano */
+    .mx-pattern {
+      background-image:
+        radial-gradient(circle at 12px 12px, rgba(255, 59, 141, 0.14) 2px, transparent 0),
+        radial-gradient(circle at 36px 28px, rgba(255, 209, 102, 0.12) 2px, transparent 0);
+      background-size: 48px 48px;
+    }
+
+    @keyframes axolotlHop {
+      0% { transform: scale(1) rotate(0deg); }
+      35% { transform: scale(0.9, 1.08) rotate(-6deg); }
+      70% { transform: scale(1.06, 0.96) rotate(5deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .axolotl-hop {
+      animation: axolotlHop 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+  </style>
+</head>
+<body class="bg-bgMain text-gray-100 font-sans antialiased selection:bg-neonPink selection:text-white mx-pattern">
+  <!-- HEADER PRINCIPAL -->
+  <header class="sticky top-0 z-40 bg-bgMain/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Marca JNG3D -->
+      <a href="#top" onclick="switchApartado('tienda')" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-neonPink to-goldYellow flex items-center justify-center font-display font-bold text-bgMain text-sm shadow-neon">
+          JNG
+        </div>
+        <div class="leading-tight">
+          <div class="font-display font-bold text-base text-white">JNG<span class="text-neonPink">3D</span></div>
+          <div class="text-[10px] text-gray-400 hidden sm:block">Monterrey • 3D & NFC</div>
+        </div>
+      </a>
+
+      <!-- Selector de los 2 Apartados (Desktop) -->
+      <nav class="hidden md:flex items-center bg-bgCard border border-white/10 p-1 rounded-full">
+        <button id="tab-tienda" type="button" onclick="switchApartado('tienda')" class="px-4 py-1.5 rounded-full text-xs font-semibold transition-all bg-neonPink text-white shadow-neon">
+          1. Tienda & Empresas
+        </button>
+        <button id="tab-ajolote" type="button" onclick="switchApartado('ajolote')" class="px-4 py-1.5 rounded-full text-xs font-semibold transition-all text-gray-300 hover:text-white flex items-center gap-1.5">
+          <span>2. Proyecto Ajolote</span>
+          <span class="px-1.5 py-0.5 text-[10px] rounded-full bg-goldYellow/20 text-goldYellow font-bold">10-15% Donación</span>
+        </button>
+      </nav>
+
+      <!-- Acciones Derecha: Instagram, Servicio al Cliente, Color Activo, Carrito y Menú -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a href="https://www.instagram.com/jng3d?jplx=cWhpOWtxdm91aWs2&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram JNG3D" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-bgCard border border-white/10 hover:border-neonPink/50 transition-colors text-xs text-gray-200 hover:text-neonPink">
+          <span>@jng3d</span>
+        </a>
+
+        <button type="button" onclick="toggleCustomerService(true)" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-bgCard border border-white/10 hover:border-emerald-400/50 transition-colors text-xs text-gray-200 hover:text-white">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>Servicio al Cliente</span>
+        </button>
+
+        <a href="#colores" onclick="switchApartado('tienda')" title="Color seleccionado actualmente" class="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full bg-bgCard border border-white/10 hover:border-white/25 transition-colors text-xs text-gray-300">
+          <span id="headerColorDot" class="w-3 h-3 rounded-full border border-white/40" style="background-color: #F8FAFC;"></span>
+          <span id="headerColorName">Blanco</span>
+        </a>
+
+        <button type="button" onclick="toggleCart(true)" class="relative flex items-center gap-2 px-3.5 py-2 rounded-full bg-bgCard hover:bg-bgElevated border border-white/15 hover:border-neonPink/50 transition-all text-xs sm:text-sm font-semibold text-white">
+          <svg class="w-4 h-4 text-neonPink" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <span class="hidden sm:inline">Pedido</span>
+          <span id="cartCountBadge" class="px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-neonPink text-white">0</span>
+        </button>
+
+        <button type="button" onclick="toggleMobileMenu()" aria-label="Abrir menú" class="md:hidden p-2 rounded-xl bg-bgCard border border-white/10 text-gray-200 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra rápida móvil para cambiar entre los 2 Apartados -->
+    <div class="md:hidden px-4 pb-2.5 flex gap-2">
+      <button id="mobile-tab-tienda" type="button" onclick="switchApartado('tienda')" class="flex-1 py-1.5 px-3 rounded-xl bg-neonPink/20 border border-neonPink/40 text-white font-semibold text-xs text-center">
+        1. Tienda & NFC
+      </button>
+      <button id="mobile-tab-ajolote" type="button" onclick="switchApartado('ajolote')" class="flex-1 py-1.5 px-3 rounded-xl bg-bgCard border border-white/10 text-gray-300 font-semibold text-xs text-center">
+        2. Proyecto Ajolote #1 ∞
+      </button>
+    </div>
+
+    <!-- Menú Móvil Desplegable -->
+    <div id="mobileMenu" class="hidden md:hidden bg-bgCard border-t border-white/10 px-4 py-3 space-y-1">
+      <a href="#catalogo" onclick="switchApartado('tienda'); toggleMobileMenu();" class="block px-3 py-2 rounded-xl hover:bg-white/5 text-gray-300 text-sm">Catálogo & Llaveros NFC</a>
+      <a href="#colores" onclick="switchApartado('tienda'); toggleMobileMenu();" class="block px-3 py-2 rounded-xl hover:bg-white/5 text-gray-300 text-sm">Paleta de 12 Colores</a>
+      <a href="#cotizador" onclick="switchApartado('tienda'); toggleMobileMenu();" class="block px-3 py-2 rounded-xl hover:bg-white/5 text-gray-300 text-sm">Cotizar Pieza a Medida</a>
+      <button type="button" onclick="switchApartado('ajolote'); toggleMobileMenu();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/5 text-goldYellow font-semibold text-sm">Proyecto Ajolote con Causa</button>
+      <button type="button" onclick="toggleCustomerService(true); toggleMobileMenu();" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/5 text-emerald-400 font-semibold text-sm">Servicio al Cliente y Ayuda</button>
+    </div>
+  </header>
+
+  <!-- ==================== APARTADO 1: TIENDA & EMPRESAS ==================== -->
+  <div id="apartado-tienda" class="transition-opacity duration-300">
+    <!-- HERO SECTION -->
+    <section class="relative overflow-hidden py-14 sm:py-20 border-b border-white/10">
+      <div class="h-1.5 w-full bg-gradient-to-r from-neonPink via-goldYellow to-emerald-400 absolute top-0 left-0 opacity-80"></div>
+      <div class="absolute -top-24 -left-24 w-96 h-96 bg-neonPink/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-0 right-0 w-96 h-96 bg-goldYellow/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-neonPink/15 border border-neonPink/40 text-neonPink text-xs font-bold">
+              <span>🇲🇽 Hecho en México • Estilo Mexicano & Ajolotes</span>
+              <span class="px-2 py-0.5 rounded-full bg-goldYellow/20 text-goldYellow text-[10px]">Xochimilco • MTY</span>
+            </div>
+
+            <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-white leading-tight">
+              Tus ideas en <span class="text-neonPink">3D</span>, <span class="text-goldYellow">Ajolotes</span> y <span class="text-emerald-400">NFC</span> con alma mexicana.
+            </h1>
+
+            <p class="text-sm sm:text-base text-gray-300 max-w-2xl leading-relaxed">
+              Fabricamos llaveros inteligentes con chip NFC programado, figuras articuladas, refacciones a medida y piezas de colección numeradas. Elige entre <strong class="text-white">12 colores estándar</strong> y cotiza directo por WhatsApp.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a href="#catalogo" class="px-6 py-3.5 rounded-2xl bg-neonPink hover:bg-neonPinkHover text-white font-bold text-sm shadow-neon transition-all">
+                Ver Catálogo y Precios
+              </a>
+              <button type="button" onclick="switchApartado('ajolote')" class="px-6 py-3.5 rounded-2xl bg-bgCard hover:bg-bgElevated border border-goldYellow/40 text-goldYellow font-semibold text-sm transition-all flex items-center gap-2">
+                <span>Proyecto Ajolote con Causa</span>
+                <span class="text-xs px-2 py-0.5 rounded-full bg-goldYellow/15">Serie Infinita ∞</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Tarjeta Destacada / Preview de Color -->
+          <div class="lg:col-span-5">
+            <div class="bg-bgCard border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl relative">
+              <div class="flex items-center justify-between mb-5">
+                <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Vista rápida de filamento</span>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-[11px] font-bold">Stock Disponible</span>
+              </div>
+
+              <div class="aspect-video rounded-2xl bg-bgMain border border-white/10 flex flex-col items-center justify-center p-6 mb-5">
+                <div id="heroColorPreviewDot" class="w-16 h-16 rounded-full border-4 border-white/20 shadow-xl mb-3 transition-colors" style="background-color: #F8FAFC;"></div>
+                <div class="text-xs text-gray-400">Filamento seleccionado:</div>
+                <div id="heroColorPreviewName" class="font-display font-bold text-xl text-white mt-0.5">Blanco</div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-3 text-center">
+                <div class="bg-bgMain border border-white/10 rounded-2xl p-3">
+                  <div class="font-display font-bold text-lg text-neonPink">12</div>
+                  <div class="text-[11px] text-gray-400">Colores PLA+</div>
+                </div>
+                <div class="bg-bgMain border border-white/10 rounded-2xl p-3">
+                  <div class="font-display font-bold text-lg text-goldYellow">NFC</div>
+                  <div class="text-[11px] text-gray-400">Chip NTAG213</div>
+                </div>
+                <div class="bg-bgMain border border-white/10 rounded-2xl p-3">
+                  <div class="font-display font-bold text-lg text-emerald-400">2-4d</div>
+                  <div class="text-[11px] text-gray-400">Entrega rápida</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN CALCULADORA MAYOREO LLAVEROS NFC -->
+    <section class="py-12 border-b border-white/10 bg-bgCard/40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-bgCard border border-white/10 rounded-3xl p-6 sm:p-8 lg:p-10 shadow-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-6 space-y-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-neonPink">Cotizador Instantáneo B2B</span>
+              <h2 class="font-display font-bold text-2xl sm:text-3xl text-white">Calculadora de Mayoreo: Llaveros NFC con tu Logo</h2>
+              <p class="text-sm text-gray-400 leading-relaxed">
+                Cada llavero incluye impresión multicolor en relieve y chip NFC programado listo para abrir tu menú digital, Instagram, WhatsApp o tarjeta de presentación.
+              </p>
+              <div class="pt-2">
+                <label for="nfcTargetLink" class="block text-xs font-semibold text-gray-300 mb-1.5">Enlace o red social a programar (opcional):</label>
+                <input id="nfcTargetLink" type="text" placeholder="Ej. instagram.com/tunegocio o menú digital" class="w-full px-4 py-2.5 rounded-xl bg-bgMain border border-white/15 focus:border-neonPink focus:outline-none text-sm text-white" />
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 bg-bgMain border border-white/10 rounded-2xl p-6 space-y-5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Cantidad del lote</span>
+                <span id="nfcQtyDisplay" class="font-display font-bold text-xl text-white">25 piezas</span>
+              </div>
+
+              <input type="range" min="25" max="300" step="5" value="25" oninput="updateNfcCalculator(this.value)" class="w-full accent-neonPink cursor-pointer" />
+
+              <div class="flex items-center justify-between text-xs text-gray-400">
+                <span>25 pzas</span>
+                <span id="nfcTierLabel" class="text-goldYellow font-semibold">Nivel Emprendedor (25-49 pzas)</span>
+                <span>300 pzas</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-4 pt-3 border-t border-white/10">
+                <div>
+                  <div class="text-xs text-gray-400">Precio unitario</div>
+                  <div id="nfcUnitPriceDisplay" class="font-display font-bold text-lg text-white">$45 MXN</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-xs text-gray-400">Total del lote</div>
+                  <div id="nfcTotalDisplay" class="font-display font-bold text-2xl text-goldYellow">$1,125 MXN</div>
+                </div>
+              </div>
+
+              <button type="button" onclick="addCustomNfcBatchToCart()" class="w-full py-3.5 px-5 rounded-xl bg-neonPink hover:bg-neonPinkHover text-white font-semibold text-sm shadow-neon transition-all">
+                + Agregar Lote NFC al Pedido
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PALETA DE 12 COLORES DE FILAMENTO -->
+    <section id="colores" class="py-14 border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-goldYellow">Personalización Total</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mt-1">Elige entre nuestros 12 Colores Estándar</h2>
+          </div>
+          <div class="text-xs text-gray-400">
+            Color activo: <span id="activeColorBadge" class="font-bold text-neonPink">Blanco</span>
+          </div>
+        </div>
+
+        <div id="filamentGrid" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO DE PRODUCTOS -->
+    <section id="catalogo" class="py-14 border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-neonPink">Tienda JNG3D</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mt-1">Catálogo de Productos</h2>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-filter="all" onclick="filterProducts('all')" class="filter-btn active px-4 py-2 rounded-full text-xs font-semibold bg-neonPink text-white shadow-neon transition-all">Todos</button>
+            <button type="button" data-filter="nfc" onclick="filterProducts('nfc')" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-bgCard border border-white/10 text-gray-300 hover:border-white/30 transition-all">Llaveros NFC</button>
+            <button type="button" data-filter="figuras" onclick="filterProducts('figuras')" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-bgCard border border-white/10 text-gray-300 hover:border-white/30 transition-all">Figuras 3D</button>
+            <button type="button" data-filter="piezas" onclick="filterProducts('piezas')" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-bgCard border border-white/10 text-gray-300 hover:border-white/30 transition-all">Piezas y Refacciones</button>
+          </div>
+        </div>
+
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- COTIZADOR DE PIEZAS A MEDIDA -->
+    <section id="cotizador" class="py-14">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-bgCard border border-white/10 rounded-3xl p-6 sm:p-10 shadow-xl">
+          <div class="text-center mb-6">
+            <span class="text-xs font-bold uppercase tracking-wider text-goldYellow">Proyectos Especiales</span>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mt-1">Cotiza tu Pieza o Diseño a Medida</h2>
+            <p class="text-sm text-gray-400 mt-2">¿Ya tienes tu archivo STL o necesitas que modelemos una pieza desde cero? Envíanos los detalles.</p>
+          </div>
+
+          <form onsubmit="sendCustomQuoteWhatsApp(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-gray-300 mb-1">Tu Nombre o Negocio</label>
+                <input id="quoteName" type="text" required placeholder="Ej. Carlos / Café Monterrey" class="w-full px-4 py-3 rounded-xl bg-bgMain border border-white/15 focus:border-neonPink focus:outline-none text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-300 mb-1">Tipo de Proyecto</label>
+                <select id="quoteType" class="w-full px-4 py-3 rounded-xl bg-bgMain border border-white/15 focus:border-neonPink focus:outline-none text-sm text-white">
+                  <option value="Llaveros / Merchandising NFC">Llaveros / Merchandising NFC</option>
+                  <option value="Figura / Coleccionable">Figura / Coleccionable</option>
+                  <option value="Refacción o Pieza Técnica">Refacción o Pieza Técnica</option>
+                  <option value="Prototipo / Diseño desde cero">Prototipo / Diseño desde cero</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-gray-300 mb-1">Tamaño aproximado de la pieza</label>
+                <select id="quoteSize" onchange="updateCustomQuoteEstimate()" class="w-full px-4 py-3 rounded-xl bg-bgMain border border-white/15 focus:border-neonPink focus:outline-none text-sm text-white">
+                  <option value="95">Chica (5 a 8 cm • Llavero / Mini)</option>
+                  <option value="190" selected>Mediana (10 a 15 cm • Figura / Soporte)</option>
+                  <option value="340">Grande (18 a 25 cm • Pieza de colección)</option>
+                  <option value="580">Extra Grande (25+ cm • Proyecto amplio)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-300 mb-1">Material y acabado</label>
+                <select id="quoteMaterial" onchange="updateCustomQuoteEstimate()" class="w-full px-4 py-3 rounded-xl bg-bgMain border border-white/15 focus:border-neonPink focus:outline-none text-sm text-white">
+                  <option value="1.0" selected>PLA+ Estándar (Colores sólidos)</option>
+                  <option value="1.15">PLA Silk / Metálico / Multicolor (+15%)</option>
+                  <option value="1.25">PETG Uso Rudo / Alta Resistencia (+25%)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-gray-300 mb-1">Cantidad estimada de piezas</label>
+                <input id="quoteQty" type="number" min="1" value="1" required oninput="updateCustomQuoteEstimate()" class="w-full px-4 py-3 rounded-xl bg-bgMain border border-white/15 focus:border-neonPink focus:outline-none text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-300 mb-1">¿Ya tienes el archivo 3D (.STL)?</label>
+                <select id="quoteModeling" onchange="updateCustomQuoteEstimate()" class="w-full px-4 py-3 rounded-xl bg-bgMain border border-white/15 focus:border-neonPink focus:outline-none text-sm text-white">
+                  <option value="0" selected>Sí, ya tengo mi archivo STL ($0 diseño)</option>
+                  <option value="180">No, necesito modelado 3D básico (+$180)</option>
+                  <option value="350">No, diseño complejo desde cero (+$350)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-gray-300 mb-1">Medidas aproximadas y detalles</label>
+              <textarea id="quoteDesc" rows="3" required placeholder="Cuéntanos qué necesitas fabricar, medidas en cm o si tienes archivo 3D..." class="w-full px-4 py-3 rounded-xl bg-bgMain border border-white/15 focus:border-neonPink focus:outline-none text-sm text-white"></textarea>
+            </div>
+
+            <div class="bg-bgMain border border-goldYellow/40 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-goldYellow">Precio Estimado Automático</div>
+                <div id="quoteEstimateBreakdown" class="text-xs text-gray-400 mt-0.5">
+                  1 pieza • $190 MXN c/u • Sin costo extra de diseño
+                </div>
+              </div>
+              <div class="text-left sm:text-right">
+                <div id="quoteEstimatedTotal" class="font-display font-bold text-2xl text-goldYellow">$190 MXN</div>
+                <div class="text-[10px] text-gray-400">Precio sujeto a revisión de archivo</div>
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-4 px-6 rounded-2xl bg-neonPink hover:bg-neonPinkHover text-white font-bold text-sm shadow-neon transition-all">
+              Enviar Cotización por WhatsApp
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== APARTADO 2: PROYECTO AJOLOTE CON CAUSA ==================== -->
+  <div id="apartado-ajolote" class="hidden transition-opacity duration-300">
+    <section class="relative overflow-hidden py-12 sm:py-16">
+      <div class="absolute -top-24 right-0 w-96 h-96 bg-neonPink/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-0 -left-24 w-96 h-96 bg-goldYellow/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="bg-bgCard border border-white/10 rounded-3xl p-6 sm:p-8 mb-8 shadow-xl">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-2 max-w-2xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-goldYellow/15 border border-goldYellow/30 text-goldYellow text-xs font-bold">
+                <span>Serie Numerada • Piezas Únicas</span>
+              </div>
+              <h1 class="font-display font-bold text-3xl sm:text-4xl text-white">
+                Proyecto <span class="text-neonPink">Ajolote con Causa</span>
+              </h1>
+              <p class="text-sm text-gray-300 leading-relaxed">
+                Cada figura lleva su número consecutivo único (<strong class="text-white">Ajolote #1, #2, #3...</strong>), con inventario transparente por modelo y <strong class="text-goldYellow">modelos limitados</strong> por temporada. El <strong class="text-emerald-400">10%</strong> de cada venta (y el <strong class="text-goldYellow">15%</strong> en <em>Tu propio diseño</em> o compras de $900+ MXN) se va directo a donación.
+              </p>
+            </div>
+
+            <div class="bg-bgMain border border-white/10 rounded-2xl p-4 sm:p-5 min-w-[240px] flex flex-col justify-center">
+              <div class="text-[11px] uppercase tracking-wider text-gray-400 font-semibold">Próximo Ajolote disponible</div>
+              <div id="axolotlGlobalCounterText" class="font-display font-bold text-2xl sm:text-3xl text-neonPink mt-1">
+                Ajolote #1
+              </div>
+              <div class="text-[11px] text-gray-400 mt-1">
+                Se asigna automáticamente al apartar
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Columna Izquierda: Certificado & Visor de Foto/Video por # de Serie -->
+          <div class="lg:col-span-5 bg-bgCard border border-white/10 rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
+            <div class="relative aspect-square rounded-2xl bg-bgMain border border-white/10 flex flex-col items-center justify-center p-4 overflow-hidden">
+              <video id="axolotlModelVideo" autoplay loop muted playsinline controls preload="metadata" onerror="handleAxolotlVideoError(false)" class="hidden w-full h-full object-cover rounded-xl"></video>
+
+              <div id="axolotl360Stage" class="hidden w-full h-full flex flex-col items-center justify-center relative select-none">
+                <span id="axolotl360Tag" class="absolute top-2 left-2 px-2.5 py-1 rounded-full bg-black/60 border border-white/15 text-[10px] font-bold text-goldYellow tracking-wider uppercase">
+                  Vista 360° • Modelo Oficial
+                </span>
+                <div id="axolotl360SvgHost" class="w-56 h-56 flex items-center justify-center transition-transform duration-300"></div>
+              </div>
+
+              <img id="axolotlRealPhoto" alt="Foto real del Ajolote" onerror="handleAxolotlImgError()" class="hidden w-full h-full object-cover rounded-xl" />
+
+              <div id="axolotlFallbackSvg" class="flex flex-col items-center justify-center">
+                <svg class="w-48 h-48 drop-shadow-2xl" viewBox="0 0 200 200" fill="none">
+                  <path d="M55 75C35 65 25 50 30 42C36 45 48 56 60 66" stroke="#FF3B8D" stroke-width="7" stroke-linecap="round"/>
+                  <path d="M145 75C165 65 175 50 170 42C164 45 152 56 140 66" stroke="#FF3B8D" stroke-width="7" stroke-linecap="round"/>
+                  <ellipse cx="100" cy="132" rx="34" ry="26" fill="#F8FAFC"/>
+                  <ellipse cx="100" cy="88" rx="46" ry="36" fill="#F8FAFC"/>
+                  <circle cx="82" cy="86" r="6" fill="#0F1115"/>
+                  <circle cx="118" cy="86" r="6" fill="#0F1115"/>
+                  <path d="M90 98C95 104 105 104 110 98" stroke="#0F1115" stroke-width="3.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+
+            <div id="axolotlModelGalleryStrip" class="hidden flex items-center gap-2 overflow-x-auto pb-1"></div>
+
+            <div class="bg-bgMain border border-white/10 rounded-2xl p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <button type="button" onclick="stepAxolotlPreviewSerial(-1)" class="px-2.5 py-1.5 rounded-lg bg-bgCard border border-white/10 hover:border-white/30 text-xs font-bold text-white" title="Número anterior">◀</button>
+                <span id="axolotlPhotoStatus" class="text-[11px] text-gray-300 text-center font-medium">
+                  Ajolote #1: Vista oficial del modelo
+                </span>
+                <button type="button" onclick="stepAxolotlPreviewSerial(1)" class="px-2.5 py-1.5 rounded-lg bg-bgCard border border-white/10 hover:border-white/30 text-xs font-bold text-white" title="Siguiente número">▶</button>
+              </div>
+
+              <div id="adminPhotoControls" class="hidden flex flex-col gap-2">
+                <label class="w-full py-2 px-3 rounded-xl bg-neonPink/15 hover:bg-neonPink/25 border border-neonPink/50 text-neonPink text-xs font-bold flex items-center justify-center gap-2 cursor-pointer transition-colors">
+                  <span>🖼️ + Agregar foto a la galería de este modelo</span>
+                  <input type="file" accept="image/*" multiple onchange="uploadModelGalleryPhotos(event)" class="hidden" />
+                </label>
+                <div class="flex items-center gap-2">
+                  <label class="flex-1 py-2 px-3 rounded-xl bg-bgCard hover:bg-bgElevated border border-dashed border-white/25 text-gray-200 text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors">
+                    <span>Subir foto única del #</span>
+                    <input type="file" accept="image/*" onchange="uploadAxolotlPhotoPreview(event)" class="hidden" />
+                  </label>
+                  <button id="removeAxolotlPhotoBtn" type="button" onclick="removeAxolotlPhotoForCurrentSerial()" class="hidden py-2 px-3 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-400/40 text-red-300 text-xs font-semibold transition-colors" title="Quitar foto de este número">
+                    Quitar
+                  </button>
+                </div>
+                <button type="button" onclick="promptVideoUrlForSelectedModel()" class="w-full py-2 px-3 rounded-xl bg-bgCard hover:bg-bgElevated border border-goldYellow/40 text-goldYellow text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors">
+                  <span>🎬 Asignar URL de Video MP4 al modelo actual</span>
+                </button>
+                <label class="w-full py-2 px-3 rounded-xl bg-goldYellow/15 hover:bg-goldYellow/25 border border-goldYellow/50 text-goldYellow text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors">
+                  <span>📁 Subir video desde tu equipo</span>
+                  <input type="file" accept="video/*" onchange="uploadLocalVideoForSelectedModel(event)" class="hidden" />
+                </label>
+                <button id="removeModelVideoBtn" type="button" onclick="removeVideoForSelectedModel()" class="hidden w-full py-2 px-3 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-400/40 text-red-300 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors">
+                  <span>🗑️ Eliminar video del modelo actual</span>
+                </button>
+                <button type="button" onclick="copyNfcLinkForCurrentSerial()" class="w-full py-2 px-3 rounded-xl bg-bgCard hover:bg-bgElevated border border-sky-400/40 text-sky-300 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors">
+                  <span>📡 Copiar enlace NFC para este # (Ajolote / Base)</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Configurador de Modelos, Cantidad y Donación -->
+          <div class="lg:col-span-7 bg-bgCard border border-white/10 rounded-3xl p-6 sm:p-8 shadow-xl space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-goldYellow">Paso 1 • Elige tu modelo</span>
+                <h2 class="font-display font-bold text-xl sm:text-2xl text-white">Modelos Disponibles</h2>
+              </div>
+              <button id="adminModelsBtn" type="button" onclick="toggleAxolotlManager(true)" class="hidden px-3.5 py-2 rounded-xl bg-bgMain hover:bg-bgElevated border border-white/15 hover:border-goldYellow/50 text-xs font-semibold text-goldYellow transition-all">
+                + Editar / Agregar modelos
+              </button>
+            </div>
+
+            <div id="axolotlModelsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+            <div id="axCustomDesignWrapper" class="hidden bg-bgMain border border-goldYellow/40 rounded-2xl p-4 space-y-2">
+              <label for="axCustomDesignInput" class="block text-xs font-bold text-goldYellow">
+                Describe tu diseño personalizado (colores, accesorios o temática):
+              </label>
+              <input id="axCustomDesignInput" type="text" placeholder="Ej. Ajolote negro con dorado estilo galaxia..." class="w-full px-3.5 py-2.5 rounded-xl bg-bgCard border border-white/15 focus:border-goldYellow focus:outline-none text-sm text-white" />
+            </div>
+
+            <!-- Paso 2: Cantidad & Ajolote Clicker -->
+            <div class="pt-3 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-goldYellow">Paso 2 • Cantidad & Ajolote Clicker</span>
+                <div id="axolotlAssignedRangeText" class="font-display font-bold text-base text-neonPink mt-0.5">
+                  Ajolote #1
+                </div>
+                <div class="text-[11px] text-gray-400 mt-0.5">
+                  Toca el ajolote para sumar piezas • Toques: <span id="axolotlClickerCount" class="text-goldYellow font-bold">0</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2.5 bg-bgMain border border-neonPink/30 rounded-2xl p-1.5 self-start">
+                <button type="button" onclick="changeAxolotlQty(-1)" class="w-9 h-9 rounded-xl bg-bgCard hover:bg-white/10 text-white font-bold text-lg">-</button>
+                <button
+                  id="axolotlClickerBtn"
+                  type="button"
+                  onclick="handleAxolotlClickerTap()"
+                  title="¡Haz clic en el Ajolote para sumar cantidad!"
+                  class="group relative px-3 py-1.5 rounded-xl bg-gradient-to-br from-neonPink/25 via-bgCard to-goldYellow/20 hover:from-neonPink/35 hover:to-goldYellow/30 border border-neonPink/50 flex items-center gap-2 transition-all active:scale-95"
+                >
+                  <span class="text-lg">🦎</span>
+                  <span id="axolotlQtyVal" class="font-display font-bold text-lg text-white min-w-[24px] text-center">1</span>
+                </button>
+                <button type="button" onclick="changeAxolotlQty(1)" class="w-9 h-9 rounded-xl bg-bgCard hover:bg-white/10 text-white font-bold text-lg">+</button>
+                <button type="button" onclick="resetAxolotlQty()" class="px-2.5 h-9 rounded-xl bg-bgCard hover:bg-white/10 text-[11px] font-semibold text-gray-300 hover:text-white" title="Volver a 1 pieza">1x</button>
+              </div>
+            </div>
+
+            <!-- Donación -->
+            <div class="bg-emerald-500/10 border border-emerald-400/30 rounded-2xl p-4 flex items-center justify-between gap-4">
+              <div class="flex items-start gap-3">
+                <span id="axolotlDonationPctBadge" class="px-2.5 py-1 rounded-xl bg-emerald-500/20 text-emerald-300 font-display font-bold text-sm shrink-0">
+                  10%
+                </span>
+                <div>
+                  <div id="axolotlDonationTitle" class="text-xs sm:text-sm font-bold text-white">
+                    Donación directa de esta compra (10%)
+                  </div>
+                  <div class="text-[11px] text-emerald-200/80 mt-0.5">
+                    Sube al 15% en "Tu propio diseño" o en compras de $900+ MXN
+                  </div>
+                </div>
+              </div>
+              <div id="axolotlDonationPreview" class="font-display font-bold text-lg sm:text-xl text-emerald-400 shrink-0">
+                $24 MXN
+              </div>
+            </div>
+
+            <!-- Total y Botón Apartar -->
+            <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <div class="text-xs text-gray-400">Total de esta selección</div>
+                <div id="axolotlTotalDisplay" class="font-display font-bold text-2xl sm:text-3xl text-goldYellow">
+                  $240 <span class="text-sm font-normal text-gray-400">MXN</span>
+                </div>
+              </div>
+              <button type="button" onclick="addAxolotlToCart()" class="px-6 py-4 rounded-2xl bg-neonPink hover:bg-neonPinkHover text-white font-bold text-sm shadow-neon transition-all active:scale-95">
+                <span id="axolotlAddBtnLabel">Apartar Ajolote #1</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Últimos Ajolotes Vendidos & Buscador por # -->
+        <div class="mt-8 bg-bgCard border border-white/10 rounded-3xl p-6 sm:p-8 shadow-xl">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Registro Público en Tiempo Real</span>
+              <h3 class="font-display font-bold text-xl text-white">Últimos Ajolotes Vendidos</h3>
+            </div>
+            <span class="text-xs text-gray-400">Haz clic en cualquier pieza vendida para ver su certificado</span>
+          </div>
+          <div id="soldAxolotlsGallery" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3"></div>
+
+          <div class="mt-6 pt-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h4 class="font-display font-bold text-sm text-white">🔍 Consulta cualquier Ajolote por su número</h4>
+              <p class="text-xs text-gray-400">Escribe el número de serie (1, 2, 3...) para ver su certificado digital y modelo.</p>
+            </div>
+            <form onsubmit="searchAxolotlBySerialForm(event)" class="flex items-center gap-2">
+              <input id="serialSearchInput" type="number" min="1" required placeholder="Ej. 1" class="w-28 px-3.5 py-2.5 rounded-xl bg-bgMain border border-white/15 focus:border-neonPink focus:outline-none text-sm font-bold text-white text-center" />
+              <button type="submit" class="px-4 py-2.5 rounded-xl bg-neonPink hover:bg-neonPinkHover text-white font-semibold text-xs shadow-neon transition-all">
+                Ver Certificado
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Muro de Donaciones -->
+        <div class="mt-8 bg-gradient-to-br from-emerald-950/50 via-bgCard to-bgCard border border-emerald-400/30 rounded-3xl p-6 sm:p-8 shadow-xl space-y-6">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-2 max-w-2xl">
+              <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-xs font-bold">
+                <span>💚 Donaciones Entregadas • Corte cada 15 días</span>
+              </div>
+              <h3 class="font-display font-bold text-2xl text-white">Evidencia real de cada entrega cada 15 días</h3>
+              <p id="donationCauseText" class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                Causa apoyada: Conservación del hábitat del Ajolote Mexicano y apoyo comunitario local en Nuevo León.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="bg-bgMain border border-emerald-400/30 rounded-2xl px-5 py-4 text-center min-w-[180px]">
+                <div class="text-[11px] uppercase tracking-wider text-gray-400 font-semibold">Total Donado a la Fecha</div>
+                <div id="totalDonatedDisplay" class="font-display font-bold text-2xl sm:text-3xl text-emerald-400 mt-0.5">$1,480 MXN</div>
+              </div>
+              <div class="flex flex-col gap-2">
+                <button id="adminDonationEditBtn" type="button" onclick="editDonationImpactWall()" class="hidden px-4 py-2.5 rounded-xl bg-bgMain hover:bg-bgElevated border border-emerald-400/40 text-emerald-300 text-xs font-bold transition-all">
+                  ✏️ Editar monto / causa
+                </button>
+                <button id="adminAddDonationProofBtn" type="button" onclick="toggleDonationProofModal(true)" class="hidden px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-bgMain text-xs font-bold transition-all">
+                  + Subir foto / comprobante quincenal
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="donationProofsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- FOOTER CON ACCESO ADMIN -->
+  <footer class="border-t border-white/10 bg-bgCard/50 py-8 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+      <div>
+        <span class="font-display font-bold text-white">JNG<span class="text-neonPink">3D</span></span> • Impresión 3D Personalizada en Monterrey, Nuevo León.
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+        <a href="https://www.instagram.com/jng3d?jplx=cWhpOWtxdm91aWs2&utm_source=qr" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-neonPink/15 border border-neonPink/40 hover:bg-neonPink/25 text-neonPink font-semibold transition-colors">
+          Instagram @jng3d
+        </a>
+        <button type="button" onclick="toggleCustomerService(true)" class="hover:text-white transition-colors">Servicio al Cliente</button>
+        <button id="adminLockBtn" type="button" onclick="handleAdminButtonClick()" class="px-2.5 py-1 rounded-lg bg-bgMain border border-white/10 hover:border-white/30 text-gray-400 hover:text-white transition-colors flex items-center gap-1" title="Acceso Administrador">
+          <span id="adminLockIcon">🔒</span>
+          <span id="adminLockLabel">Admin</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTÓN FLOTANTE WHATSAPP -->
+  <a
+    href="https://wa.me/528129113632?text=%C2%A1Hola%20JNG3D!%20Vi%20su%20p%C3%A1gina%20web%20y%20me%20gustar%C3%ADa%20m%C3%A1s%20informaci%C3%B3n."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Contactar por WhatsApp JNG3D"
+    class="fixed bottom-5 right-5 z-40 flex items-center gap-2 px-4 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-bgMain font-bold text-xs shadow-xl transition-transform hover:scale-105 active:scale-95"
+  >
+    <span>WhatsApp JNG3D</span>
+  </a>
+
+  <!-- MODAL: CERTIFICADO NFC -->
+  <div id="nfcCertOverlay" onclick="closeNfcCertificateModal()" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md"></div>
+  <div id="nfcCertModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
+    <div class="bg-bgCard border-2 border-neonPink/60 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-neon pointer-events-auto space-y-5 relative overflow-hidden">
+      <div class="flex items-center justify-between">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/40 text-sky-300 text-[11px] font-bold">
+          <span>📡 Chip NFC Verificado • JNG3D</span>
+        </div>
+        <button type="button" onclick="closeNfcCertificateModal()" class="text-gray-400 hover:text-white text-lg">✕</button>
+      </div>
+      <div class="text-center space-y-1">
+        <h3 id="nfcCertTitle" class="font-display font-bold text-2xl text-white">Ajolote #1</h3>
+        <p id="nfcCertModelSubtitle" class="text-xs text-goldYellow font-semibold">Serie Numerada Oficial • JNG3D</p>
+      </div>
+      <div class="aspect-square rounded-2xl bg-bgMain border border-white/10 flex items-center justify-center overflow-hidden p-4">
+        <video id="nfcCertVideo" autoplay loop muted playsinline controls preload="metadata" onerror="handleAxolotlVideoError(true)" class="hidden w-full h-full object-cover rounded-xl"></video>
+        <img id="nfcCertPhoto" alt="Ajolote certificado" class="hidden w-full h-full object-cover rounded-xl" />
+        <div id="nfcCert360Host" class="hidden flex items-center justify-center"></div>
+        <div id="nfcCertFallback" class="hidden text-xs text-gray-400">Certificado oficial verificado</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PIN ADMINISTRADOR -->
+  <div id="adminPinOverlay" onclick="toggleAdminPinModal(false)" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm"></div>
+  <div id="adminPinModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
+    <div class="bg-bgCard border border-white/15 rounded-3xl max-w-sm w-full p-6 shadow-2xl pointer-events-auto space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-bold text-lg text-white">Acceso Administrador</h3>
+        <button type="button" onclick="toggleAdminPinModal(false)" class="text-gray-400 hover:text-white text-lg">✕</button>
+      </div>
+      <form onsubmit="verifyAdminPin(event)" class="space-y-3">
+        <input id="adminPinInput" type="password" inputmode="numeric" required placeholder="Ingresa tu PIN" class="w-full px-4 py-3 rounded-xl bg-bgMain border border-white/15 text-center font-display font-bold text-lg tracking-widest text-white focus:border-neonPink focus:outline-none" />
+        <p id="adminPinError" class="hidden text-xs text-red-400 text-center">PIN incorrecto. Inténtalo de nuevo.</p>
+        <button type="submit" class="w-full py-3 rounded-xl bg-neonPink hover:bg-neonPinkHover text-white font-bold text-xs shadow-neon transition-all">
+          Desbloquear Edición
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: EVIDENCIA DONACIÓN -->
+  <div id="donProofOverlay" onclick="toggleDonationProofModal(false)" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm"></div>
+  <div id="donProofModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
+    <div class="bg-bgCard border border-emerald-400/40 rounded-3xl max-w-md w-full p-6 shadow-2xl pointer-events-auto space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-bold text-lg text-white">Subir Evidencia Quincenal (15 días)</h3>
+        <button type="button" onclick="toggleDonationProofModal(false)" class="text-gray-400 hover:text-white text-lg">✕</button>
+      </div>
+      <form onsubmit="submitNewDonationProof(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-gray-300 mb-1">Título del corte (cada 15 días)</label>
+          <input id="proofTitleInput" type="text" required placeholder="Ej. Corte Quincenal #2" class="w-full px-3.5 py-2.5 rounded-xl bg-bgMain border border-white/15 text-sm text-white focus:border-emerald-400 focus:outline-none" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-gray-300 mb-1">Monto entregado (MXN)</label>
+            <input id="proofAmountInput" type="number" min="1" required placeholder="Ej. 620" class="w-full px-3.5 py-2.5 rounded-xl bg-bgMain border border-white/15 text-sm text-white focus:border-emerald-400 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-300 mb-1">Fecha de entrega</label>
+            <input id="proofDateInput" type="text" required placeholder="Ej. 15 Dic 2026" class="w-full px-3.5 py-2.5 rounded-xl bg-bgMain border border-white/15 text-sm text-white focus:border-emerald-400 focus:outline-none" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-300 mb-1">Destino / Descripción</label>
+          <input id="proofDescInput" type="text" required placeholder="Ej. Transferencia verificada" class="w-full px-3.5 py-2.5 rounded-xl bg-bgMain border border-white/15 text-sm text-white focus:border-emerald-400 focus:outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-emerald-300 mb-1">Foto del comprobante</label>
+          <input id="proofImageFileInput" type="file" accept="image/*" required class="w-full text-xs text-gray-300 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-500 file:text-bgMain cursor-pointer" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-bgMain font-bold text-xs transition-all">
+          Publicar Evidencia en la Web
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: VISOR EVIDENCIA -->
+  <div id="proofViewerOverlay" onclick="closeProofViewerModal()" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md"></div>
+  <div id="proofViewerModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
+    <div class="bg-bgCard border border-emerald-400/50 rounded-3xl max-w-lg w-full p-6 shadow-2xl pointer-events-auto space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">✅ Evidencia Verificada</span>
+        <button type="button" onclick="closeProofViewerModal()" class="text-gray-400 hover:text-white text-lg">✕</button>
+      </div>
+      <div class="rounded-2xl bg-bgMain border border-white/10 overflow-hidden max-h-[60vh] flex items-center justify-center">
+        <img id="proofViewerImg" alt="Comprobante de donación" class="w-full h-auto max-h-[60vh] object-contain" />
+      </div>
+      <div>
+        <div class="flex items-center justify-between gap-2">
+          <h4 id="proofViewerTitle" class="font-display font-bold text-lg text-white"></h4>
+          <span id="proofViewerAmount" class="font-display font-bold text-lg text-emerald-400"></span>
+        </div>
+        <div id="proofViewerDate" class="text-xs text-goldYellow font-semibold mt-0.5"></div>
+        <p id="proofViewerDesc" class="text-xs text-gray-300 mt-1.5 leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADMIN MODELOS -->
+  <div id="axMgrOverlay" onclick="toggleAxolotlManager(false)" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm"></div>
+  <div id="axMgrModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
+    <div class="bg-bgCard border border-white/15 rounded-3xl max-w-md w-full p-6 shadow-2xl pointer-events-auto space-y-5">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-bold text-lg text-white">Agregar / Editar Modelos de Ajolote</h3>
+        <button type="button" onclick="toggleAxolotlManager(false)" class="text-gray-400 hover:text-white text-lg">✕</button>
+      </div>
+
+      <form onsubmit="addNewAxolotlModelFromUI(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-gray-300 mb-1">Nombre del modelo</label>
+          <input id="newAxName" type="text" required placeholder="Ej. 3. Ajolote Dragón" class="w-full px-3.5 py-2.5 rounded-xl bg-bgMain border border-white/15 text-sm text-white focus:border-neonPink focus:outline-none" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-gray-300 mb-1">Precio (MXN)</label>
+            <input id="newAxPrice" type="number" min="50" required value="260" class="w-full px-3.5 py-2.5 rounded-xl bg-bgMain border border-white/15 text-sm text-white focus:border-neonPink focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-300 mb-1">Stock</label>
+            <input id="newAxStock" type="number" min="1" required value="10" class="w-full px-3.5 py-2.5 rounded-xl bg-bgMain border border-white/15 text-sm text-white focus:border-neonPink focus:outline-none" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+          <div>
+            <label class="block text-xs font-semibold text-gray-300 mb-1">Colores / Detalles</label>
+            <input id="newAxDesc" type="text" required placeholder="Ej. Negro con dorado" class="w-full px-3.5 py-2.5 rounded-xl bg-bgMain border border-white/15 text-sm text-white focus:border-neonPink focus:outline-none" />
+          </div>
+          <label class="flex items-center gap-2 pt-4 text-xs font-semibold text-goldYellow cursor-pointer">
+            <input id="newAxIsLimited" type="checkbox" checked class="w-4 h-4 accent-goldYellow rounded" />
+            <span>Modelo Limitado</span>
+          </label>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-neonPink hover:bg-neonPinkHover text-white font-semibold text-xs shadow-neon transition-all">
+          + Agregar este modelo ahora
+        </button>
+      </form>
+
+      <div class="border-t border-white/10 pt-3 space-y-2">
+        <div class="text-xs font-semibold text-gray-400">Modelos activos:</div>
+        <div id="axMgrCurrentList" class="space-y-2 max-h-56 overflow-y-auto text-xs"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SERVICIO AL CLIENTE -->
+  <div id="csOverlay" onclick="toggleCustomerService(false)" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm"></div>
+  <div id="csModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
+    <div class="bg-bgCard border border-white/15 rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl pointer-events-auto space-y-5">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+          <h3 class="font-display font-bold text-xl text-white">Servicio al Cliente JNG3D</h3>
+        </div>
+        <button type="button" onclick="toggleCustomerService(false)" class="text-gray-400 hover:text-white text-lg">✕</button>
+      </div>
+
+      <form onsubmit="sendCustomerServiceWhatsApp(event)" class="space-y-3">
+        <label for="csMessageInput" class="block text-xs font-semibold text-gray-300">¿Tienes alguna duda sobre tu pedido o diseño?</label>
+        <textarea id="csMessageInput" rows="3" required placeholder="Escribe aquí tu consulta..." class="w-full px-3.5 py-2.5 rounded-xl bg-bgMain border border-white/15 text-sm text-white focus:border-emerald-400 focus:outline-none"></textarea>
+        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-bgMain font-bold text-xs transition-all">
+          Enviar mensaje a Soporte por WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- DRAWER CARRITO -->
+  <div id="cartOverlay" onclick="toggleCart(false)" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-bgCard border-l border-white/15 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-white/10 flex items-center justify-between">
+      <div>
+        <h3 class="font-display font-bold text-lg text-white">Tu Pedido JNG3D</h3>
+        <p class="text-xs text-gray-400">Cotización lista para confirmar por WhatsApp</p>
+      </div>
+      <button type="button" onclick="toggleCart(false)" class="p-2 rounded-xl bg-bgMain text-gray-400 hover:text-white">✕</button>
+    </div>
+
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3">
+      <div id="cartEmptyState" class="text-center py-12 text-gray-400 text-sm">
+        Tu pedido está vacío. Agrega productos del catálogo o aparta tu Ajolote numerado.
+      </div>
+    </div>
+
+    <div class="p-5 border-t border-white/10 bg-bgMain space-y-3">
+      <div class="grid grid-cols-2 gap-2 text-xs">
+        <div>
+          <label for="cartDeliverySelect" class="block text-[11px] text-gray-400 mb-1">Entrega</label>
+          <select id="cartDeliverySelect" onchange="updateCartUI()" class="w-full px-2.5 py-2 rounded-xl bg-bgCard border border-white/15 text-white text-xs focus:border-neonPink focus:outline-none">
+            <option value="0">Monterrey Personal ($0)</option>
+            <option value="150">Envío Nacional (+$150)</option>
+          </select>
+        </div>
+        <div>
+          <label for="cartPaymentSelect" class="block text-[11px] text-gray-400 mb-1">Forma de pago</label>
+          <select id="cartPaymentSelect" class="w-full px-2.5 py-2 rounded-xl bg-bgCard border border-white/15 text-white text-xs focus:border-neonPink focus:outline-none">
+            <option value="Transferencia SPEI">Transferencia SPEI</option>
+            <option value="50% Anticipo / 50% Entrega">50% Anticipo</option>
+            <option value="Depósito OXXO">Depósito OXXO</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="cartDonationRow" class="hidden flex items-center justify-between text-xs bg-emerald-500/10 border border-emerald-400/30 rounded-xl px-3 py-2">
+        <span id="cartDonationLabel" class="text-emerald-300 font-semibold">Donación Proyecto Ajolote (10%)</span>
+        <span id="cartDonationAmount" class="font-bold text-emerald-400">$0 MXN</span>
+      </div>
+
+      <div class="flex items-center justify-between">
+        <span class="text-sm text-gray-300">Total Estimado</span>
+        <span id="cartSubtotal" class="font-display font-bold text-2xl text-goldYellow">$0 MXN</span>
+      </div>
+
+      <button type="button" onclick="sendOrderWhatsApp()" class="w-full py-3.5 px-5 rounded-2xl bg-neonPink hover:bg-neonPinkHover text-white font-bold text-sm shadow-neon transition-all">
+        Enviar Pedido por WhatsApp
+      </button>
+
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="copyOrderSummary()" class="flex-1 py-2.5 px-3 rounded-xl bg-bgCard hover:bg-bgElevated border border-white/10 text-xs font-semibold text-gray-300">
+          Copiar resumen
+        </button>
+        <button type="button" onclick="clearCart()" class="py-2.5 px-3 rounded-xl bg-bgCard hover:bg-red-500/20 border border-white/10 text-xs font-semibold text-red-400">
+          Vaciar
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-bgElevated border border-neonPink/50 text-white text-xs font-semibold shadow-2xl opacity-0 translate-y-4 pointer-events-none transition-all duration-300">
+    <span id="toastText">Listo</span>
+  </div>
+
+  <!-- JAVASCRIPT PRINCIPAL -->
+  <script>
+    const WHATSAPP_NUMBER = "528129113632";
+    const ADMIN_SECRET_PIN = "13312505";
+    let isAdminUnlocked = false;
+
+    const FILAMENTS = [
+      { id: "blanco", name: "Blanco", hex: "#F8FAFC", finish: "PLA+ Mate" },
+      { id: "negro", name: "Negro Carbón", hex: "#1E293B", finish: "PLA+ Mate" },
+      { id: "rosa-neon", name: "Rosa Neón", hex: "#FF3B8D", finish: "PLA+ Vibrante" },
+      { id: "amarillo", name: "Amarillo Sol", hex: "#FFD166", finish: "PLA+ Brillo" },
+      { id: "rojo", name: "Rojo Carmesí", hex: "#EF4444", finish: "PLA+ Sólido" },
+      { id: "azul-rey", name: "Azul Rey", hex: "#2563EB", finish: "PLA+ Sólido" },
+      { id: "celeste", name: "Azul Cielo", hex: "#38BDF8", finish: "PLA+ Pastel" },
+      { id: "verde-menta", name: "Verde Menta", hex: "#34D399", finish: "PLA+ Pastel" },
+      { id: "morado", name: "Morado Galaxy", hex: "#8B5CF6", finish: "PLA+ Silk" },
+      { id: "naranja", name: "Naranja Fénix", hex: "#F97316", finish: "PLA+ Sólido" },
+      { id: "dorado", name: "Dorado Silk", hex: "#EAB308", finish: "PLA Silk" },
+      { id: "plata", name: "Gris Plata", hex: "#94A3B8", finish: "PETG Técnico" }
+    ];
+
+    const PRODUCTS = [
+      {
+        id: "nfc-lote-25",
+        category: "nfc",
+        badge: "Más Vendido • B2B",
+        title: "Paquete 25 Llaveros NFC con tu Logo",
+        description: "Impresión multicolor con chip NTAG213 programado hacia tu Instagram, menú digital o WhatsApp.",
+        price: 1125,
+        unitLabel: "$45 MXN c/u (25 pzas)"
+      },
+      {
+        id: "nfc-stand-mostrador",
+        category: "nfc",
+        badge: "Negocios & Cafés",
+        title: "Stand de Mostrador NFC + QR",
+        description: "Base de escritorio personalizada con tu logotipo para recibir reseñas o pagos al instante.",
+        price: 290,
+        unitLabel: "Por pieza"
+      },
+      {
+        id: "figura-dragon-articulado",
+        category: "figuras",
+        badge: "Coleccionable",
+        title: "Dragón Cristal Articulado (35 cm)",
+        description: "Figura flexible impresa en una sola pieza con escamas detalladas.",
+        price: 340,
+        unitLabel: "Por pieza"
+      },
+      {
+        id: "piezas-refaccion-medida",
+        category: "piezas",
+        badge: "Uso Rudo • PETG",
+        title: "Engranes, Soportes y Refacciones 3D",
+        description: "Reemplazo de piezas rotas, soportes o prototipos funcionales.",
+        price: 180,
+        unitLabel: "Desde $180 MXN"
+      }
+    ];
+
+    let selectedFilament = FILAMENTS[0];
+    let currentCategory = "all";
+    let currentNfcQty = 25;
+    let currentNfcUnitPrice = 45;
+    let cart = [];
+
+    let axolotlGlobalNextSerial = 1;
+    let MIS_AJOLOTES = [
+      { id: 'ax-catrina', label: '1. Ajolote Catrina / Esquelético', desc: 'Negro con esqueleto blanco y detalles rosa/oro', price: 240, stock: 20, isLimited: false, baseRate: 0.10, isCustom: false, videoUrl: '' },
+      { id: 'ax-angel', label: '2. Ajolote Ángel / Celestial', desc: 'Blanco perlado con cuernos dorados y detalles rosa', price: 240, stock: 15, isLimited: false, baseRate: 0.10, isCustom: false, videoUrl: '' },
+      { id: 'custom', label: 'Tu propio diseño', desc: 'Pieza única a medida • Colores a tu gusto', price: 550, stock: null, isLimited: true, baseRate: 0.15, isCustom: true, videoUrl: '' }
+    ];
+
+    let SOLD_MODELS_BY_SERIAL = {};
+    let MODEL_VIDEOS_MAP = {};
+    let MODEL_GALLERIES_MAP = {};
+    let activeModelGalleryPhotoIndex = -1;
+    let AXOLOTL_PHOTOS_BY_SERIAL = {};
+    let previewAxolotlSerial = 1;
+    let activeScannedNfcSerial = null;
+    let selectedAxolotlSize = 'ax-catrina';
+    let selectedAxolotlQty = 1;
+    let axolotlClickerTaps = 0;
+
+    let DONATION_IMPACT_STATE = {
+      totalAmount: 1480,
+      causeText: 'Causa apoyada: Conservación del hábitat del Ajolote Mexicano y apoyo comunitario local en Nuevo León.',
+      proofs: []
+    };
+
+    const JNG3D_LOCAL_STORAGE_KEY = 'jng3d_state_v1';
+
+    function saveJng3dLocalState() {
+      try {
+        localStorage.setItem(JNG3D_LOCAL_STORAGE_KEY, JSON.stringify({
+          axolotlGlobalNextSerial,
+          MIS_AJOLOTES,
+          SOLD_MODELS_BY_SERIAL,
+          MODEL_VIDEOS_MAP,
+          MODEL_GALLERIES_MAP,
+          AXOLOTL_PHOTOS_BY_SERIAL,
+          DONATION_IMPACT_STATE
+        }));
+      } catch (e) {
+        console.warn("No se pudo guardar localmente:", e);
+      }
+    }
+
+    function loadJng3dLocalState() {
+      try {
+        const raw = localStorage.getItem(JNG3D_LOCAL_STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (typeof parsed.axolotlGlobalNextSerial === 'number' && parsed.axolotlGlobalNextSerial >= 1) {
+          axolotlGlobalNextSerial = parsed.axolotlGlobalNextSerial;
+          previewAxolotlSerial = axolotlGlobalNextSerial;
+        }
+        if (Array.isArray(parsed.MIS_AJOLOTES) && parsed.MIS_AJOLOTES.length > 0) {
+          MIS_AJOLOTES = parsed.MIS_AJOLOTES;
+          if (!MIS_AJOLOTES.some(m => m.id === selectedAxolotlSize)) {
+            selectedAxolotlSize = MIS_AJOLOTES[0].id;
+          }
+        }
+        if (parsed.SOLD_MODELS_BY_SERIAL) SOLD_MODELS_BY_SERIAL = parsed.SOLD_MODELS_BY_SERIAL;
+        if (parsed.MODEL_VIDEOS_MAP) MODEL_VIDEOS_MAP = parsed.MODEL_VIDEOS_MAP;
+        if (parsed.MODEL_GALLERIES_MAP) MODEL_GALLERIES_MAP = parsed.MODEL_GALLERIES_MAP;
+        if (parsed.AXOLOTL_PHOTOS_BY_SERIAL) AXOLOTL_PHOTOS_BY_SERIAL = parsed.AXOLOTL_PHOTOS_BY_SERIAL;
+        if (parsed.DONATION_IMPACT_STATE) DONATION_IMPACT_STATE = { ...DONATION_IMPACT_STATE, ...parsed.DONATION_IMPACT_STATE };
+      } catch (e) {
+        console.warn("Error cargando estado local:", e);
+      }
+    }
+
+    function handleAdminButtonClick() {
+      if (isAdminUnlocked) {
+        isAdminUnlocked = false;
+        applyAdminVisibility();
+        showToast("Modo Administrador bloqueado");
+      } else {
+        toggleAdminPinModal(true);
+      }
+    }
+
+    function toggleAdminPinModal(open) {
+      document.getElementById("adminPinOverlay")?.classList.toggle("hidden", !open);
+      document.getElementById("adminPinModal")?.classList.toggle("hidden", !open);
+      if (open) {
+        document.getElementById("adminPinError")?.classList.add("hidden");
+        const input = document.getElementById("adminPinInput");
+        if (input) { input.value = ""; setTimeout(() => input.focus(), 50); }
+      }
+    }
+
+    function verifyAdminPin(event) {
+      event.preventDefault();
+      const input = document.getElementById("adminPinInput");
+      if (!input) return;
+      if (input.value.trim() === ADMIN_SECRET_PIN) {
+        isAdminUnlocked = true;
+        toggleAdminPinModal(false);
+        applyAdminVisibility();
+        showToast("Modo Administrador activado");
+      } else {
+        document.getElementById("adminPinError")?.classList.remove("hidden");
+      }
+    }
+
+    function applyAdminVisibility() {
+      document.getElementById("adminPhotoControls")?.classList.toggle("hidden", !isAdminUnlocked);
+      document.getElementById("adminModelsBtn")?.classList.toggle("hidden", !isAdminUnlocked);
+      document.getElementById("adminDonationEditBtn")?.classList.toggle("hidden", !isAdminUnlocked);
+      document.getElementById("adminAddDonationProofBtn")?.classList.toggle("hidden", !isAdminUnlocked);
+      const lockIcon = document.getElementById("adminLockIcon");
+      const lockLabel = document.getElementById("adminLockLabel");
+      if (lockIcon) lockIcon.textContent = isAdminUnlocked ? "🔓" : "🔒";
+      if (lockLabel) lockLabel.textContent = isAdminUnlocked ? "Salir Admin" : "Admin";
+      updateRemoveVideoButtonVisibility();
+      renderDonationProofsGrid();
+    }
+
+    function switchApartado(apartado) {
+      const isAjolote = apartado === 'ajolote';
+      document.getElementById('apartado-tienda')?.classList.toggle('hidden', isAjolote);
+      document.getElementById('apartado-ajolote')?.classList.toggle('hidden', !isAjolote);
+      if (isAjolote) updateAxolotlUI();
+    }
+
+    function renderFilaments() {
+      const grid = document.getElementById("filamentGrid");
+      if (!grid) return;
+      grid.innerHTML = FILAMENTS.map(f => {
+        const active = selectedFilament.id === f.id;
+        return `
+          <button type="button" onclick="selectFilament('${f.id}')" class="p-3 rounded-2xl border text-left transition-all flex items-center gap-2.5 ${active ? 'bg-bgElevated border-neonPink shadow-neon' : 'bg-bgCard border-white/10 hover:border-white/25'}">
+            <span class="w-6 h-6 rounded-full border border-white/30 shrink-0" style="background-color: ${f.hex};"></span>
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-white truncate">${f.name}</div>
+              <div class="text-[10px] text-gray-400 truncate">${f.finish}</div>
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectFilament(id) {
+      const found = FILAMENTS.find(f => f.id === id);
+      if (!found) return;
+      selectedFilament = found;
+      const hDot = document.getElementById("headerColorDot");
+      const hName = document.getElementById("headerColorName");
+      const pDot = document.getElementById("heroColorPreviewDot");
+      const pName = document.getElementById("heroColorPreviewName");
+      const badge = document.getElementById("activeColorBadge");
+      if (hDot) hDot.style.backgroundColor = found.hex;
+      if (hName) hName.textContent = found.name;
+      if (pDot) pDot.style.backgroundColor = found.hex;
+      if (pName) pName.textContent = found.name;
+      if (badge) badge.textContent = found.name;
+      renderFilaments();
+      showToast(`Color seleccionado: ${found.name}`);
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      if (!grid) return;
+      const list = currentCategory === "all" ? PRODUCTS : PRODUCTS.filter(p => p.category === currentCategory);
+      grid.innerHTML = list.map(p => `
+        <article class="bg-bgCard border border-white/10 hover:border-neonPink/40 rounded-3xl p-6 flex flex-col justify-between gap-5 transition-all">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-neonPink/15 text-neonPink text-[11px] font-bold">${p.badge}</span>
+              <span class="text-[11px] text-gray-400">${p.unitLabel}</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white">${p.title}</h3>
+            <p class="text-xs text-gray-400 leading-relaxed">${p.description}</p>
+          </div>
+          <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+            <div class="font-display font-bold text-xl text-goldYellow">$${p.price.toLocaleString('es-MX')} <span class="text-xs font-normal text-gray-400">MXN</span></div>
+            <button type="button" onclick="addProductToCart('${p.id}')" class="px-4 py-2.5 rounded-xl bg-neonPink hover:bg-neonPinkHover text-white font-bold text-xs shadow-neon transition-all">+ Agregar</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function filterProducts(cat) {
+      currentCategory = cat;
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        const active = btn.getAttribute("data-filter") === cat;
+        btn.className = active
+          ? "filter-btn active px-4 py-2 rounded-full text-xs font-semibold bg-neonPink text-white shadow-neon transition-all"
+          : "filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-bgCard border border-white/10 text-gray-300 hover:border-white/30 transition-all";
+      });
+      renderProducts();
+    }
+
+    function updateNfcCalculator(val) {
+      const qty = Math.max(25, parseInt(val, 10) || 25);
+      currentNfcQty = qty;
+      let unit = 45, tier = "Nivel Emprendedor (25-49 pzas)";
+      if (qty >= 100) { unit = 32; tier = "Nivel Corporativo (100+ pzas)"; }
+      else if (qty >= 50) { unit = 38; tier = "Nivel Negocio (50-99 pzas)"; }
+      currentNfcUnitPrice = unit;
+      const elQty = document.getElementById("nfcQtyDisplay");
+      const elTier = document.getElementById("nfcTierLabel");
+      const elUnit = document.getElementById("nfcUnitPriceDisplay");
+      const elTot = document.getElementById("nfcTotalDisplay");
+      if (elQty) elQty.textContent = `${qty} piezas`;
+      if (elTier) elTier.textContent = tier;
+      if (elUnit) elUnit.textContent = `$${unit} MXN`;
+      if (elTot) elTot.textContent = `$${(qty * unit).toLocaleString('es-MX')} MXN`;
+    }
+
+    function addCustomNfcBatchToCart() {
+      const link = document.getElementById("nfcTargetLink")?.value.trim() || "";
+      cart.push({
+        id: `nfc-${Date.now()}`,
+        name: `Lote ${currentNfcQty} Llaveros NFC Personalizados`,
+        unitPrice: currentNfcQty * currentNfcUnitPrice,
+        qty: 1,
+        colorName: selectedFilament.name,
+        colorHex: selectedFilament.hex,
+        note: link ? `Enlace NFC: ${link}` : "Chip NFC NTAG213 incluido",
+        isAxolotl: false
+      });
+      updateCartUI();
+      toggleCart(true);
+    }
+
+    function addProductToCart(id) {
+      const prod = PRODUCTS.find(p => p.id === id);
+      if (!prod) return;
+      const itemId = `${prod.id}__${selectedFilament.id}`;
+      const existing = cart.find(i => i.id === itemId);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: itemId, name: prod.title, unitPrice: prod.price, qty: 1, colorName: selectedFilament.name, colorHex: selectedFilament.hex, note: "", isAxolotl: false });
+      updateCartUI();
+      showToast(`"${prod.title}" agregado al pedido`);
+    }
+
+    function calculateCustomQuoteEstimateData() {
+      const base = parseFloat(document.getElementById('quoteSize')?.value || '190') || 190;
+      const mat = parseFloat(document.getElementById('quoteMaterial')?.value || '1.0') || 1.0;
+      const qty = Math.max(1, parseInt(document.getElementById('quoteQty')?.value || '1', 10) || 1);
+      const fee = parseFloat(document.getElementById('quoteModeling')?.value || '0') || 0;
+      const unitPrice = Math.round(base * mat);
+      return { qty, unitPrice, modelingFee: fee, total: unitPrice * qty + fee };
+    }
+
+    function updateCustomQuoteEstimate() {
+      const d = calculateCustomQuoteEstimateData();
+      const b = document.getElementById('quoteEstimateBreakdown');
+      const t = document.getElementById('quoteEstimatedTotal');
+      if (b) b.textContent = `${d.qty} pieza(s) • $${d.unitPrice.toLocaleString('es-MX')} MXN c/u${d.modelingFee > 0 ? ` + $${d.modelingFee} diseño` : ' • Sin costo extra de diseño'}`;
+      if (t) t.textContent = `$${d.total.toLocaleString('es-MX')} MXN`;
+    }
+
+    function sendCustomQuoteWhatsApp(e) {
+      e.preventDefault();
+      const name = document.getElementById('quoteName')?.value.trim() || 'Cliente';
+      const type = document.getElementById('quoteType')?.value || 'Proyecto 3D';
+      const desc = document.getElementById('quoteDesc')?.value.trim() || '';
+      const d = calculateCustomQuoteEstimateData();
+      const text = `¡Hola JNG3D! Cotización a medida:\n• Cliente: ${name}\n• Tipo: ${type}\n• Cantidad: ${d.qty}\n• Estimado: $${d.total.toLocaleString('es-MX')} MXN\n• Color: ${selectedFilament.name}\n• Detalles: ${desc}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function getModelIllustrationSvg(modelId, label = '') {
+      const str = `${modelId} ${label}`.toLowerCase();
+      if (str.includes('angel') || str.includes('ángel')) {
+        return `<svg class="w-44 h-44" viewBox="0 0 200 200" fill="none"><ellipse cx="100" cy="40" rx="28" ry="7" stroke="#FFD166" stroke-width="4.5"/><ellipse cx="100" cy="128" rx="34" ry="26" fill="#F8FAFC"/><ellipse cx="100" cy="88" rx="45" ry="35" fill="#F8FAFC"/><circle cx="82" cy="86" r="6" fill="#1E293B"/><circle cx="118" cy="86" r="6" fill="#1E293B"/><path d="M91 99C96 104 104 104 109 99" stroke="#F472B6" stroke-width="3.5" stroke-linecap="round"/></svg>`;
+      }
+      return `<svg class="w-44 h-44" viewBox="0 0 200 200" fill="none"><ellipse cx="100" cy="128" rx="34" ry="26" fill="#1E293B" stroke="#F8FAFC" stroke-width="2.5"/><ellipse cx="100" cy="88" rx="45" ry="35" fill="#1E293B" stroke="#F8FAFC" stroke-width="2.5"/><circle cx="82" cy="85" r="7" fill="#F8FAFC"/><circle cx="118" cy="85" r="7" fill="#F8FAFC"/><circle cx="82" cy="85" r="3" fill="#FF3B8D"/><circle cx="118" cy="85" r="3" fill="#FF3B8D"/></svg>`;
+    }
+
+    function handleAxolotlVideoError(isCertModal = false) {
+      if (isCertModal) {
+        const v = document.getElementById('nfcCertVideo');
+        if (v) { v.pause(); v.removeAttribute('src'); v.load(); v.classList.add('hidden'); }
+        document.getElementById('nfcCertFallback')?.classList.remove('hidden');
+        return;
+      }
+      const v = document.getElementById('axolotlModelVideo');
+      if (v) { v.pause(); v.removeAttribute('src'); v.load(); v.classList.add('hidden'); }
+      const stage = document.getElementById('axolotl360Stage');
+      const host = document.getElementById('axolotl360SvgHost');
+      const modelObj = MIS_AJOLOTES.find(m => m.id === selectedAxolotlSize) || MIS_AJOLOTES[0];
+      if (stage && host) {
+        host.innerHTML = getModelIllustrationSvg(modelObj.id, modelObj.label);
+        stage.classList.remove('hidden');
+      }
+      const statusEl = document.getElementById('axolotlPhotoStatus');
+      if (statusEl) statusEl.textContent = `Video no disponible • Mostrando vista de ${modelObj.label}`;
+    }
+
+    function playVideoElementSafely(videoEl, url, isCertModal = false) {
+      if (!videoEl || !url) return false;
+      try {
+        if (videoEl.getAttribute('data-current-src') !== url) {
+          videoEl.setAttribute('data-current-src', url);
+          videoEl.src = url;
+          videoEl.load();
+        }
+        videoEl.muted = true;
+        videoEl.playsInline = true;
+        videoEl.classList.remove('hidden');
+        const p = videoEl.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+        return true;
+      } catch (e) {
+        handleAxolotlVideoError(isCertModal);
+        return false;
+      }
+    }
+
+    function updateRemoveVideoButtonVisibility() {
+      const btn = document.getElementById('removeModelVideoBtn');
+      if (!btn) return;
+      const modelObj = MIS_AJOLOTES.find(m => m.id === selectedAxolotlSize);
+      const hasVideo = Boolean(MODEL_VIDEOS_MAP[selectedAxolotlSize] || (modelObj && modelObj.videoUrl));
+      btn.classList.toggle('hidden', !hasVideo);
+    }
+
+    async function removeVideoForSelectedModel() {
+      try {
+        delete MODEL_VIDEOS_MAP[selectedAxolotlSize];
+        const modelObj = MIS_AJOLOTES.find(m => m.id === selectedAxolotlSize);
+        if (modelObj) modelObj.videoUrl = "";
+        const videoEl = document.getElementById('axolotlModelVideo');
+        if (videoEl) {
+          videoEl.pause();
+          videoEl.removeAttribute('src');
+          videoEl.removeAttribute('data-current-src');
+          videoEl.load();
+          videoEl.classList.add('hidden');
+        }
+        saveJng3dLocalState();
+        updateRemoveVideoButtonVisibility();
+        renderAxolotlPhotoForSerial(previewAxolotlSerial);
+        showToast("Video eliminado del modelo actual");
+      } catch (err) {
+        console.error("Error al eliminar video:", err);
+      }
+    }
+
+    async function promptVideoUrlForSelectedModel() {
+      const current = MODEL_VIDEOS_MAP[selectedAxolotlSize] || "";
+      const entered = window.prompt("Pega una URL directa de video (.mp4 o .webm) para este modelo:", current);
+      if (entered === null) return;
+      const trimmed = entered.trim();
+      if (trimmed) {
+        MODEL_VIDEOS_MAP[selectedAxolotlSize] = trimmed;
+      } else {
+        delete MODEL_VIDEOS_MAP[selectedAxolotlSize];
+      }
+      saveJng3dLocalState();
+      updateRemoveVideoButtonVisibility();
+      renderAxolotlPhotoForSerial(previewAxolotlSerial);
+      showToast(trimmed ? "Video asignado al modelo" : "Video quitado del modelo");
+    }
+
+    async function uploadLocalVideoForSelectedModel(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      try {
+        if (file.size > 15 * 1024 * 1024) {
+          showToast("El video pesa más de 15 MB. Usa un clip más corto o enlace https://.");
+          return;
+        }
+        const reader = new FileReader();
+        const dataUrl = await new Promise((resolve, reject) => {
+          reader.onerror = () => reject(new Error("Error al leer video"));
+          reader.onload = () => resolve(String(reader.result || ""));
+          reader.readAsDataURL(file);
+        });
+        MODEL_VIDEOS_MAP[selectedAxolotlSize] = dataUrl;
+        const modelObj = MIS_AJOLOTES.find(m => m.id === selectedAxolotlSize);
+        if (modelObj) modelObj.videoUrl = dataUrl;
+        saveJng3dLocalState();
+        updateRemoveVideoButtonVisibility();
+        renderAxolotlPhotoForSerial(previewAxolotlSerial);
+        showToast("Video subido y listo en el modelo");
+      } catch (e) {
+        showToast("No se pudo cargar el video");
+      } finally {
+        event.target.value = "";
+      }
+    }
+
+    function renderAxolotlPhotoForSerial(serialNum) {
+      const imgEl = document.getElementById('axolotlRealPhoto');
+      const videoEl = document.getElementById('axolotlModelVideo');
+      const stage360 = document.getElementById('axolotl360Stage');
+      const host360 = document.getElementById('axolotl360SvgHost');
+      const svgEl = document.getElementById('axolotlFallbackSvg');
+      const statusEl = document.getElementById('axolotlPhotoStatus');
+      const removePhotoBtn = document.getElementById('removeAxolotlPhotoBtn');
+
+      const gallery = Array.isArray(MODEL_GALLERIES_MAP[selectedAxolotlSize]) ? MODEL_GALLERIES_MAP[selectedAxolotlSize] : [];
+      const extraPhoto = (activeModelGalleryPhotoIndex >= 0 && gallery[activeModelGalleryPhotoIndex]) ? gallery[activeModelGalleryPhotoIndex] : '';
+      const serialPhoto = AXOLOTL_PHOTOS_BY_SERIAL[serialNum];
+      const modelObj = MIS_AJOLOTES.find(m => m.id === selectedAxolotlSize) || MIS_AJOLOTES[0];
+      const videoUrl = MODEL_VIDEOS_MAP[selectedAxolotlSize] || modelObj.videoUrl || '';
+
+      if (removePhotoBtn) removePhotoBtn.classList.toggle('hidden', !serialPhoto);
+      updateRemoveVideoButtonVisibility();
+
+      if (videoEl) { videoEl.pause(); videoEl.classList.add('hidden'); }
+      if (imgEl) imgEl.classList.add('hidden');
+      if (stage360) stage360.classList.add('hidden');
+      if (svgEl) svgEl.classList.add('hidden');
+
+      if (extraPhoto && imgEl) {
+        imgEl.src = extraPhoto;
+        imgEl.classList.remove('hidden');
+        if (statusEl) statusEl.textContent = `${modelObj.label} • Foto ${activeModelGalleryPhotoIndex + 1}`;
+      } else if (serialPhoto && imgEl) {
+        imgEl.src = serialPhoto;
+        imgEl.classList.remove('hidden');
+        if (statusEl) statusEl.textContent = `Ajolote #${serialNum}: Foto real cargada`;
+      } else if (videoUrl && videoEl) {
+        playVideoElementSafely(videoEl, videoUrl, false);
+        if (statusEl) statusEl.textContent = `Ajolote #${serialNum}: Video oficial (${modelObj.label})`;
+      } else if (stage360 && host360) {
+        host360.innerHTML = getModelIllustrationSvg(modelObj.id, modelObj.label);
+        stage360.classList.remove('hidden');
+        if (statusEl) statusEl.textContent = `Ajolote #${serialNum}: ${modelObj.label}`;
+      } else if (svgEl) {
+        svgEl.classList.remove('hidden');
+      }
+    }
+
+    function stepAxolotlPreviewSerial(delta) {
+      activeModelGalleryPhotoIndex = -1;
+      previewAxolotlSerial = Math.max(1, previewAxolotlSerial + delta);
+      renderAxolotlPhotoForSerial(previewAxolotlSerial);
+    }
+
+    function selectAxolotlSize(id) {
+      selectedAxolotlSize = id;
+      activeModelGalleryPhotoIndex = -1;
+      document.getElementById('axCustomDesignWrapper')?.classList.toggle('hidden', id !== 'custom');
+      renderAxolotlModelsGrid();
+      updateAxolotlUI();
+    }
+
+    function renderAxolotlModelsGrid() {
+      const grid = document.getElementById('axolotlModelsGrid');
+      if (!grid) return;
+      grid.innerHTML = MIS_AJOLOTES.map(m => {
+        const active = selectedAxolotlSize === m.id;
+        return `
+          <button type="button" onclick="selectAxolotlSize('${m.id}')" class="text-left p-4 rounded-2xl border transition-all flex flex-col justify-between gap-2 ${active ? 'bg-bgMain border-neonPink shadow-neon' : 'bg-bgMain/60 border-white/10 hover:border-white/30'}">
+            <div class="space-y-1">
+              <div class="font-display font-bold text-sm text-white">${m.label}</div>
+              <p class="text-[11px] text-gray-400">${m.desc}</p>
+            </div>
+            <div class="font-display font-bold text-lg text-goldYellow">$${m.price.toLocaleString('es-MX')} <span class="text-xs font-normal text-gray-400">MXN</span></div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function handleAxolotlClickerTap() {
+      axolotlClickerTaps += 1;
+      const tapEl = document.getElementById('axolotlClickerCount');
+      if (tapEl) tapEl.textContent = String(axolotlClickerTaps);
+      const btn = document.getElementById('axolotlClickerBtn');
+      if (btn) { btn.classList.remove('axolotl-hop'); void btn.offsetWidth; btn.classList.add('axolotl-hop'); }
+      selectedAxolotlQty = selectedAxolotlQty < 20 ? selectedAxolotlQty + 1 : 1;
+      updateAxolotlUI();
+    }
+
+    function changeAxolotlQty(d) {
+      selectedAxolotlQty = Math.min(20, Math.max(1, selectedAxolotlQty + d));
+      updateAxolotlUI();
+    }
+
+    function resetAxolotlQty() {
+      selectedAxolotlQty = 1;
+      updateAxolotlUI();
+    }
+
+    function updateAxolotlUI() {
+      const m = MIS_AJOLOTES.find(item => item.id === selectedAxolotlSize) || MIS_AJOLOTES[0];
+      const total = m.price * selectedAxolotlQty;
+      const rate = (m.isCustom || total >= 900) ? 0.15 : 0.10;
+      const don = Math.round(total * rate);
+      const start = axolotlGlobalNextSerial + cart.filter(i => i.isAxolotl).reduce((s, i) => s + i.qty, 0);
+      const label = selectedAxolotlQty > 1 ? `Ajolotes #${start} al #${start + selectedAxolotlQty - 1}` : `Ajolote #${start}`;
+
+      const gEl = document.getElementById('axolotlGlobalCounterText');
+      const rEl = document.getElementById('axolotlAssignedRangeText');
+      const qEl = document.getElementById('axolotlQtyVal');
+      const tEl = document.getElementById('axolotlTotalDisplay');
+      const bEl = document.getElementById('axolotlAddBtnLabel');
+      const pEl = document.getElementById('axolotlDonationPctBadge');
+      const dEl = document.getElementById('axolotlDonationPreview');
+
+      if (gEl) gEl.textContent = `Ajolote #${axolotlGlobalNextSerial}`;
+      if (rEl) rEl.textContent = label;
+      if (qEl) qEl.textContent = String(selectedAxolotlQty);
+      if (tEl) tEl.innerHTML = `$${total.toLocaleString('es-MX')} <span class="text-sm font-normal text-gray-400">MXN</span>`;
+      if (bEl) bEl.textContent = `Apartar ${label}`;
+      if (pEl) pEl.textContent = `${Math.round(rate * 100)}%`;
+      if (dEl) dEl.textContent = `$${don.toLocaleString('es-MX')} MXN`;
+
+      renderAxolotlPhotoForSerial(previewAxolotlSerial);
+    }
+
+    function addAxolotlToCart() {
+      const m = MIS_AJOLOTES.find(item => item.id === selectedAxolotlSize) || MIS_AJOLOTES[0];
+      const customDesc = document.getElementById('axCustomDesignInput')?.value.trim() || '';
+      if (m.isCustom && !customDesc) {
+        showToast("Describe tu diseño personalizado antes de apartar.");
+        return;
+      }
+      cart.push({
+        id: `ax-${Date.now()}`,
+        name: `${m.label} (Serie Numerada)`,
+        unitPrice: m.price,
+        qty: selectedAxolotlQty,
+        colorName: selectedFilament.name,
+        colorHex: selectedFilament.hex,
+        note: customDesc ? `Diseño: ${customDesc}` : "",
+        isAxolotl: true,
+        axolotlSizeKey: m.id,
+        axolotlModelLabel: m.label
+      });
+      updateCartUI();
+      updateAxolotlUI();
+      toggleCart(true);
+    }
+
+    function toggleCart(open) {
+      document.getElementById('cartOverlay')?.classList.toggle('hidden', !open);
+      document.getElementById('cartDrawer')?.classList.toggle('translate-x-full', !open);
+    }
+
+    function removeCartItem(id) {
+      cart = cart.filter(i => i.id !== id);
+      updateCartUI();
+      updateAxolotlUI();
+    }
+
+    function clearCart() {
+      cart = [];
+      updateCartUI();
+      updateAxolotlUI();
+      showToast("Pedido vaciado");
+    }
+
+    function updateCartUI() {
+      const container = document.getElementById('cartItemsContainer');
+      const badge = document.getElementById('cartCountBadge');
+      const subtotalEl = document.getElementById('cartSubtotal');
+      const delivery = parseFloat(document.getElementById('cartDeliverySelect')?.value || '0') || 0;
+      const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+      if (badge) badge.textContent = String(totalQty);
+      if (!container) return;
+
+      if (cart.length === 0) {
+        container.innerHTML = `<div id="cartEmptyState" class="text-center py-12 text-gray-400 text-sm">Tu pedido está vacío. Agrega productos del catálogo o aparta tu Ajolote numerado.</div>`;
+        if (subtotalEl) subtotalEl.textContent = `$${delivery.toLocaleString('es-MX')} MXN`;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="bg-bgMain border border-white/10 rounded-2xl p-3.5 flex items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-bold text-white">${item.qty}x ${item.name}</div>
+            <div class="text-[11px] text-gray-400">Color: ${item.colorName}</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="font-display font-bold text-sm text-goldYellow">$${(item.unitPrice * item.qty).toLocaleString('es-MX')}</span>
+            <button type="button" onclick="removeCartItem('${item.id}')" class="text-gray-500 hover:text-red-400 text-xs">✕</button>
+          </div>
+        </div>
+      `).join('');
+
+      const sum = cart.reduce((s, i) => s + i.unitPrice * i.qty, 0) + delivery;
+      if (subtotalEl) subtotalEl.textContent = `$${sum.toLocaleString('es-MX')} MXN`;
+    }
+
+    function buildOrderSummaryText() {
+      const delivery = parseFloat(document.getElementById('cartDeliverySelect')?.value || '0') || 0;
+      const lines = ['¡Hola JNG3D! Quiero realizar este pedido:', ''];
+      cart.forEach(i => lines.push(`• ${i.qty}x ${i.name} — Color: ${i.colorName} ($${(i.unitPrice * i.qty).toLocaleString('es-MX')} MXN)`));
+      const total = cart.reduce((s, i) => s + i.unitPrice * i.qty, 0) + delivery;
+      lines.push('', `Total estimado: $${total.toLocaleString('es-MX')} MXN`);
+      return lines.join('\n');
+    }
+
+    function copyOrderSummary() {
+      if (cart.length === 0) { showToast("Tu pedido está vacío"); return; }
+      const temp = document.createElement('textarea');
+      temp.value = buildOrderSummaryText();
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast("Resumen copiado al portapapeles");
+    }
+
+    function sendOrderWhatsApp() {
+      if (cart.length === 0) { showToast("Agrega al menos un producto a tu pedido"); return; }
+      const soldCount = cart.filter(i => i.isAxolotl).reduce((s, i) => s + i.qty, 0);
+      if (soldCount > 0) {
+        axolotlGlobalNextSerial += soldCount;
+        saveJng3dLocalState();
+        renderSoldAxolotlsGallery();
+        updateAxolotlUI();
+      }
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildOrderSummaryText())}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function renderSoldAxolotlsGallery() {
+      const g = document.getElementById('soldAxolotlsGallery');
+      if (!g) return;
+      const end = axolotlGlobalNextSerial - 1;
+      const start = Math.max(1, end - 5);
+      if (end < 1) {
+        g.innerHTML = `<div class="col-span-full text-xs text-gray-400">Aún no hay piezas vendidas en este corte.</div>`;
+        return;
+      }
+      const out = [];
+      for (let s = end; s >= start; s--) {
+        out.push(`<button type="button" onclick="openNfcCertificateModal(${s})" class="p-3 rounded-2xl bg-bgMain border border-emerald-400/25 hover:border-neonPink text-left transition-all"><div class="text-xs font-bold text-neonPink">#${s}</div><div class="text-[11px] text-white truncate">Certificado NFC</div></button>`);
+      }
+      g.innerHTML = out.join('');
+    }
+
+    function searchAxolotlBySerialForm(e) {
+      e.preventDefault();
+      const num = parseInt(document.getElementById('serialSearchInput')?.value || '0', 10);
+      if (num >= 1) openNfcCertificateModal(num);
+    }
+
+    function openNfcCertificateModal(serialNum) {
+      activeScannedNfcSerial = serialNum;
+      const title = document.getElementById('nfcCertTitle');
+      const photo = document.getElementById('nfcCertPhoto');
+      const fallback = document.getElementById('nfcCertFallback');
+      if (title) title.textContent = `Ajolote #${serialNum}`;
+      if (photo) {
+        if (AXOLOTL_PHOTOS_BY_SERIAL[serialNum]) {
+          photo.src = AXOLOTL_PHOTOS_BY_SERIAL[serialNum];
+          photo.classList.remove('hidden');
+          fallback?.classList.add('hidden');
+        } else {
+          photo.classList.add('hidden');
+          fallback?.classList.remove('hidden');
+        }
+      }
+      document.getElementById('nfcCertOverlay')?.classList.remove('hidden');
+      document.getElementById('nfcCertModal')?.classList.remove('hidden');
+    }
+
+    function closeNfcCertificateModal() {
+      activeScannedNfcSerial = null;
+      document.getElementById('nfcCertOverlay')?.classList.add('hidden');
+      document.getElementById('nfcCertModal')?.classList.add('hidden');
+    }
+
+    function renderDonationImpactWall() {
+      const t = document.getElementById('totalDonatedDisplay');
+      const c = document.getElementById('donationCauseText');
+      if (t) t.textContent = `$${Number(DONATION_IMPACT_STATE.totalAmount || 0).toLocaleString('es-MX')} MXN`;
+      if (c && DONATION_IMPACT_STATE.causeText) c.textContent = DONATION_IMPACT_STATE.causeText;
+      renderDonationProofsGrid();
+    }
+
+    function renderDonationProofsGrid() {
+      const grid = document.getElementById('donationProofsGrid');
+      if (!grid) return;
+      const list = Array.isArray(DONATION_IMPACT_STATE.proofs) ? DONATION_IMPACT_STATE.proofs : [];
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-xs text-gray-400">Aún no se han publicado comprobantes quincenales.</div>`;
+        return;
+      }
+      grid.innerHTML = list.map((p, i) => `
+        <article class="bg-bgMain border border-emerald-400/25 rounded-2xl p-4 space-y-2">
+          ${p.imageUrl ? `<img src="${p.imageUrl}" alt="${p.title}" onclick="openProofViewerModal(${i})" class="w-full aspect-video object-cover rounded-xl cursor-pointer" />` : ''}
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-white">${p.title}</span>
+            <span class="font-bold text-emerald-400">$${Number(p.amount || 0).toLocaleString('es-MX')}</span>
+          </div>
+          <p class="text-xs text-gray-400">${p.desc || ''}</p>
+        </article>
+      `).join('');
+    }
+
+    function toggleDonationProofModal(open) {
+      document.getElementById('donProofOverlay')?.classList.toggle('hidden', !open);
+      document.getElementById('donProofModal')?.classList.toggle('hidden', !open);
+    }
+
+    function submitNewDonationProof(e) {
+      e.preventDefault();
+      const title = document.getElementById('proofTitleInput')?.value.trim() || 'Corte Quincenal';
+      const amount = parseInt(document.getElementById('proofAmountInput')?.value || '0', 10) || 0;
+      const date = document.getElementById('proofDateInput')?.value.trim() || '';
+      const desc = document.getElementById('proofDescInput')?.value.trim() || '';
+      const file = document.getElementById('proofImageFileInput')?.files?.[0];
+      const reader = new FileReader();
+      reader.onload = () => {
+        DONATION_IMPACT_STATE.proofs.unshift({ title, amount, date, desc, imageUrl: file ? String(reader.result || '') : '' });
+        DONATION_IMPACT_STATE.totalAmount = (Number(DONATION_IMPACT_STATE.totalAmount) || 0) + amount;
+        saveJng3dLocalState();
+        renderDonationImpactWall();
+        toggleDonationProofModal(false);
+        e.target.reset();
+        showToast("Evidencia publicada");
+      };
+      if (file) reader.readAsDataURL(file);
+      else reader.onload();
+    }
+
+    function openProofViewerModal(i) {
+      const p = DONATION_IMPACT_STATE.proofs?.[i];
+      if (!p) return;
+      const img = document.getElementById('proofViewerImg');
+      if (img && p.imageUrl) img.src = p.imageUrl;
+      const t = document.getElementById('proofViewerTitle');
+      const a = document.getElementById('proofViewerAmount');
+      const d = document.getElementById('proofViewerDate');
+      const desc = document.getElementById('proofViewerDesc');
+      if (t) t.textContent = p.title || '';
+      if (a) a.textContent = `$${Number(p.amount || 0).toLocaleString('es-MX')} MXN`;
+      if (d) d.textContent = p.date || '';
+      if (desc) desc.textContent = p.desc || '';
+      document.getElementById('proofViewerOverlay')?.classList.remove('hidden');
+      document.getElementById('proofViewerModal')?.classList.remove('hidden');
+    }
+
+    function closeProofViewerModal() {
+      document.getElementById('proofViewerOverlay')?.classList.add('hidden');
+      document.getElementById('proofViewerModal')?.classList.add('hidden');
+    }
+
+    function editDonationImpactWall() {
+      const amt = window.prompt("Monto total donado (MXN):", String(DONATION_IMPACT_STATE.totalAmount || 0));
+      if (amt !== null) {
+        const parsed = parseInt(amt.replace(/[^0-9]/g, ''), 10);
+        if (!isNaN(parsed)) DONATION_IMPACT_STATE.totalAmount = parsed;
+      }
+      const cause = window.prompt("Texto de la causa:", DONATION_IMPACT_STATE.causeText || "");
+      if (cause !== null && cause.trim() !== "") DONATION_IMPACT_STATE.causeText = cause.trim();
+      saveJng3dLocalState();
+      renderDonationImpactWall();
+      showToast("Muro actualizado");
+    }
+
+    function toggleAxolotlManager(open) {
+      document.getElementById('axMgrOverlay')?.classList.toggle('hidden', !open);
+      document.getElementById('axMgrModal')?.classList.toggle('hidden', !open);
+    }
+
+    function addNewAxolotlModelFromUI(e) {
+      e.preventDefault();
+      const name = document.getElementById('newAxName')?.value.trim() || 'Nuevo Modelo';
+      const price = parseInt(document.getElementById('newAxPrice')?.value || '240', 10) || 240;
+      const stock = parseInt(document.getElementById('newAxStock')?.value || '10', 10) || 10;
+      const desc = document.getElementById('newAxDesc')?.value.trim() || '';
+      const isLimited = Boolean(document.getElementById('newAxIsLimited')?.checked);
+      MIS_AJOLOTES.splice(Math.max(0, MIS_AJOLOTES.length - 1), 0, {
+        id: `ax-${Date.now()}`, label: name, desc, price, stock, isLimited, baseRate: 0.10, isCustom: false, videoUrl: ''
+      });
+      saveJng3dLocalState();
+      renderAxolotlModelsGrid();
+      toggleAxolotlManager(false);
+      e.target.reset();
+      showToast(`Modelo "${name}" agregado`);
+    }
+
+    function toggleCustomerService(open) {
+      document.getElementById('csOverlay')?.classList.toggle('hidden', !open);
+      document.getElementById('csModal')?.classList.toggle('hidden', !open);
+    }
+
+    function sendCustomerServiceWhatsApp(e) {
+      e.preventDefault();
+      const input = document.getElementById('csMessageInput');
+      const msg = input?.value.trim() || '';
+      if (!msg) return;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("¡Hola JNG3D! Consulta:\n" + msg)}`, '_blank', 'noopener,noreferrer');
+      if (input) input.value = '';
+      toggleCustomerService(false);
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu')?.classList.toggle('hidden');
+    }
+
+    let toastTimeout;
+    function showToast(text) {
+      const toast = document.getElementById("toast");
+      const toastText = document.getElementById("toastText");
+      if (!toast || !toastText) return;
+      toastText.textContent = text;
+      toast.classList.remove("opacity-0", "translate-y-4", "pointer-events-none");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-4", "pointer-events-none");
+      }, 2800);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadJng3dLocalState();
+      renderFilaments();
+      renderProducts();
+      renderAxolotlModelsGrid();
+      renderDonationImpactWall();
+      updateNfcCalculator(25);
+      updateCustomQuoteEstimate();
+      updateAxolotlUI();
+      renderSoldAxolotlsGallery();
+      updateCartUI();
+    });
+  </script>
+</body>
+</html>
